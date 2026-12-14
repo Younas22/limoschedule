@@ -4,6 +4,23 @@
 @if($blog->schema)
 {!! $blog->schema !!}
 @endif
+@if(!$blog->schema || !preg_match('/"(BlogPosting|Article|NewsArticle)"/', $blog->schema))
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BlogPosting',
+    'headline' => \Illuminate\Support\Str::limit($blog->meta_title ?: $blog->title, 110, ''),
+    'description' => $seo['description'],
+    'image' => $seo['og_image'],
+    'datePublished' => ($blog->published_at ?? $blog->created_at)?->toIso8601String(),
+    'dateModified' => $blog->updated_at?->toIso8601String(),
+    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('blog.show', $blog->slug)],
+    'articleSection' => $blog->category?->name,
+    'author' => ['@type' => 'Organization', 'name' => 'LimoSchedule', 'url' => url('/')],
+    'publisher' => ['@type' => 'Organization', 'name' => 'LimoSchedule', 'logo' => ['@type' => 'ImageObject', 'url' => url('public/logo/logo-dark.png')]],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endif
 <style>
     .toc-scroll { scrollbar-width: thin; scrollbar-color: rgba(15,23,42,0.16) transparent; }
     .toc-scroll::-webkit-scrollbar { width: 4px; }
@@ -152,6 +169,24 @@
         </div>
     </div>
 </section>
+
+@if(isset($related) && $related->count())
+<!-- Related articles -->
+<section class="py-16 lg:py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <h2 class="text-slate-900 text-2xl sm:text-3xl font-extrabold tracking-tight">Related articles</h2>
+            <a href="{{ route('blogs.index') }}" class="text-[15px] font-semibold text-blue-600 hover:underline">All articles &rarr;</a>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+            @include('blogs._cards', ['blogs' => $related])
+        </div>
+        <p class="mt-10 text-center text-[15px] text-slate-600">
+            Running a transportation business? See how the <a href="{{ route('platform') }}" class="font-semibold text-blue-600 hover:underline">LimoSchedule platform</a> works, browse <a href="{{ route('solutions') }}" class="font-semibold text-blue-600 hover:underline">solutions by industry</a> or check <a href="{{ route('pricing') }}" class="font-semibold text-blue-600 hover:underline">pricing</a>.
+        </p>
+    </div>
+</section>
+@endif
 
 @endsection
 

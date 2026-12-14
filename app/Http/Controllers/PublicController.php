@@ -42,7 +42,12 @@ class PublicController extends Controller
             ['What payment methods can my customers use to pay?', 'LimoSchedule supports Stripe and PayPal out of the box, so customers can pay by card or PayPal at the time of booking.'],
         ];
 
-        return view('home', compact('countries', 'seo', 'faqs'));
+        $latestPosts = Blog::where('status', 'published')
+            ->orderByDesc('published_at')
+            ->take(3)
+            ->get(['title', 'slug', 'excerpt', 'featured_image', 'published_at', 'created_at']);
+
+        return view('home', compact('countries', 'seo', 'faqs', 'latestPosts'));
     }
 
     public function platform()
@@ -82,7 +87,19 @@ class PublicController extends Controller
     private function solutionPage(string $slug)
     {
         $solutions = require base_path('app/Support/solutions.php');
-        $solution = $solutions[$slug];
+        $extra     = (require base_path('app/Support/solutions_extra.php'))[$slug] ?? [];
+        $solution  = array_merge($solutions[$slug], $extra);
+
+        // Visible FAQs and FAQPage schema both read $solution['faqs'].
+        $solution['faqs'] = array_merge($solution['faqs'] ?? [], $extra['extra_faqs'] ?? []);
+
+        $solution['related_items'] = collect($extra['related'] ?? [])
+            ->filter(fn ($r) => isset($solutions[$r]))
+            ->map(fn ($r) => [
+                'slug'  => $r,
+                'name'  => $solutions[$r]['name'],
+                'text'  => $solutions[$r]['challenge'],
+            ])->values()->all();
 
         $seo = [
             'title'       => $solution['title'],
@@ -421,7 +438,17 @@ class PublicController extends Controller
 
         [$contentHtml, $tableOfContents] = $this->buildTableOfContents($blog->content ?? '');
 
-        return view('blogs.show', compact('blog', 'seo', 'contentHtml', 'tableOfContents'));
+        // Related posts: same category first, then the latest posts — gives
+        // every article internal links so Google can discover and index them.
+        $related = Blog::with('category')
+            ->where('status', 'published')
+            ->where('id', '!=', $blog->id)
+            ->orderByRaw('CASE WHEN category_id = ? THEN 0 ELSE 1 END', [$blog->category_id ?? 0])
+            ->orderByDesc('published_at')
+            ->take(3)
+            ->get();
+
+        return view('blogs.show', compact('blog', 'seo', 'contentHtml', 'tableOfContents', 'related'));
     }
 
     /**

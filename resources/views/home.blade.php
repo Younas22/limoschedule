@@ -445,6 +445,37 @@
     </div>
 </section>
 
+@if(isset($latestPosts) && $latestPosts->count())
+{{-- ═════════════════════════ LATEST FROM THE BLOG ═════════════════════════ --}}
+<section id="latest-articles" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 section-fade">
+            <div class="max-w-2xl">
+                <p class="eyebrow">From the blog</p>
+                <h2 class="section-title mt-3">Guides for limo &amp; chauffeur businesses</h2>
+            </div>
+            <a href="{{ route('blogs.index') }}" class="btn-outline-light shrink-0">All articles</a>
+        </div>
+        <div class="mt-10 grid md:grid-cols-3 gap-5">
+            @foreach($latestPosts as $post)
+            <a href="{{ route('blog.show', $post->slug) }}" class="card card-hover overflow-hidden group section-fade">
+                @if($post->featured_image)
+                <div class="aspect-[16/9] overflow-hidden bg-slate-100">
+                    <img src="{{ url('public/' . $post->featured_image) }}" alt="{{ $post->title }}" width="640" height="360" class="w-full h-full object-cover" loading="lazy" decoding="async">
+                </div>
+                @endif
+                <div class="p-6">
+                    <p class="text-[13px] text-slate-500">{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</p>
+                    <h3 class="mt-2 text-slate-900 text-[17px] font-bold leading-snug group-hover:text-blue-600 line-clamp-2">{{ $post->title }}</h3>
+                    @if($post->excerpt)<p class="mt-2 text-[15px] text-slate-600 line-clamp-2">{{ $post->excerpt }}</p>@endif
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- ═════════════════════════ FAQ ═════════════════════════ --}}
 <section id="quick-faq" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.8fr] gap-10 lg:gap-16">

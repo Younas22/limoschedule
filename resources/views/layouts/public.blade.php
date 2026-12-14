@@ -277,7 +277,11 @@
                     <li><a href="{{ route('airport-transfers') }}">Airport Transfers</a></li>
                     <li><a href="{{ route('corporate-travel') }}">Corporate Travel</a></li>
                     <li><a href="{{ route('wedding-transportation') }}">Wedding Transportation</a></li>
+                    <li><a href="{{ route('event-transportation') }}">Event Transportation</a></li>
+                    <li><a href="{{ route('hotel-resort-transfers') }}">Hotel &amp; Resort Transfers</a></li>
+                    <li><a href="{{ route('tour-travel-transportation') }}">Tour &amp; Travel</a></li>
                     <li><a href="{{ route('party-bus-services') }}">Party Bus Services</a></li>
+                    <li><a href="{{ route('executive-transportation') }}">Executive Transportation</a></li>
                     <li><a href="{{ route('solutions') }}" class="!text-blue-400 font-semibold">All Solutions &rarr;</a></li>
                 </ul>
             </div>

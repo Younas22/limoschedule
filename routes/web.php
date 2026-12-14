@@ -118,31 +118,40 @@ Route::get('/sitemap.xml', function () {
 
     $urls = collect();
 
-    $urls->push(['loc' => url('/'),                    'lastmod' => now()->toDateString(), 'priority' => '1.0', 'changefreq' => 'weekly']);
-    $urls->push(['loc' => route('platform'),           'lastmod' => now()->toDateString(), 'priority' => '0.9', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('solutions'),          'lastmod' => now()->toDateString(), 'priority' => '0.9', 'changefreq' => 'monthly']);
+    // Real last-modified dates (from the view/content files) instead of
+    // "today" for every URL — Google ignores lastmod that is always "now".
+    $lm = function (string ...$files) {
+        $times = array_map(fn ($f) => @filemtime(base_path($f)) ?: 0, $files);
+        $t = max($times);
+        return $t ? date('Y-m-d', $t) : now()->toDateString();
+    };
+    $view = fn (string $name) => 'resources/views/' . str_replace('.', '/', $name) . '.blade.php';
+
+    $urls->push(['loc' => url('/'),                    'lastmod' => $lm($view('home'), 'app/Http/Controllers/PublicController.php'), 'priority' => '1.0', 'changefreq' => 'weekly']);
+    $urls->push(['loc' => route('platform'),           'lastmod' => $lm($view('pages.platform')), 'priority' => '0.9', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('solutions'),          'lastmod' => $lm($view('pages.solutions')), 'priority' => '0.9', 'changefreq' => 'monthly']);
     foreach (['limo-services','black-car-services','taxi-companies','chauffeur-services','airport-transfers','corporate-travel','wedding-transportation','event-transportation','hotel-resort-transfers','tour-travel-transportation','party-bus-services','executive-transportation'] as $solutionRoute) {
-        $urls->push(['loc' => route($solutionRoute), 'lastmod' => now()->toDateString(), 'priority' => '0.7', 'changefreq' => 'monthly']);
+        $urls->push(['loc' => route($solutionRoute), 'lastmod' => $lm($view('pages.'.$solutionRoute), $view('partials._solution-page'), 'app/Support/solutions.php', 'app/Support/solutions_extra.php'), 'priority' => '0.7', 'changefreq' => 'monthly']);
     }
-    $urls->push(['loc' => route('features'),           'lastmod' => now()->toDateString(), 'priority' => '0.9', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('website-features'),   'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('customer-panel-features'), 'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('driver-panel-features'), 'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('admin-panel-features'), 'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('technical-details'), 'lastmod' => now()->toDateString(), 'priority' => '0.7', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('installation'), 'lastmod' => now()->toDateString(), 'priority' => '0.7', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('pricing'),            'lastmod' => now()->toDateString(), 'priority' => '0.9', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('demo'),                'lastmod' => now()->toDateString(), 'priority' => '0.9', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('about'),               'lastmod' => now()->toDateString(), 'priority' => '0.7', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('team'),                'lastmod' => now()->toDateString(), 'priority' => '0.6', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('careers'),             'lastmod' => now()->toDateString(), 'priority' => '0.6', 'changefreq' => 'weekly']);
-    $urls->push(['loc' => route('privacy-policy'),      'lastmod' => now()->toDateString(), 'priority' => '0.3', 'changefreq' => 'yearly']);
-    $urls->push(['loc' => route('ai-agent'),           'lastmod' => now()->toDateString(), 'priority' => '0.9', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('admin-panel'),        'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('voice-search'),       'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('how-it-works'),       'lastmod' => now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('faq'),                'lastmod' => now()->toDateString(), 'priority' => '0.7', 'changefreq' => 'monthly']);
-    $urls->push(['loc' => route('contact'),            'lastmod' => now()->toDateString(), 'priority' => '0.7', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('features'),           'lastmod' => $lm($view('pages.features')), 'priority' => '0.9', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('website-features'),   'lastmod' => $lm($view('pages.website-features')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('customer-panel-features'), 'lastmod' => $lm($view('pages.customer-panel-features')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('driver-panel-features'), 'lastmod' => $lm($view('pages.driver-panel-features')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('admin-panel-features'), 'lastmod' => $lm($view('pages.admin-panel-features')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('technical-details'), 'lastmod' => $lm($view('pages.technical-details')), 'priority' => '0.7', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('installation'), 'lastmod' => $lm($view('pages.installation')), 'priority' => '0.7', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('pricing'),            'lastmod' => $lm($view('pages.pricing')), 'priority' => '0.9', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('demo'),                'lastmod' => $lm($view('pages.demo')), 'priority' => '0.9', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('about'),               'lastmod' => $lm($view('pages.about')), 'priority' => '0.7', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('team'),                'lastmod' => $lm($view('pages.team')), 'priority' => '0.6', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('careers'),             'lastmod' => $lm($view('pages.careers')), 'priority' => '0.6', 'changefreq' => 'weekly']);
+    $urls->push(['loc' => route('privacy-policy'),      'lastmod' => $lm($view('pages.privacy-policy')), 'priority' => '0.3', 'changefreq' => 'yearly']);
+    $urls->push(['loc' => route('ai-agent'),           'lastmod' => $lm($view('pages.ai-agent')), 'priority' => '0.9', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('admin-panel'),        'lastmod' => $lm($view('pages.admin-panel')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('voice-search'),       'lastmod' => $lm($view('pages.voice-search')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('how-it-works'),       'lastmod' => $lm($view('pages.how-it-works')), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('faq'),                'lastmod' => $lm($view('pages.faq')), 'priority' => '0.7', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('contact'),            'lastmod' => $lm($view('pages.contact')), 'priority' => '0.7', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('blogs.index'),        'lastmod' => $blogs->first()?->updated_at->toDateString() ?? now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'daily']);
 
     foreach ($blogs as $blog) {
@@ -156,6 +165,10 @@ Route::get('/sitemap.xml', function () {
     $xml = view('sitemap', compact('urls'));
     return response($xml, 200)->header('Content-Type', 'application/xml');
 })->name('sitemap');
+
+// 301s for removed blog posts that Google still reports as 404
+Route::redirect('/top-limo-anywhere-alternatives-for-modern-fleet-owners-moving-past-legacy-saas-traps', '/best-limo-booking-software-for-small-fleets-why-monthly-subscriptions-are-killing-your-margins', 301);
+Route::redirect('/how-to-scale-a-chauffeur-service-in-london-using-advanced-tech', '/chauffeur-services', 301);
 
 // Blog detail – must be LAST (catch-all slug)
 Route::get('/{slug}', [PublicController::class, 'blogShow'])->name('blog.show')
