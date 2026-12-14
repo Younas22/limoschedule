@@ -229,6 +229,7 @@
 <footer id="footer" class="bg-slate-950 text-slate-400">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
+        @if(!View::hasSection('no_footer_cta'))
         <!-- CTA band -->
         <div class="py-12 lg:py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-b border-white/10">
             <div>
@@ -240,6 +241,8 @@
                 <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn-outline">Talk to an Expert</a>
             </div>
         </div>
+
+        @endif
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 py-14">
             <div class="col-span-2 sm:col-span-3 lg:col-span-1 flex flex-col gap-4">

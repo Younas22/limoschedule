@@ -84,28 +84,6 @@
     .select2-results__option { font-size:14px !important; padding:8px 14px !important; color:#334155; }
     .select2-container--default .select2-results__option--highlighted[aria-selected] { background:#EFF6FF !important; color:#1D4ED8 !important; }
 
-    /* ── Brand hero (night-drive) ── */
-    .hero-night { background: radial-gradient(70rem 40rem at 75% 0%, #1E3A8A 0%, rgba(30,58,138,0) 60%), radial-gradient(50rem 30rem at 0% 100%, rgba(37,99,235,.35), transparent 60%), #070B16; }
-    .hero-night .grid-lines { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
-    .streak { position:absolute; left:0; opacity:0; height:2px; border-radius:2px; background:linear-gradient(90deg, transparent, rgba(96,165,250,.9), rgba(255,255,255,.95)); filter: drop-shadow(0 0 6px rgba(96,165,250,.9)); animation: streak 6s linear infinite; opacity:0; }
-    .streak.red { background:linear-gradient(90deg, transparent, rgba(248,113,113,.85), rgba(255,200,200,.9)); filter: drop-shadow(0 0 6px rgba(248,113,113,.8)); animation-direction: reverse; }
-    @keyframes streak { 0% { transform: translateX(-30vw); opacity:0 } 10% { opacity:.55 } 90% { opacity:.55 } 100% { transform: translateX(130vw); opacity:0 } }
-    .float-card { animation: floaty 6s ease-in-out infinite; }
-    .float-card.d2 { animation-delay: -2s; } .float-card.d3 { animation-delay: -4s; }
-    @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-    .pop-in { animation: popin .6s cubic-bezier(.2,.8,.2,1.2) both; }
-    @keyframes popin { from { opacity:0; transform: translateY(14px) scale(.96) } to { opacity:1; transform:none } }
-    .live-dot { position:relative; } .live-dot::after { content:''; position:absolute; inset:-4px; border-radius:9999px; border:2px solid currentColor; opacity:.6; animation: ping 1.6s ease-out infinite; }
-    @keyframes ping { from { transform: scale(.6); opacity:.7 } to { transform: scale(1.6); opacity:0 } }
-    .text-shine { background: linear-gradient(90deg, #93C5FD, #FFFFFF 40%, #60A5FA 60%, #93C5FD); background-size: 200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation: shine 6s linear infinite; }
-    @keyframes shine { to { background-position: 200% center; } }
-
-    /* marquee */
-    .marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-    .marquee-track { display:flex; gap:2.5rem; width:max-content; animation: marquee 35s linear infinite; }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-
     /* product tour tabs */
     .tour-tab { border:1px solid #E2E8F0; background:#fff; color:#334155; }
     .tour-tab[aria-selected="true"] { background:#0F172A; color:#fff; border-color:#0F172A; box-shadow: 0 10px 24px -12px rgba(15,23,42,.6); }
@@ -120,12 +98,10 @@
     .sticky-cta { transform: translateY(120%); transition: transform .3s ease; }
     .sticky-cta.show { transform: none; }
 
-    @media (prefers-reduced-motion: reduce) {
-        .streak, .float-card, .text-shine, .marquee-track, .live-dot::after { animation: none !important; }
-        .streak { display:none; }
-    }
 </style>
 @endpush
+
+@section('no_footer_cta', '1')
 
 @section('content')
 @php
