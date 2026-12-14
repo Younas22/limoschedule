@@ -85,38 +85,21 @@
 </script>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Team', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Team', null]],
+    'eyebrow' => 'Our team',
+    'title' => 'The people behind',
+    'shine' => 'your booking platform.',
+    'lead' => 'A focused team building and supporting technology for transportation businesses &mdash; and helping every customer launch fast.',
+    'primary' => ['Talk to Our Team', route('contact')],
+    'secondary' => ['We are hiring', route('careers')],
+    'proof' => [],
+])
 
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-32 lg:pb-20 text-center">
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Our Team</span>
-        </div>
-
-        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
-            Meet the Team Behind LimoSchedule
-        </h1>
-
-        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto">
-            A team focused on building practical technology for modern transportation businesses.
-        </p>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      TEAM GRID
@@ -229,33 +212,7 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     FINAL CTA
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
+@include('partials.brand._cta-band')
 
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-9" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
-            Have Questions About LimoSchedule?
-        </h2>
-
-        <a href="{{ route('contact') }}"
-           class="btn-cta inline-flex items-center justify-center gap-2.5 bg-[#3B82F6] text-white font-bold px-9 py-4 rounded-xl text-[15.5px] border border-blue-500/30 mb-5">
-            <span>Talk to Us</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <div class="text-[13px]">
-            <span class="text-slate-500">Prefer WhatsApp?</span>
-            <a href="https://wa.me/923460820722?text=Hi%2C%20I%20have%20a%20question%20about%20LimoSchedule." target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
-                Talk to an Expert
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-        </div>
-    </div>
-</section>
 
 @endsection
