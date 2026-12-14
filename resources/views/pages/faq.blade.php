@@ -104,8 +104,20 @@
 </script>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
-<section id="faq" class="relative py-28 lg:py-36 overflow-hidden" style="background: #FFFFFF;">
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['FAQ', null]],
+    'eyebrow' => 'FAQ',
+    'title' => 'Questions before you launch?',
+    'shine' => 'Straight answers.',
+    'lead' => 'Pricing, setup, features and ownership &mdash; everything people ask before getting LimoSchedule. Still unsure? We reply within 4 hours.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['Ask on WhatsApp', 'https://wa.me/923460820722?text=Hi%2C%20I%20have%20a%20question%20about%20LimoSchedule.'],
+    'proof' => [],
+])
+<section id="faq" class="relative py-16 lg:py-24 overflow-hidden" style="background: #FFFFFF;">
 @php
     $breadcrumbs = [
         ['label' => 'Home', 'url' => url('/')],
@@ -118,9 +130,9 @@
 
         <!-- Header -->
         <div class="text-center mb-16 lg:mb-20 section-fade">
-            <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.1] mb-5 text-slate-900">
+            <h2 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.1] mb-5 text-slate-900">
                 Questions Before You Launch?
-            </h1>
+            </h2>
             <p class="text-slate-600 text-[16.5px] leading-relaxed">
                 Everything you need to know before getting your LimoSchedule platform.
             </p>
@@ -412,4 +424,5 @@
 
     </div>
 </section>
+@include('partials.brand._cta-band')
 @endsection
