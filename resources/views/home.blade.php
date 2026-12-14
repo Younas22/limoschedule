@@ -74,26 +74,56 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
 <style>
     .select2-container { width: 100% !important; }
-    .select2-container--default .select2-selection--single {
-        background: #fff !important; border: 1px solid #CBD5E1 !important; border-radius: 10px !important;
-        height: 46px !important; display: flex !important; align-items: center !important;
-    }
-    .select2-container--default .select2-selection--single .select2-selection__rendered { color: #0F172A !important; line-height: 46px !important; padding-left: 14px !important; font-size: 15px !important; }
-    .select2-container--default .select2-selection--single .select2-selection__placeholder { color: #94A3B8 !important; }
-    .select2-container--default .select2-selection--single .select2-selection__arrow { height: 46px !important; right: 10px !important; }
-    .select2-container--open .select2-selection--single { border-color: #2563EB !important; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
-    .select2-dropdown { border: 1px solid #E2E8F0 !important; border-radius: 10px !important; box-shadow: 0 20px 50px rgba(15,23,42,.12) !important; overflow: hidden; }
-    .select2-search--dropdown .select2-search__field { border: 1px solid #CBD5E1 !important; border-radius: 8px !important; padding: 8px 10px !important; font-size: 14px !important; }
-    .select2-results__option { font-size: 14px !important; padding: 8px 14px !important; color: #334155; }
-    .select2-container--default .select2-results__option--highlighted[aria-selected] { background: #EFF6FF !important; color: #1D4ED8 !important; }
+    .select2-container--default .select2-selection--single { background:#fff !important; border:1px solid #CBD5E1 !important; border-radius:10px !important; height:46px !important; display:flex !important; align-items:center !important; }
+    .select2-container--default .select2-selection--single .select2-selection__rendered { color:#0F172A !important; line-height:46px !important; padding-left:14px !important; font-size:15px !important; }
+    .select2-container--default .select2-selection--single .select2-selection__placeholder { color:#94A3B8 !important; }
+    .select2-container--default .select2-selection--single .select2-selection__arrow { height:46px !important; right:10px !important; }
+    .select2-container--open .select2-selection--single { border-color:#2563EB !important; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+    .select2-dropdown { border:1px solid #E2E8F0 !important; border-radius:10px !important; box-shadow:0 20px 50px rgba(15,23,42,.12) !important; overflow:hidden; }
+    .select2-search--dropdown .select2-search__field { border:1px solid #CBD5E1 !important; border-radius:8px !important; padding:8px 10px !important; font-size:14px !important; }
+    .select2-results__option { font-size:14px !important; padding:8px 14px !important; color:#334155; }
+    .select2-container--default .select2-results__option--highlighted[aria-selected] { background:#EFF6FF !important; color:#1D4ED8 !important; }
 
-    .hero-bg {
-        background:
-            radial-gradient(60rem 30rem at 85% -10%, rgba(37,99,235,.10), transparent 60%),
-            radial-gradient(40rem 24rem at -10% 10%, rgba(56,189,248,.08), transparent 60%),
-            #fff;
+    /* ── Brand hero (night-drive) ── */
+    .hero-night { background: radial-gradient(70rem 40rem at 75% 0%, #1E3A8A 0%, rgba(30,58,138,0) 60%), radial-gradient(50rem 30rem at 0% 100%, rgba(37,99,235,.35), transparent 60%), #070B16; }
+    .hero-night .grid-lines { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+    .streak { position:absolute; left:0; opacity:0; height:2px; border-radius:2px; background:linear-gradient(90deg, transparent, rgba(96,165,250,.9), rgba(255,255,255,.95)); filter: drop-shadow(0 0 6px rgba(96,165,250,.9)); animation: streak 6s linear infinite; opacity:0; }
+    .streak.red { background:linear-gradient(90deg, transparent, rgba(248,113,113,.85), rgba(255,200,200,.9)); filter: drop-shadow(0 0 6px rgba(248,113,113,.8)); animation-direction: reverse; }
+    @keyframes streak { 0% { transform: translateX(-30vw); opacity:0 } 10% { opacity:.55 } 90% { opacity:.55 } 100% { transform: translateX(130vw); opacity:0 } }
+    .float-card { animation: floaty 6s ease-in-out infinite; }
+    .float-card.d2 { animation-delay: -2s; } .float-card.d3 { animation-delay: -4s; }
+    @keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+    .pop-in { animation: popin .6s cubic-bezier(.2,.8,.2,1.2) both; }
+    @keyframes popin { from { opacity:0; transform: translateY(14px) scale(.96) } to { opacity:1; transform:none } }
+    .live-dot { position:relative; } .live-dot::after { content:''; position:absolute; inset:-4px; border-radius:9999px; border:2px solid currentColor; opacity:.6; animation: ping 1.6s ease-out infinite; }
+    @keyframes ping { from { transform: scale(.6); opacity:.7 } to { transform: scale(1.6); opacity:0 } }
+    .text-shine { background: linear-gradient(90deg, #93C5FD, #FFFFFF 40%, #60A5FA 60%, #93C5FD); background-size: 200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation: shine 6s linear infinite; }
+    @keyframes shine { to { background-position: 200% center; } }
+
+    /* marquee */
+    .marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .marquee-track { display:flex; gap:2.5rem; width:max-content; animation: marquee 35s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* product tour tabs */
+    .tour-tab { border:1px solid #E2E8F0; background:#fff; color:#334155; }
+    .tour-tab[aria-selected="true"] { background:#0F172A; color:#fff; border-color:#0F172A; box-shadow: 0 10px 24px -12px rgba(15,23,42,.6); }
+    .tour-panel { display:none; } .tour-panel.is-active { display:grid; animation: popin .5s ease both; }
+
+    /* savings calculator */
+    input[type=range].calc { -webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:9999px; background: linear-gradient(90deg,#2563EB var(--p,40%),#E2E8F0 var(--p,40%)); outline:none; }
+    input[type=range].calc::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:#fff; border:3px solid #2563EB; box-shadow:0 4px 12px rgba(37,99,235,.4); cursor:pointer; }
+    input[type=range].calc::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid #2563EB; cursor:pointer; }
+
+    /* mobile sticky CTA */
+    .sticky-cta { transform: translateY(120%); transition: transform .3s ease; }
+    .sticky-cta.show { transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .streak, .float-card, .text-shine, .marquee-track, .live-dot::after { animation: none !important; }
+        .streak { display:none; }
     }
-    .mock-chip { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 10px 30px -15px rgba(15,23,42,.3); }
 </style>
 @endpush
 
@@ -102,344 +132,351 @@
     $waExpert = 'https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20white-label%20chauffeur%20platform.%20Can%20I%20talk%20to%20an%20expert%3F';
 @endphp
 
-{{-- ═════════════════════════ HERO ═════════════════════════ --}}
-<section id="hero" class="hero-bg relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 sm:pt-20 lg:pt-24">
-        <div class="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-10 items-center">
+{{-- ═════════════════════════ HERO — brand night drive ═════════════════════════ --}}
+<section id="hero" class="hero-night relative overflow-hidden text-white">
+    <div class="grid-lines absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <span class="streak" style="top:22%; width:220px; animation-delay:0s"></span>
+        <span class="streak red" style="top:38%; width:160px; animation-delay:1.8s; animation-duration:7s"></span>
+        <span class="streak" style="top:61%; width:280px; animation-delay:3.2s; animation-duration:5s"></span>
+        <span class="streak red" style="top:78%; width:190px; animation-delay:.9s; animation-duration:8s"></span>
+        <span class="streak" style="top:88%; width:140px; animation-delay:4.4s; animation-duration:6.5s"></span>
+    </div>
 
-            <div class="text-center lg:text-left">
-                <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-[12.5px] font-semibold text-blue-700">
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                    White-label chauffeur technology
-                </span>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 lg:pt-24 lg:pb-28">
+        <div class="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-8 items-center">
+            <div class="text-center lg:text-left pop-in">
+                <a href="{{ route('pricing') }}" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-1.5 pr-3.5 py-1 text-[13px] text-blue-100 hover:bg-white/10 transition">
+                    <span class="rounded-full bg-blue-600 px-2 py-0.5 text-[11.5px] font-bold text-white">NEW</span>
+                    Own your platform for $1,999 &mdash; no monthly fees
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </a>
 
-                <h1 class="mt-6 text-slate-900 font-extrabold tracking-tight leading-[1.08]" style="font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.6rem);">
-                    Limo, Taxi &amp; Chauffeur <span class="text-blue-600">Booking Software</span> &mdash; Pay Once, Own It
+                <h1 class="mt-7 font-extrabold tracking-tight leading-[1.06]">
+                    <span class="block text-slate-200" style="font-size: clamp(1.5rem, 1rem + 1.6vw, 2.2rem);">Limo, Taxi &amp; Chauffeur Booking Software</span>
+                    <span class="block mt-2 text-shine" style="font-size: clamp(2.5rem, 1.3rem + 3.6vw, 3.9rem);">Your Brand.<br>Pay Once.</span>
                 </h1>
 
-                <p class="mt-6 text-[17px] sm:text-lg leading-relaxed text-slate-600 max-w-xl mx-auto lg:mx-0">
-                    Launch your own branded booking platform: a website, customer panel, driver panel and admin dashboard. Ready in about 30 minutes for a <strong class="text-slate-900 font-semibold">$1,999 one-time payment</strong> &mdash; no monthly fees.
+                <p class="mt-6 text-[17.5px] sm:text-lg leading-relaxed text-slate-300 max-w-xl mx-auto lg:mx-0">
+                    Stop losing rides to missed calls and WhatsApp chaos. Get your own booking website, customer app, driver app and admin dashboard &mdash; <strong class="text-white">live in about 30 minutes</strong>, under your brand, for a single <strong class="text-white">$1,999</strong> payment.
                 </p>
 
-                <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                    <a href="#contact" class="btn-cta btn-primary" style="padding: 15px 28px; font-size: 16px;">
-                        <span>Get Started Today</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                    <a href="#contact" class="btn-cta btn-primary" style="padding: 16px 30px; font-size: 16.5px;">
+                        <span>Book My Free Demo</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
-                    <a href="{{ route('demo') }}" class="btn-outline-light" style="padding: 15px 28px; font-size: 16px;">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 001.5.86l11.04-6.86a1 1 0 000-1.72L9.5 4.28A1 1 0 008 5.14z"/></svg>
-                        <span>See the Live Demo</span>
+                    <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-white/5 px-7 py-4 text-[16px] font-semibold text-white hover:bg-white/10 transition">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
+                        WhatsApp an Expert
                     </a>
                 </div>
 
-                <ul class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-2.5 text-[14px] text-slate-700 max-w-xl mx-auto lg:mx-0 check-list text-left">
-                    <li>One-time payment</li>
-                    <li>100% white-label</li>
-                    <li>30-minute setup</li>
-                    <li>Stripe &amp; PayPal</li>
-                    <li>Google Maps</li>
-                    <li>Unlimited bookings</li>
+                <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14px] text-slate-300">
+                    <li class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Setup done for you</li>
+                    <li class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>0% commission per ride</li>
+                    <li class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reply within 4 hours</li>
                 </ul>
             </div>
 
+            {{-- Product visual with live, animated booking cards --}}
             <div class="relative">
+                <div class="absolute -inset-10 bg-blue-600/25 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
                 <img src="{{ asset('public/assets/images/home-showcase/showcase-admin.webp') }}"
                      alt="LimoSchedule admin dashboard with live dispatch map, bookings and revenue"
-                     width="1024" height="683" class="w-full h-auto" loading="eager" fetchpriority="high" decoding="async">
+                     width="1024" height="683" class="relative w-full h-auto drop-shadow-2xl" loading="eager" fetchpriority="high" decoding="async">
+
+                <div class="float-card absolute -left-2 sm:-left-6 top-[8%] w-[250px] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg></span>
+                        <div class="min-w-0">
+                            <p class="text-[12px] text-slate-500 leading-none whitespace-nowrap">New booking &middot; just now</p>
+                            <p class="text-[13.5px] font-bold mt-1 truncate" data-rotate-booking>JFK &rarr; Manhattan</p>
+                        </div>
+                        <span class="ml-auto text-[13px] font-bold text-green-600" data-rotate-fare>$120</span>
+                    </div>
+                </div>
+
+                <div class="float-card d2 absolute -right-2 sm:-right-4 top-[46%] w-[200px] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
+                    <p class="text-[12px] text-slate-500">Revenue this month</p>
+                    <p class="text-[22px] font-extrabold tracking-tight mt-0.5">$<span data-count-to="24580">24,580</span></p>
+                    <p class="text-[12px] font-semibold text-green-600">&uarr; paid via Stripe &amp; PayPal</p>
+                </div>
+
+                <div class="float-card d3 absolute left-[12%] -bottom-4 rounded-full bg-white text-slate-900 pl-2 pr-4 py-2 shadow-2xl hidden sm:flex items-center gap-2.5" aria-hidden="true">
+                    <span class="live-dot w-2.5 h-2.5 rounded-full bg-green-500 text-green-500"></span>
+                    <span class="text-[13px] font-semibold">Driver assigned &middot; on the way</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="mt-6 lg:mt-2 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <img src="{{ asset('public/assets/images/hero/fleet-strip.webp') }}"
-             alt="Luxury chauffeur fleet — stretch limousine, executive sedans, SUV and passenger van"
-             width="1672" height="225" class="w-full h-auto mix-blend-multiply" loading="lazy" decoding="async">
-    </div>
-</section>
-
-{{-- ═════════════════════════ INTEGRATIONS STRIP ═════════════════════════ --}}
-<section aria-label="Built-in integrations" class="border-y border-slate-200 bg-slate-50">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] font-medium text-slate-600">
-        <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-slate-400">Built in</span>
-        @foreach(['Stripe & PayPal payments','Google Maps','Browser push notifications','Multi-language','Multi-currency','Mobile responsive'] as $item)
-            <span class="inline-flex items-center gap-2">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                {{ $item }}
-            </span>
-        @endforeach
-    </div>
-</section>
-
-{{-- ═════════════════════════ WHAT IS ═════════════════════════ --}}
-<section id="what-is-limoschedule" class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        <div class="section-fade">
-            <p class="eyebrow">What is LimoSchedule?</p>
-            <h2 class="section-title mt-3">Limo, taxi &amp; chauffeur booking software, explained</h2>
-            <p class="section-lead mt-5">
-                Limo booking software lets a limo, black car, taxi or chauffeur business take reservations online, assign drivers, calculate fares automatically and run the whole operation from one dashboard &mdash; instead of phone calls and paper schedules.
-            </p>
-            <p class="section-lead mt-4">
-                LimoSchedule is exactly that, under <strong class="text-slate-900 font-semibold">your</strong> brand and domain, for one <strong class="text-slate-900 font-semibold">$1,999 payment</strong>.
-            </p>
-        </div>
-        <div class="section-fade card p-7 sm:p-9 bg-slate-50">
-            <p class="text-slate-900 font-bold text-lg">Everything included in one license</p>
-            <ul class="mt-5 space-y-3.5 text-[15.5px] text-slate-700 check-list">
-                <li>A branded booking website with live fare quotes</li>
-                <li>A customer panel for bookings, payments and invoices</li>
-                <li>A driver panel for assigned trips and earnings</li>
-                <li>An admin dashboard for bookings, fleet, pricing and reports</li>
-                <li>Setup done for you &mdash; your logo, colors and domain</li>
-                <li>No per-booking, per-driver or monthly fees</li>
-            </ul>
-            <p class="mt-6 text-[14px] text-slate-500">Built for limo services, black car operators, taxi companies, chauffeur and airport transfer services, and corporate, wedding, event, hotel, tour and party bus transportation.</p>
+    {{-- Value strip --}}
+    <div class="relative border-t border-white/10 bg-white/[.03]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div><p class="text-3xl sm:text-4xl font-extrabold">$<span data-count-to="1999">1,999</span></p><p class="mt-1 text-[13.5px] text-slate-400">one-time, forever</p></div>
+            <div><p class="text-3xl sm:text-4xl font-extrabold"><span data-count-to="4">4</span> apps</p><p class="mt-1 text-[13.5px] text-slate-400">website, customer, driver, admin</p></div>
+            <div><p class="text-3xl sm:text-4xl font-extrabold">~<span data-count-to="30">30</span> min</p><p class="mt-1 text-[13.5px] text-slate-400">to go live</p></div>
+            <div><p class="text-3xl sm:text-4xl font-extrabold"><span data-count-to="0">0</span>%</p><p class="mt-1 text-[13.5px] text-slate-400">commission on your rides</p></div>
         </div>
     </div>
 </section>
 
-{{-- ═════════════════════════ FOUR PANELS ═════════════════════════ --}}
+{{-- ═════════════════════════ FEATURE MARQUEE ═════════════════════════ --}}
+<section aria-label="Built-in features" class="border-b border-slate-200 bg-white py-5">
+    <div class="marquee overflow-hidden">
+        <div class="marquee-track text-[15px] font-semibold text-slate-500">
+            @for($r = 0; $r < 2; $r++)
+                @foreach(['Online booking website','Live fare calculator','Stripe & PayPal','Google Maps','Driver app','Customer portal','Admin dashboard','Push notifications','Multi-language','Multi-currency','Coupon codes','PDF invoices','AI voice agent','100% white-label'] as $chip)
+                <span class="inline-flex items-center gap-2 whitespace-nowrap" @if($r) aria-hidden="true" @endif>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>{{ $chip }}
+                </span>
+                @endforeach
+            @endfor
+        </div>
+    </div>
+</section>
+
+{{-- ═════════════════════════ PROBLEM ═════════════════════════ --}}
+<section id="what-is-limoschedule" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center section-fade">
+            <p class="eyebrow">Sound familiar?</p>
+            <h2 class="section-title mt-3">Every missed call is a ride your competitor gets.</h2>
+            <p class="section-lead mt-4">Most limo, taxi and chauffeur businesses still run on phone calls, WhatsApp and spreadsheets. It works &mdash; until it costs you customers.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-5">
+            @foreach([
+                ['Bookings slip through the cracks', 'Calls after hours go unanswered and messages get buried. Customers simply book someone else.', '<path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/><path d="M17 2l5 5M22 2l-5 5"/>'],
+                ['Quotes take too long', 'Working out every price by hand means slow replies and inconsistent fares — and lost trust.', '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'],
+                ['Software rent never ends', 'Monthly SaaS fees, per-driver charges and commissions grow every time your business does.', '<path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>'],
+            ] as $i => $pain)
+            <div class="card p-7 section-fade" style="transition-delay: {{ $i * .08 }}s">
+                <span class="icon-tile !bg-red-50 !text-red-600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $pain[2] !!}</svg></span>
+                <h3 class="mt-5 text-slate-900 text-[19px] font-bold">{{ $pain[0] }}</h3>
+                <p class="mt-2 text-[15.5px] leading-relaxed text-slate-600">{{ $pain[1] }}</p>
+            </div>
+            @endforeach
+        </div>
+
+        <div class="mt-10 rounded-2xl bg-slate-950 text-white p-8 sm:p-10 grid lg:grid-cols-[1fr_auto] gap-6 items-center section-fade">
+            <div>
+                <p class="text-[13px] font-bold uppercase tracking-[0.12em] text-blue-400">The fix</p>
+                <p class="mt-2 text-2xl sm:text-[28px] font-extrabold tracking-tight leading-snug">LimoSchedule takes bookings, prices rides, collects payment and sends trips to drivers &mdash; automatically, 24/7, under your brand.</p>
+            </div>
+            <a href="{{ route('demo') }}" class="btn-cta btn-primary shrink-0" style="padding: 15px 26px;"><span>See it in action</span></a>
+        </div>
+    </div>
+</section>
+
+{{-- ═════════════════════════ PRODUCT TOUR (tabs) ═════════════════════════ --}}
 <section id="platform-modules" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto section-fade">
-            <p class="eyebrow">One platform, four experiences</p>
-            <h2 class="section-title mt-3">Built for the way transportation businesses work</h2>
-            <p class="section-lead mt-4">Four connected apps that share the same bookings, drivers and payments &mdash; so nothing gets lost between your website, your team and your customers.</p>
+            <p class="eyebrow">One platform, four apps</p>
+            <h2 class="section-title mt-3">Everything you need to run your business &mdash; already built</h2>
+            <p class="section-lead mt-4">Your website, your customers, your drivers and your office, connected in real time.</p>
         </div>
 
         @php
-            $panels = [
-                ['Public Website', 'Show your fleet, take guest bookings and give live fare quotes — built to turn visitors into customers.', 'showcase-website.webp', 'website-features', 'Website features', 'LimoSchedule booking website shown on a laptop'],
-                ['Customer Panel', 'Customers book rides, track drivers, pay and download invoices from any device.', 'showcase-customer.webp', 'customer-panel-features', 'Customer panel features', 'LimoSchedule customer panel on a laptop'],
-                ['Driver Panel', 'Drivers see assigned rides, update trip progress and track their earnings.', 'showcase-driver.webp', 'driver-panel-features', 'Driver panel features', 'LimoSchedule driver panel on a laptop'],
-                ['Admin Panel', 'Control bookings, fleet, pricing, payments, reports and settings from one place.', 'showcase-admin.webp', 'admin-panel-features', 'Admin panel features', 'LimoSchedule admin panel on a laptop'],
+            $tour = [
+                ['website', 'Booking Website', 'showcase-website.webp', 'Turn website visitors into paid bookings', 'A fast, branded booking site that quotes a live fare and takes payment on the spot — even at 2 AM.', ['One-way, round-trip, hourly & airport rides', 'Live fare quote before checkout', 'Stripe & PayPal payments', 'Coupon codes and multi-currency'], 'website-features'],
+                ['customer', 'Customer Panel', 'showcase-customer.webp', 'Give clients a 5-star, self-service experience', 'Customers book again in seconds, follow their driver and download invoices — without calling your office.', ['Upcoming rides and trip history', 'Driver tracking', 'Payments and PDF invoices', 'Works on any phone'], 'customer-panel-features'],
+                ['driver', 'Driver Panel', 'showcase-driver.webp', 'Drivers always know the next job', 'Assigned trips land straight on the driver’s phone with every detail. No more calls, no more mix-ups.', ['Assigned trips with pickup & drop-off', 'One-tap status updates', 'Earnings overview', 'Google Maps addresses'], 'driver-panel-features'],
+                ['admin', 'Admin Dashboard', 'showcase-admin.webp', 'Run the whole operation from one screen', 'See every booking, driver, vehicle and payment in one place — and make decisions with real numbers.', ['Bookings, dispatch & fleet', 'Pricing rules and surge pricing', 'Revenue reports', 'Team access with roles'], 'admin-panel-features'],
             ];
         @endphp
-        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            @foreach($panels as $i => $p)
-            <a href="{{ route($p[3]) }}" class="card card-hover group flex flex-col overflow-hidden section-fade" style="transition-delay: {{ $i * 0.05 }}s">
-                <div class="bg-gradient-to-b from-blue-50 to-white px-3 pt-4">
-                    <img src="{{ asset('public/assets/images/home-showcase/'.$p[2]) }}" alt="{{ $p[5] }}" width="1024" height="683" class="w-full h-auto" loading="lazy" decoding="async">
-                </div>
-                <div class="p-6 flex flex-col flex-1">
-                    <h3 class="text-slate-900 text-[19px] font-bold">{{ $p[0] }}</h3>
-                    <p class="mt-2 text-[15px] leading-relaxed text-slate-600 flex-1">{{ $p[1] }}</p>
-                    <span class="mt-5 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-blue-600 group-hover:gap-2.5 transition-all">
-                        {{ $p[4] }}
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </span>
-                </div>
-            </a>
+
+        <div class="mt-12 flex flex-wrap justify-center gap-2.5" role="tablist" aria-label="Product tour">
+            @foreach($tour as $i => $t)
+            <button type="button" role="tab" id="tab-{{ $t[0] }}" aria-controls="panel-{{ $t[0] }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" class="tour-tab rounded-full px-5 py-2.5 text-[15px] font-semibold transition" data-tab="{{ $t[0] }}">{{ $t[1] }}</button>
             @endforeach
+        </div>
+
+        <div class="mt-10">
+            @foreach($tour as $i => $t)
+            <div id="panel-{{ $t[0] }}" role="tabpanel" aria-labelledby="tab-{{ $t[0] }}" class="tour-panel {{ $i === 0 ? 'is-active' : '' }} lg:grid-cols-[1.15fr_1fr] gap-10 items-center rounded-3xl bg-white border border-slate-200 p-6 sm:p-10">
+                <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-3">
+                    <img src="{{ asset('public/assets/images/home-showcase/'.$t[2]) }}" alt="LimoSchedule {{ $t[1] }}" width="1024" height="683" class="w-full h-auto" loading="lazy" decoding="async">
+                </div>
+                <div>
+                    <h3 class="text-slate-900 text-2xl sm:text-[28px] font-extrabold tracking-tight leading-snug">{{ $t[3] }}</h3>
+                    <p class="mt-3 text-[16.5px] leading-relaxed text-slate-600">{{ $t[4] }}</p>
+                    <ul class="mt-6 space-y-3 text-[15.5px] text-slate-700 check-list">
+                        @foreach($t[5] as $b)<li>{{ $b }}</li>@endforeach
+                    </ul>
+                    <a href="{{ route($t[6]) }}" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-blue-600 hover:gap-2.5 transition-all">Explore {{ $t[1] }} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ═════════════════════════ SAVINGS CALCULATOR ═════════════════════════ --}}
+<section id="comparison" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="section-fade">
+            <p class="eyebrow">Own it, don&rsquo;t rent it</p>
+            <h2 class="section-title mt-3">How much is renting software really costing you?</h2>
+            <p class="section-lead mt-4">Publicly listed prices for competing limo platforms run roughly <strong class="text-slate-900">$99&ndash;$349 per month</strong>. That&rsquo;s $1,188&ndash;$4,188 in the first year alone &mdash; and it never stops. LimoSchedule is one $1,999 payment.</p>
+            <ul class="mt-6 space-y-3 text-[15.5px] text-slate-700 check-list">
+                <li>No subscription, no per-driver or per-booking fees</li>
+                <li>Same price for a one-car operator and a growing fleet</li>
+                <li>Your brand and domain &mdash; not ours</li>
+            </ul>
+        </div>
+
+        <div class="card p-7 sm:p-9 shadow-[0_30px_60px_-30px_rgba(37,99,235,.4)] section-fade" id="savings-calc">
+            <label for="saas-fee" class="flex items-baseline justify-between gap-4">
+                <span class="text-slate-900 font-bold text-[17px]">Your monthly software fee</span>
+                <span class="text-blue-600 font-extrabold text-2xl">$<span id="fee-out">199</span><span class="text-[14px] font-semibold text-slate-500">/mo</span></span>
+            </label>
+            <input id="saas-fee" type="range" min="49" max="499" step="10" value="199" class="calc mt-5" aria-describedby="savings-result">
+            <div class="mt-2 flex justify-between text-[12.5px] text-slate-400"><span>$49</span><span>$499</span></div>
+
+            <div class="mt-7 grid grid-cols-3 gap-3 text-center" id="savings-result" aria-live="polite">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-[12.5px] text-slate-500">1 year</p><p class="text-[17px] font-bold text-slate-900">$<span data-years="1"></span></p></div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-[12.5px] text-slate-500">3 years</p><p class="text-[17px] font-bold text-slate-900">$<span data-years="3"></span></p></div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-[12.5px] text-slate-500">5 years</p><p class="text-[17px] font-bold text-slate-900">$<span data-years="5"></span></p></div>
+            </div>
+            <div class="mt-5 rounded-2xl bg-green-50 border border-green-200 p-5 text-center">
+                <p class="text-[14px] font-semibold text-green-700">You keep with LimoSchedule over 5 years</p>
+                <p class="mt-1 text-4xl font-extrabold tracking-tight text-green-700">$<span id="save-5">0</span></p>
+            </div>
+            <a href="#contact" class="btn-cta btn-primary w-full mt-6"><span>Stop renting &mdash; get my demo</span></a>
+            <p class="mt-3 text-center text-[12.5px] text-slate-400">Estimate: monthly fee &times; months, minus $1,999. Hosting and payment-processor fees not included.</p>
         </div>
     </div>
 </section>
 
 {{-- ═════════════════════════ HOW IT WORKS ═════════════════════════ --}}
-<section id="launch-process" class="py-20 lg:py-28">
+<section id="launch-process" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto section-fade">
             <p class="eyebrow">Done-for-you launch</p>
-            <h2 class="section-title mt-3">From setup to your first booking &mdash; fast</h2>
-            <p class="section-lead mt-4">We handle the setup so you can focus on running your business. No development project, no complicated configuration.</p>
+            <h2 class="section-title mt-3">Live in 3 simple steps. We do the heavy lifting.</h2>
         </div>
-
-        @php
-            $steps = [
-                ['Make it yours', 'Send us your logo, brand colors, domain, currency and languages.'],
-                ['We set it up', 'We configure your website, customer, driver and admin panels for you.'],
-                ['Go live & take bookings', 'Review it, switch it on and start accepting online bookings and payments.'],
-            ];
-        @endphp
         <ol class="mt-14 grid md:grid-cols-3 gap-5 relative">
-            @foreach($steps as $i => $s)
-            <li class="card p-7 section-fade" style="transition-delay: {{ $i * 0.08 }}s">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold text-[15px]">{{ $i + 1 }}</span>
-                <h3 class="mt-5 text-slate-900 text-[19px] font-bold">{{ $s[0] }}</h3>
-                <p class="mt-2 text-[15.5px] leading-relaxed text-slate-600">{{ $s[1] }}</p>
+            <div class="hidden md:block absolute top-[34px] left-[16%] right-[16%] h-[2px] bg-gradient-to-r from-blue-200 via-blue-500 to-blue-200" aria-hidden="true"></div>
+            @foreach([
+                ['Send your brand', 'Logo, colors, domain, currency and languages. That’s all we need.'],
+                ['We set it all up', 'We configure your website, customer, driver and admin panels for you.'],
+                ['Start taking bookings', 'Switch it on and accept online bookings and payments the same day.'],
+            ] as $i => $s)
+            <li class="relative text-center section-fade" style="transition-delay: {{ $i * .1 }}s">
+                <span class="relative z-10 mx-auto flex items-center justify-center w-[68px] h-[68px] rounded-full bg-white border-2 border-blue-600 text-blue-600 text-2xl font-extrabold shadow-[0_10px_30px_-10px_rgba(37,99,235,.6)]">{{ $i + 1 }}</span>
+                <h3 class="mt-6 text-slate-900 text-[20px] font-bold">{{ $s[0] }}</h3>
+                <p class="mt-2 text-[15.5px] leading-relaxed text-slate-600 max-w-xs mx-auto">{{ $s[1] }}</p>
             </li>
             @endforeach
         </ol>
-
-        <div class="mt-8 rounded-2xl bg-blue-600 px-6 py-7 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left section-fade">
-            <div>
-                <p class="text-white text-xl sm:text-2xl font-extrabold tracking-tight">Ready in as little as 30 minutes</p>
-                <p class="text-blue-100 text-[15px] mt-1">Once your branding and business settings are in place.</p>
-            </div>
-            <a href="{{ route('how-it-works') }}" class="inline-flex items-center gap-2 rounded-[10px] bg-white px-5 py-3 text-[15px] font-semibold text-blue-700 hover:bg-blue-50">
-                How setup works
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-        </div>
+        <p class="mt-12 text-center text-[15px] text-slate-600 section-fade">Ready in as little as 30 minutes once your branding is in place. <a href="{{ route('how-it-works') }}" class="font-semibold text-blue-600 hover:underline">See how setup works &rarr;</a></p>
     </div>
 </section>
 
 {{-- ═════════════════════════ FEATURES ═════════════════════════ --}}
-<section id="capabilities" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
+<section id="capabilities" class="py-20 lg:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto section-fade">
             <p class="eyebrow">Complete feature set</p>
-            <h2 class="section-title mt-3">One platform. Every daily operation covered.</h2>
-            <p class="section-lead mt-4">Everything your team needs to manage bookings, customers, drivers and payments.</p>
+            <h2 class="section-title mt-3">Built to win more rides and save hours every day</h2>
         </div>
-
         @php
             $features = [
-                ['Advanced booking', 'Point-to-point, hourly and airport rides with vehicle choice, passengers and pickup time.', '<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/>'],
-                ['Fare calculator', 'Automatic pricing from base fare, distance and surcharges, based on your rules.', '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/>'],
-                ['Booking management', 'Every booking in one list with status — confirmed, assigned, on the way, completed.', '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'],
-                ['Customer management', 'Customer profiles, contact details and full booking history in one place.', '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>'],
-                ['Driver management', 'Add drivers, assign trips and see who is active or on a ride.', '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v7M4.9 19.1L9.9 14M19.1 19.1L14.1 14"/>'],
-                ['Online payments', 'Customers pay by card with Stripe or with PayPal when they book.', '<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>'],
-                ['Multi-language & currency', 'Serve customers in their language and show prices in USD, EUR, GBP, AED and more.', '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>'],
-                ['Mobile responsive', 'Works smoothly on desktop, tablet and phone for customers, drivers and staff.', '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>'],
+                ['Take bookings 24/7', 'Point-to-point, hourly and airport rides with vehicle choice — even while you sleep.', '<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/>'],
+                ['Instant, accurate fares', 'Prices calculated from your base fare, distance and surcharges. No more manual quotes.', '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h8"/>'],
+                ['Get paid upfront', 'Customers pay by card with Stripe or with PayPal when they book. Fewer no-shows.', '<rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/>'],
+                ['Dispatch in a click', 'Assign drivers from the dashboard and see every ride’s status live.', '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v7M4.9 19.1L9.9 14M19.1 19.1L14.1 14"/>'],
+                ['Never miss a booking', 'Browser push notifications alert your team the moment a ride is booked.', '<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'],
+                ['Sell worldwide', 'Multi-language and multi-currency for international travelers.', '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>'],
+                ['AI voice agent', 'An AI agent that answers booking calls around the clock.', '<path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>'],
+                ['100% your brand', 'Your logo, colors and domain. Customers never see our name.', '<path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><path d="M7 7h.01"/>'],
             ];
         @endphp
         <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             @foreach($features as $i => $f)
-            <div class="card p-6 section-fade" style="transition-delay: {{ ($i % 4) * 0.05 }}s">
-                <span class="icon-tile">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $f[2] !!}</svg>
-                </span>
+            <div class="card card-hover p-6 section-fade" style="transition-delay: {{ ($i % 4) * .05 }}s">
+                <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $f[2] !!}</svg></span>
                 <h3 class="mt-4 text-slate-900 text-[17px] font-bold">{{ $f[0] }}</h3>
                 <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{{ $f[1] }}</p>
             </div>
             @endforeach
         </div>
-
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-            <p class="text-[15px] text-slate-600">Also included: an <a href="{{ route('ai-agent') }}" class="font-semibold text-blue-600 hover:underline">AI voice agent</a> that answers booking calls 24/7.</p>
-            <span class="hidden sm:inline text-slate-300">|</span>
-            <a href="{{ route('features') }}" class="text-[15px] font-semibold text-blue-600 hover:underline">See all features &rarr;</a>
-        </div>
+        <div class="mt-10 text-center"><a href="{{ route('features') }}" class="btn-outline-light">See all features</a></div>
     </div>
 </section>
 
-{{-- ═════════════════════════ INDUSTRIES ═════════════════════════ --}}
-<section id="industries" class="py-20 lg:py-28">
+{{-- ═════════════════════════ FLEET + INDUSTRIES ═════════════════════════ --}}
+<section id="industries" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200 overflow-hidden">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 section-fade">
-            <div class="max-w-2xl">
-                <p class="eyebrow">Industries we serve</p>
-                <h2 class="section-title mt-3">Built for transportation businesses</h2>
-                <p class="section-lead mt-4">From a one-car chauffeur service to a growing fleet, LimoSchedule gives you the tools to operate professionally.</p>
-            </div>
-            <a href="{{ route('solutions') }}" class="btn-outline-light shrink-0">See all 12 industries</a>
+        <div class="text-center max-w-2xl mx-auto section-fade">
+            <p class="eyebrow">Built for your business</p>
+            <h2 class="section-title mt-3">From one sedan to a full fleet</h2>
+            <p class="section-lead mt-4">Limousines, sedans, SUVs, vans and party buses &mdash; one platform for every vehicle and every kind of ride.</p>
         </div>
+        <img src="{{ asset('public/assets/images/hero/fleet-strip.webp') }}" alt="Luxury chauffeur fleet — stretch limousine, executive sedans, SUV and passenger van" width="1672" height="225" class="mt-10 w-full h-auto mix-blend-multiply section-fade" loading="lazy" decoding="async">
 
         @php
             $industries = [
-                ['Limo Services', 'A professional, branded booking experience.', 'limo-services', 'limo-services.jpg'],
-                ['Black Car Services', 'Seamless reservations for premium clients.', 'black-car-services', 'black-car-services.jpg'],
-                ['Taxi Companies', 'Bookings and daily operations in one platform.', 'taxi-companies', 'taxi-companies.jpg'],
-                ['Chauffeur Services', 'Customers, drivers and bookings connected.', 'chauffeur-services', 'chauffeur-services.jpg'],
-                ['Airport Transfers', 'Reliable, on-time pickups and drop-offs.', 'airport-transfers', 'airport-transfer.jpg'],
-                ['Corporate Travel', 'An always-on booking experience for business clients.', 'corporate-travel', 'corporate-travel.jpg'],
+                ['Limo Services', 'limo-services', 'limo-services.jpg'],
+                ['Black Car Services', 'black-car-services', 'black-car-services.jpg'],
+                ['Taxi Companies', 'taxi-companies', 'taxi-companies.jpg'],
+                ['Chauffeur Services', 'chauffeur-services', 'chauffeur-services.jpg'],
+                ['Airport Transfers', 'airport-transfers', 'airport-transfer.jpg'],
+                ['Corporate Travel', 'corporate-travel', 'corporate-travel.jpg'],
             ];
         @endphp
-        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="mt-12 grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             @foreach($industries as $i => $ind)
-            <a href="{{ route($ind[2]) }}" class="card card-hover group overflow-hidden section-fade" style="transition-delay: {{ ($i % 3) * 0.05 }}s">
-                <div class="aspect-[16/9] overflow-hidden bg-slate-100">
-                    <img src="{{ asset('public/assets/images/industries/'.$ind[3]) }}" alt="{{ $ind[0] }} booking software" width="800" height="450" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" decoding="async">
-                </div>
-                <div class="p-6 flex items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-slate-900 text-[18px] font-bold">{{ $ind[0] }}</h3>
-                        <p class="mt-1.5 text-[15px] text-slate-600">{{ $ind[1] }}</p>
-                    </div>
-                    <svg class="mt-1 shrink-0 text-slate-400 group-hover:text-blue-600 transition-colors" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <a href="{{ route($ind[1]) }}" class="group relative rounded-2xl overflow-hidden aspect-[4/3] section-fade" style="transition-delay: {{ ($i % 3) * .05 }}s">
+                <img src="{{ asset('public/assets/images/industries/'.$ind[2]) }}" alt="{{ $ind[0] }} booking software" width="800" height="600" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-3">
+                    <h3 class="text-white text-[16px] sm:text-[20px] font-bold">{{ $ind[0] }}</h3>
+                    <span class="hidden sm:flex w-9 h-9 rounded-full bg-white/15 backdrop-blur items-center justify-center text-white group-hover:bg-blue-600 transition"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
                 </div>
             </a>
             @endforeach
         </div>
-    </div>
-</section>
-
-{{-- ═════════════════════════ OWN vs RENT ═════════════════════════ --}}
-<section id="comparison" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto section-fade">
-            <p class="eyebrow">Own it, don&rsquo;t rent it</p>
-            <h2 class="section-title mt-3">Why keep renting your software?</h2>
-            <p class="section-lead mt-4">
-                Most limo dispatch software is rented. Publicly listed prices for competing platforms run roughly <strong class="text-slate-900">$99&ndash;$349 per month</strong> &mdash; <strong class="text-slate-900">$1,188&ndash;$4,188</strong> in the first year alone. LimoSchedule is a single $1,999 payment.
-            </p>
-        </div>
-
-        <div class="mt-14 grid md:grid-cols-2 gap-5">
-            <div class="card p-8 section-fade">
-                <p class="text-[13px] font-bold uppercase tracking-[0.1em] text-slate-400">Typical SaaS platform</p>
-                <p class="mt-3 text-slate-900 text-3xl font-extrabold">$99&ndash;$349<span class="text-base font-semibold text-slate-500"> / month</span></p>
-                <ul class="mt-6 space-y-3 text-[15.5px] text-slate-600 check-list check-muted">
-                    <li>Monthly subscription, forever</li>
-                    <li>Generic platform experience</li>
-                    <li>Limited branding flexibility</li>
-                    <li>Pay more as your business grows</li>
-                    <li>Ongoing dependency on the vendor</li>
-                </ul>
-            </div>
-            <div class="card p-8 border-2 !border-blue-600 relative section-fade" style="transition-delay:.08s">
-                <span class="absolute -top-3 left-8 rounded-full bg-blue-600 px-3 py-1 text-[12px] font-bold text-white">Complete solution</span>
-                <p class="text-[13px] font-bold uppercase tracking-[0.1em] text-blue-600">LimoSchedule</p>
-                <p class="mt-3 text-slate-900 text-3xl font-extrabold">$1,999<span class="text-base font-semibold text-slate-500"> one time</span></p>
-                <ul class="mt-6 space-y-3 text-[15.5px] text-slate-700 check-list">
-                    <li>One-time payment, no subscription</li>
-                    <li>Complete white-label platform</li>
-                    <li>Your brand, your domain</li>
-                    <li>Website + Customer + Driver + Admin</li>
-                    <li>Setup done for you, ready to launch fast</li>
-                </ul>
-            </div>
-        </div>
+        <div class="mt-8 text-center"><a href="{{ route('solutions') }}" class="text-[15px] font-semibold text-blue-600 hover:underline">See all 12 industries we serve &rarr;</a></div>
     </div>
 </section>
 
 {{-- ═════════════════════════ PRICING ═════════════════════════ --}}
-<section id="pricing" class="py-20 lg:py-28">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+<section id="pricing" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto section-fade">
-            <p class="eyebrow">Pricing</p>
-            <h2 class="section-title mt-3">Launch your platform. Pay once.</h2>
-            <p class="section-lead mt-4">One-time payment &middot; No monthly fees &middot; No hidden costs</p>
+            <p class="eyebrow">Simple pricing</p>
+            <h2 class="section-title mt-3">One price. Everything included. Yours forever.</h2>
         </div>
-
-        <div class="mt-14 grid lg:grid-cols-[1.25fr_1fr] gap-5">
-            <div class="card p-8 sm:p-10 shadow-[0_30px_60px_-30px_rgba(37,99,235,.35)] section-fade">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                        <h3 class="text-slate-900 text-xl font-bold">Complete Platform License</h3>
-                        <p class="mt-1.5 text-[15px] text-slate-600">Everything you need to run your transportation business under your own brand.</p>
-                    </div>
-                    <span class="rounded-full bg-green-50 border border-green-200 px-3 py-1 text-[12.5px] font-semibold text-green-700">No subscription, ever</span>
-                </div>
-                <p class="mt-7 flex items-baseline gap-2">
-                    <span class="text-slate-900 text-5xl sm:text-6xl font-extrabold tracking-tight">$1,999</span>
-                    <span class="text-slate-500 font-medium">one-time</span>
-                </p>
-                <ul class="mt-7 grid sm:grid-cols-2 gap-3 text-[15.5px] text-slate-700 check-list">
-                    <li>Website, Customer, Driver &amp; Admin</li>
-                    <li>Your branding and your domain</li>
-                    <li>Ready to launch in ~30 minutes</li>
-                    <li>No limits on bookings</li>
-                    <li>Stripe &amp; PayPal built in</li>
-                    <li>Multi-language &amp; multi-currency</li>
-                </ul>
-                <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                    <a href="#contact" class="btn-cta btn-primary"><span>Get Started Today</span></a>
-                    <a href="{{ route('pricing') }}" class="btn-outline-light">Full pricing details</a>
-                </div>
+        <div class="mt-12 rounded-3xl overflow-hidden border border-slate-200 shadow-[0_40px_80px_-40px_rgba(15,23,42,.45)] grid md:grid-cols-[1fr_1.15fr] section-fade">
+            <div class="bg-slate-950 text-white p-8 sm:p-10 flex flex-col">
+                <p class="text-[13px] font-bold uppercase tracking-[0.12em] text-blue-400">Complete Platform License</p>
+                <p class="mt-5 flex items-end gap-2"><span class="text-6xl font-extrabold tracking-tight">$1,999</span><span class="pb-2 text-slate-400">one-time</span></p>
+                <p class="mt-3 text-slate-300 text-[15.5px]">Compare: $99&ndash;$349 <em>every month</em> with typical SaaS platforms.</p>
+                <a href="#contact" class="btn-cta btn-primary mt-8" style="padding: 16px 26px; font-size: 16px;"><span>Get Started Today</span></a>
+                <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="mt-3 text-center text-[14.5px] font-semibold text-slate-300 hover:text-white">Questions? WhatsApp an expert &rarr;</a>
+                <p class="mt-auto pt-8 text-[13px] text-slate-500">Need multi-fleet or custom integrations? <a href="{{ route('contact') }}" class="underline hover:text-white">Talk to us</a>.</p>
             </div>
-
-            <div class="card p-8 sm:p-10 bg-slate-50 section-fade" style="transition-delay:.08s">
-                <h3 class="text-slate-900 text-xl font-bold">Need something custom?</h3>
-                <p class="mt-2 text-[15.5px] leading-relaxed text-slate-600">Multi-fleet deployments, custom integrations or specific business requirements &mdash; let&rsquo;s talk about what your business needs.</p>
-                <ol class="mt-6 space-y-3 text-[15px] text-slate-700">
-                    <li class="flex gap-3"><span class="font-bold text-blue-600">1.</span>Tell us about your business and requirements</li>
-                    <li class="flex gap-3"><span class="font-bold text-blue-600">2.</span>We walk you through what&rsquo;s included and how it fits</li>
-                    <li class="flex gap-3"><span class="font-bold text-blue-600">3.</span>Get clear answers before you decide &mdash; no pressure</li>
-                </ol>
-                <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="btn-outline-light mt-8 w-full">Talk to an Expert</a>
+            <div class="p-8 sm:p-10 bg-white">
+                <p class="text-slate-900 font-bold text-lg">Everything you get</p>
+                <ul class="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-3.5 text-[15px] text-slate-700 check-list">
+                    <li>Branded booking website</li>
+                    <li>Customer panel</li>
+                    <li>Driver panel</li>
+                    <li>Admin dashboard</li>
+                    <li>Live fare calculator</li>
+                    <li>Stripe &amp; PayPal payments</li>
+                    <li>Google Maps integration</li>
+                    <li>Push notifications</li>
+                    <li>Multi-language &amp; currency</li>
+                    <li>Your logo, colors &amp; domain</li>
+                    <li>Setup done for you</li>
+                    <li>Unlimited bookings</li>
+                </ul>
+                <a href="{{ route('pricing') }}" class="mt-8 inline-flex items-center gap-1.5 text-[15px] font-semibold text-blue-600 hover:underline">Full pricing details &rarr;</a>
             </div>
         </div>
     </div>
@@ -447,12 +484,12 @@
 
 @if(isset($latestPosts) && $latestPosts->count())
 {{-- ═════════════════════════ LATEST FROM THE BLOG ═════════════════════════ --}}
-<section id="latest-articles" class="py-20 lg:py-24">
+<section id="latest-articles" class="py-20 lg:py-24 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 section-fade">
             <div class="max-w-2xl">
                 <p class="eyebrow">From the blog</p>
-                <h2 class="section-title mt-3">Guides for limo &amp; chauffeur businesses</h2>
+                <h2 class="section-title mt-3">Grow your limo &amp; chauffeur business</h2>
             </div>
             <a href="{{ route('blogs.index') }}" class="btn-outline-light shrink-0">All articles</a>
         </div>
@@ -477,13 +514,13 @@
 @endif
 
 {{-- ═════════════════════════ FAQ ═════════════════════════ --}}
-<section id="quick-faq" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
+<section id="quick-faq" class="py-20 lg:py-28 bg-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.8fr] gap-10 lg:gap-16">
         <div class="section-fade lg:sticky lg:top-28 self-start">
             <p class="eyebrow">FAQ</p>
             <h2 class="section-title mt-3">Questions before you launch?</h2>
-            <p class="section-lead mt-4">Everything you need to know before getting your LimoSchedule platform.</p>
-            <p class="mt-6 text-[15px] text-slate-600">Still unsure? <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="font-semibold text-blue-600 hover:underline">Ask an expert on WhatsApp</a> or see the <a href="{{ route('faq') }}" class="font-semibold text-blue-600 hover:underline">full FAQ</a>.</p>
+            <p class="section-lead mt-4">Straight answers. If yours isn&rsquo;t here, ask us &mdash; we reply within 4 hours.</p>
+            <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="btn-outline-light mt-7">Ask on WhatsApp</a>
         </div>
         <div class="section-fade border-t border-slate-200">
             @foreach($faqs as $i => $faq)
@@ -496,33 +533,28 @@
     </div>
 </section>
 
-{{-- ═════════════════════════ CONTACT ═════════════════════════ --}}
-<section id="contact" class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.35fr] gap-12 lg:gap-16">
-
-        <div class="section-fade">
-            <p class="eyebrow">Contact</p>
-            <h2 class="section-title mt-3">Get started with LimoSchedule</h2>
-            <p class="section-lead mt-4">Tell us about your transportation business and we&rsquo;ll show you how LimoSchedule fits your operations &mdash; no obligation.</p>
-            <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-700 check-list">
-                <li>$1,999 one-time payment &mdash; no monthly SaaS fee</li>
-                <li>We reply within 4 hours &mdash; usually faster</li>
-                <li>Complete white-label platform &mdash; no obligation</li>
+{{-- ═════════════════════════ CONTACT (final CTA) ═════════════════════════ --}}
+<section id="contact" class="hero-night relative overflow-hidden py-20 lg:py-28 text-white">
+    <div class="grid-lines absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-start">
+        <div class="section-fade lg:sticky lg:top-28">
+            <p class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-blue-400">Free, no-obligation demo</p>
+            <h2 class="mt-3 font-extrabold tracking-tight leading-[1.1]" style="font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);">See your branded booking platform before you pay a cent.</h2>
+            <p class="mt-5 text-[17px] text-slate-300 leading-relaxed">Tell us about your business. We&rsquo;ll show you the website, customer, driver and admin panels and answer every question.</p>
+            <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-200">
+                @foreach(['$1,999 one-time — no monthly SaaS fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
+                <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
+                @endforeach
             </ul>
-            <div class="mt-8 card p-5 flex items-center gap-4">
-                <span class="icon-tile !bg-green-50 !text-green-600">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
-                </span>
-                <div>
-                    <p class="text-slate-900 font-semibold">Prefer WhatsApp?</p>
-                    <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="text-[15px] font-semibold text-blue-600 hover:underline">Talk to an expert now &rarr;</a>
-                </div>
-            </div>
+            <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-[15px] font-semibold hover:bg-white/10 transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
+                Prefer WhatsApp? Chat with an expert now
+            </a>
         </div>
 
-        <div class="section-fade card p-6 sm:p-8 lg:p-10 bg-slate-50 shadow-[0_30px_80px_-40px_rgba(15,23,42,.35)]">
+        <div class="section-fade rounded-3xl bg-white text-slate-900 p-6 sm:p-8 lg:p-10 shadow-2xl">
             <h3 class="text-slate-900 text-[22px] font-bold">Request your private demo</h3>
-            <p class="mt-1.5 text-[15px] text-slate-600">Share a few details and we&rsquo;ll walk you through how LimoSchedule can run your business.</p>
+            <p class="mt-1.5 text-[15px] text-slate-600">Takes less than a minute.</p>
 
             <form id="contactForm" action="{{ route('demo.store') }}" method="POST" class="mt-7 space-y-5">
                 @csrf
@@ -569,8 +601,7 @@
 
                 <fieldset>
                     <legend class="contact-label !mb-1">Planned investment <span class="text-blue-600">*</span></legend>
-                    <p class="text-[13px] text-slate-500 mb-3">Helps us suggest the right setup for your business.</p>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Planned investment">
+                    <div class="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Planned investment">
                         @foreach(['USD — Under 1000' => 'Under $1,000', 'USD — 1500 – 2000' => '$1,500 – 2,000', 'USD — 2000 – 2500' => '$2,000 – 2,500', 'USD — 2500 – 3000' => '$2,500 – 3,000', 'USD — 3000 – 3500' => '$3,000 – 3,500', 'USD — 5000+' => '$5,000+'] as $val => $label)
                         <label class="budget-radio-card">
                             <input type="radio" name="budget" value="{{ $val }}" class="sr-only" required>
@@ -586,27 +617,114 @@
                     <textarea id="cf_message" name="message" class="contact-input" rows="3" placeholder="Fleet size, services you offer, what you want to launch…" style="resize: vertical; min-height: 96px;"></textarea>
                 </div>
 
-                <button type="submit" id="cfSubmitBtn" class="btn-cta btn-primary w-full" style="padding: 16px 28px; font-size: 16px;">
-                    <span>Request My Demo</span>
+                <button type="submit" id="cfSubmitBtn" class="btn-cta btn-primary w-full" style="padding: 17px 28px; font-size: 16.5px;">
+                    <span>Get My Free Demo</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </button>
-                <p class="text-center text-[13px] text-slate-500">Your information is private and never shared. See our <a href="{{ route('privacy-policy') }}" class="underline hover:text-slate-900">Privacy Policy</a>.</p>
+                <p class="text-center text-[13px] text-slate-500">No spam. Your information is private. <a href="{{ route('privacy-policy') }}" class="underline hover:text-slate-900">Privacy Policy</a>.</p>
             </form>
         </div>
     </div>
 </section>
+
+{{-- Mobile sticky CTA --}}
+<div class="sticky-cta fixed inset-x-0 bottom-0 z-[8000] lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur px-4 py-3 flex gap-2.5" id="stickyCta">
+    <a href="#contact" class="btn-cta btn-primary flex-1 !py-3 !text-[15px]"><span>Free Demo</span></a>
+    <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="btn-ghost flex-1 justify-center !py-3 !text-[15px]">WhatsApp</a>
+</div>
 @endsection
 
 @push('scripts')
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
-$(function () {
-    $('#cf_country').select2({ placeholder: 'Select your country…', allowClear: false, width: '100%' });
-    $('#contactForm').on('submit', function () {
+if (window.jQuery) {
+    $(function () {
+        $('#cf_country').select2({ placeholder: 'Select your country…', allowClear: false, width: '100%' });
+    });
+}
+(function () {
+    'use strict';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Submit loading state
+    var form = document.getElementById('contactForm');
+    if (form) form.addEventListener('submit', function () {
         var btn = document.getElementById('cfSubmitBtn');
         if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Sending…'; }
     });
-});
+
+    // Product tour tabs
+    var tabs = document.querySelectorAll('[data-tab]');
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+            document.querySelectorAll('.tour-panel').forEach(function (p) { p.classList.remove('is-active'); });
+            tab.setAttribute('aria-selected', 'true');
+            var panel = document.getElementById('panel-' + tab.dataset.tab);
+            if (panel) panel.classList.add('is-active');
+        });
+        tab.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            var list = Array.prototype.slice.call(tabs), i = list.indexOf(tab);
+            var next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
+            next.focus(); next.click();
+        });
+    });
+
+    // Savings calculator
+    var fee = document.getElementById('saas-fee');
+    function fmt(n) { return Math.max(0, Math.round(n)).toLocaleString('en-US'); }
+    function calc() {
+        if (!fee) return;
+        var v = +fee.value;
+        document.getElementById('fee-out').textContent = v;
+        fee.style.setProperty('--p', ((v - fee.min) / (fee.max - fee.min) * 100) + '%');
+        document.querySelectorAll('[data-years]').forEach(function (el) { el.textContent = fmt(v * 12 * +el.dataset.years); });
+        document.getElementById('save-5').textContent = fmt(v * 60 - 1999);
+    }
+    if (fee) { fee.addEventListener('input', calc); calc(); }
+
+    // Count-up numbers
+    var counters = document.querySelectorAll('[data-count-to]');
+    if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                var el = en.target, to = +el.dataset.countTo, start = null;
+                io.unobserve(el);
+                if (!to) return;
+                function step(ts) {
+                    if (!start) start = ts;
+                    var p = Math.min(1, (ts - start) / 1200);
+                    el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }, { threshold: .5 });
+        counters.forEach(function (c) { io.observe(c); });
+    }
+
+    // Rotating "new booking" card
+    var routes = [['JFK → Manhattan', '$120'], ['Heathrow → Mayfair', '£95'], ['DXB → Downtown', 'AED 260'], ['LAX → Beverly Hills', '$140'], ['Hotel → Convention Ctr', '€65']];
+    var rb = document.querySelector('[data-rotate-booking]'), rf = document.querySelector('[data-rotate-fare]'), ri = 0;
+    if (rb && rf && !reduce) setInterval(function () {
+        ri = (ri + 1) % routes.length;
+        var card = rb.closest('.float-card');
+        card.classList.remove('pop-in'); void card.offsetWidth; card.classList.add('pop-in');
+        rb.textContent = routes[ri][0]; rf.textContent = routes[ri][1];
+    }, 3200);
+
+    // Mobile sticky CTA: show after hero, hide over the contact form
+    var sticky = document.getElementById('stickyCta'), hero = document.getElementById('hero'), contact = document.getElementById('contact');
+    if (sticky && hero && contact) {
+        var onScroll = function () {
+            var y = window.scrollY, show = y > hero.offsetHeight - 80 && y + window.innerHeight < contact.offsetTop + 120;
+            sticky.classList.toggle('show', show);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
+})();
 </script>
 @endpush
