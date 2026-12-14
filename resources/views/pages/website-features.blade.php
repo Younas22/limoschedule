@@ -169,43 +169,20 @@
 
 <div id="wf-page">
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F6F8FC 0%, #ffffff 60%);">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Website Features', 'url' => null],
-    ];
-@endphp
-<div style="filter: none;">
-@include('partials._breadcrumbs')
-</div>
-<style>#wf-page nav[aria-label="Breadcrumb"] a, #wf-page nav[aria-label="Breadcrumb"] span { color:#64748B !important; }
-#wf-page nav[aria-label="Breadcrumb"] a:hover { color: #0B1220 !important; }
-#wf-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0B1220 !important; }</style>
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', route('platform')], ['Website Features', null]],
+    'eyebrow' => 'Booking website',
+    'title' => 'A booking website that turns visitors',
+    'shine' => 'into paid rides.',
+    'lead' => 'Your fleet, live fare quotes, online payments and instant confirmation &mdash; on <strong class="text-white">your own domain</strong>, taking bookings 24/7 while you sleep.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['See pricing', route('pricing')],
+    'proof' => ['Live fare quotes', 'Stripe & PayPal', 'Mobile-first'],
+    'image' => 'public/assets/images/home-showcase/showcase-website.webp',
+    'imageAlt' => 'LimoSchedule branded booking website',
+    'badge' => 'New booking · paid online',
+])
 
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12 text-center">
-        <span class="wf-eyebrow mb-5">Public Website</span>
-
-        <h1 class="wf-h1 text-3xl sm:text-4xl lg:text-[46px] mb-5">
-            More Than a Website. A Complete Online Booking Experience.
-        </h1>
-
-        <p class="wf-body text-[15.5px] leading-relaxed max-w-2xl mx-auto mb-7">
-            LimoSchedule gives your limo, chauffeur or transportation business a powerful public website built to showcase your services, capture bookings, calculate fares and turn visitors into customers.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="{{ route('demo') }}" class="wf-btn-primary w-full sm:w-auto">
-                <span>Book a Demo</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#wf-explorer" class="wf-btn-secondary w-full sm:w-auto">Explore Features</a>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      COMPACT INTRO
