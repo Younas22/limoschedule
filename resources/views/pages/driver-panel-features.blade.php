@@ -129,7 +129,7 @@
         padding: 7px 10px; font-size: 11.5px; font-weight: 600; color: #0F172A; text-align: center;
     }
     #dp-page .dp-cta-box {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border: 1px solid #DBEAFE;
         border-radius: 20px; padding: 34px 28px; text-align: center;
     }
 
@@ -154,44 +154,20 @@
 
 <div id="dp-page">
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 60%);">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Driver Panel', 'url' => null],
-    ];
-@endphp
-<style>#dp-page nav[aria-label="Breadcrumb"] a, #dp-page nav[aria-label="Breadcrumb"] span { color: #64748B !important; }
-#dp-page nav[aria-label="Breadcrumb"] a:hover { color: #0F172A !important; }
-#dp-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0F172A !important; }</style>
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', route('platform')], ['Driver Panel', null]],
+    'eyebrow' => 'Driver panel',
+    'title' => 'Every driver knows the next job.',
+    'shine' => 'No calls. No mix-ups.',
+    'lead' => 'Assigned trips land on your drivers&rsquo; phones with pickup, drop-off and timing. They update the status in one tap, and you see it live.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['See all features', route('features')],
+    'proof' => ['Assigned trips', 'One-tap status', 'Earnings view'],
+    'image' => 'public/assets/images/home-showcase/showcase-driver.webp',
+    'imageAlt' => 'LimoSchedule driver panel',
+    'badge' => 'Trip status · completed',
+])
 
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12 text-center">
-        <span class="dp-eyebrow mb-5">Driver Panel</span>
-
-        <h1 class="dp-h1 text-3xl sm:text-4xl lg:text-[44px] mb-4">
-            A Smarter Driver Panel for Every Ride
-        </h1>
-
-        <p class="dp-body text-[15px] leading-relaxed max-w-2xl mx-auto mb-2">
-            Give your drivers everything they need to manage assigned rides, track trip progress, monitor earnings, and stay connected &mdash; all from one simple dashboard.
-        </p>
-        <p class="dp-muted text-[13px] leading-relaxed max-w-2xl mx-auto mb-7">
-            Built for daily chauffeur, limo, black car, taxi, and airport-transfer operations.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="#dp-explorer" class="dp-btn-primary w-full sm:w-auto">
-                <span>Explore Driver Features</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="{{ route('contact') }}" class="dp-btn-secondary w-full sm:w-auto">Get LimoSchedule</a>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      COMPACT INTRO
