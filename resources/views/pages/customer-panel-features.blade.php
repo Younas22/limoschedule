@@ -129,7 +129,7 @@
         padding: 7px 10px; font-size: 11.5px; font-weight: 600; color: #0F172A; text-align: center;
     }
     #cp-page .cp-cta-box {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border: 1px solid #DBEAFE;
         border-radius: 20px; padding: 34px 28px; text-align: center;
     }
 
@@ -154,41 +154,20 @@
 
 <div id="cp-page">
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 60%);">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Customer Panel', 'url' => null],
-    ];
-@endphp
-<style>#cp-page nav[aria-label="Breadcrumb"] a, #cp-page nav[aria-label="Breadcrumb"] span { color: #64748B !important; }
-#cp-page nav[aria-label="Breadcrumb"] a:hover { color: #0F172A !important; }
-#cp-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0F172A !important; }</style>
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', route('platform')], ['Customer Panel', null]],
+    'eyebrow' => 'Customer panel',
+    'title' => 'Give your customers a 5-star experience',
+    'shine' => 'without lifting the phone.',
+    'lead' => 'Customers book again in seconds, follow their driver, pay and download invoices from their own account &mdash; so your office gets fewer calls and more repeat bookings.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['See all features', route('features')],
+    'proof' => ['Ride history', 'Driver tracking', 'Invoices'],
+    'image' => 'public/assets/images/home-showcase/showcase-customer.webp',
+    'imageAlt' => 'LimoSchedule customer panel',
+    'badge' => 'Your driver is on the way',
+])
 
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-10 lg:pb-12 text-center">
-        <span class="cp-eyebrow mb-5">Customer Panel</span>
-
-        <h1 class="cp-h1 text-3xl sm:text-4xl lg:text-[44px] mb-5">
-            Everything Your Customers Need, In One Powerful Panel.
-        </h1>
-
-        <p class="cp-body text-[15.5px] leading-relaxed max-w-2xl mx-auto mb-7">
-            Give customers a complete self-service experience to book rides, manage trips, track drivers, make payments, access invoices, receive notifications, and manage their account &mdash; from any device.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="{{ route('demo') }}" class="cp-btn-primary w-full sm:w-auto">
-                <span>Book a Demo</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#cp-explorer" class="cp-btn-secondary w-full sm:w-auto">Explore Customer Features</a>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      COMPACT INTRO
