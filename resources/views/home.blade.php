@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @push('styles')
-<link rel="preload" as="image" href="{{ asset('public/assets/images/home-showcase/showcase-admin.webp') }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ asset('public/assets/images/home-showcase/showcase-admin.webp') }}" imagesrcset="{{ asset('public/assets/images/home-showcase/showcase-admin-640.webp') }} 640w, {{ asset('public/assets/images/home-showcase/showcase-admin.webp') }} 1024w" imagesizes="(min-width: 1024px) 560px, 92vw" fetchpriority="high">
 <script type="application/ld+json">
 {
     "@@context": "https://schema.org",
@@ -71,12 +71,12 @@
     ]
 }
 </script>
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
     .select2-container { width: 100% !important; }
     .select2-container--default .select2-selection--single { background:#fff !important; border:1px solid #CBD5E1 !important; border-radius:10px !important; height:46px !important; display:flex !important; align-items:center !important; }
     .select2-container--default .select2-selection--single .select2-selection__rendered { color:#0F172A !important; line-height:46px !important; padding-left:14px !important; font-size:15px !important; }
-    .select2-container--default .select2-selection--single .select2-selection__placeholder { color:#94A3B8 !important; }
+    .select2-container--default .select2-selection--single .select2-selection__placeholder { color:#64748B !important; }
     .select2-container--default .select2-selection--single .select2-selection__arrow { height:46px !important; right:10px !important; }
     .select2-container--open .select2-selection--single { border-color:#2563EB !important; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
     .select2-dropdown { border:1px solid #E2E8F0 !important; border-radius:10px !important; box-shadow:0 20px 50px rgba(15,23,42,.12) !important; overflow:hidden; }
@@ -159,6 +159,7 @@
             <div class="relative">
                 <div class="absolute -inset-10 bg-blue-600/25 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
                 <img src="{{ asset('public/assets/images/home-showcase/showcase-admin.webp') }}"
+                     srcset="{{ asset('public/assets/images/home-showcase/showcase-admin-640.webp') }} 640w, {{ asset('public/assets/images/home-showcase/showcase-admin.webp') }} 1024w" sizes="(min-width: 1024px) 560px, 92vw"
                      alt="LimoSchedule admin dashboard with live dispatch map, bookings and revenue"
                      width="1024" height="683" class="relative w-full h-auto drop-shadow-2xl" loading="eager" fetchpriority="high" decoding="async">
 
@@ -274,7 +275,7 @@
             @foreach($tour as $i => $t)
             <div id="panel-{{ $t[0] }}" role="tabpanel" aria-labelledby="tab-{{ $t[0] }}" class="tour-panel {{ $i === 0 ? 'is-active' : '' }} lg:grid-cols-[1.15fr_1fr] gap-10 items-center rounded-3xl bg-white border border-slate-200 p-6 sm:p-10">
                 <div class="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-3">
-                    <img src="{{ asset('public/assets/images/home-showcase/'.$t[2]) }}" alt="LimoSchedule {{ $t[1] }}" width="1024" height="683" class="w-full h-auto" loading="lazy" decoding="async">
+                    <img src="{{ asset('public/assets/images/home-showcase/'.$t[2]) }}" srcset="{{ asset('public/assets/images/home-showcase/'.str_replace('.webp','-640.webp',$t[2])) }} 640w, {{ asset('public/assets/images/home-showcase/'.$t[2]) }} 1024w" sizes="(min-width: 1024px) 600px, 92vw" alt="LimoSchedule {{ $t[1] }}" width="1024" height="683" class="w-full h-auto" loading="lazy" decoding="async">
                 </div>
                 <div>
                     <h3 class="text-slate-900 text-2xl sm:text-[28px] font-extrabold tracking-tight leading-snug">{{ $t[3] }}</h3>
@@ -462,7 +463,7 @@
                 <p class="mt-3 text-slate-300 text-[15.5px]">Compare: $99&ndash;$349 <em>every month</em> with typical SaaS platforms.</p>
                 <a href="#contact" class="btn-cta btn-primary mt-8" style="padding: 16px 26px; font-size: 16px;"><span>Get Started Today</span></a>
                 <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="mt-3 text-center text-[14.5px] font-semibold text-slate-300 hover:text-white">Questions? WhatsApp an expert &rarr;</a>
-                <p class="mt-auto pt-8 text-[13px] text-slate-500">Need multi-fleet or custom integrations? <a href="{{ route('contact') }}" class="underline hover:text-white">Talk to us</a>.</p>
+                <p class="mt-auto pt-8 text-[13px] text-slate-300">Need multi-fleet or custom integrations? <a href="{{ route('contact') }}" class="underline hover:text-white">Talk to us</a>.</p>
             </div>
             <div class="p-8 sm:p-10 bg-white">
                 <p class="text-slate-900 font-bold text-lg">Everything you get</p>

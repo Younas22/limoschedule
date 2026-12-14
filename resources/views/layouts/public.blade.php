@@ -10,14 +10,20 @@
     <!-- Fonts (only the weights the site uses) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <!-- Styles: legacy component CSS + compiled Tailwind/site theme (no runtime Tailwind CDN) -->
     <link rel="stylesheet" href="{{ url('public/assets/css/limoschedule.css') }}?v={{ filemtime(public_path('assets/css/limoschedule.css')) }}">
     <link rel="stylesheet" href="{{ url('public/assets/css/site.css') }}?v={{ filemtime(public_path('assets/css/site.css')) }}">
 
     @stack('styles')
-    <script src="https://chat.limoschedule.com/widget.js" defer></script>
+    <script>
+    // Load the chat widget only after the visitor interacts (or after 6s), so it never delays first paint.
+    (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='https://chat.limoschedule.com/widget.js';s.defer=true;document.body.appendChild(s);}
+    ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});
+    window.addEventListener('load',function(){setTimeout(load,6000);});})();
+    </script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZMFKF24L1V"></script>

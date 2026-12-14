@@ -5,7 +5,7 @@
         <span class="text-blue-600 font-extrabold text-2xl">$<span data-fee-out>199</span><span class="text-[14px] font-semibold text-slate-500">/mo</span></span>
     </label>
     <input type="range" min="49" max="499" step="10" value="199" class="calc mt-5" aria-label="Monthly software fee in US dollars" data-fee>
-    <div class="mt-2 flex justify-between text-[12.5px] text-slate-400"><span>$49</span><span>$499</span></div>
+    <div class="mt-2 flex justify-between text-[12.5px] text-slate-500"><span>$49</span><span>$499</span></div>
     <div class="mt-7 grid grid-cols-3 gap-3 text-center" aria-live="polite">
         @foreach([1, 3, 5] as $y)
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-[12.5px] text-slate-500">{{ $y }} year{{ $y > 1 ? 's' : '' }}</p><p class="text-[17px] font-bold text-slate-900">$<span data-years="{{ $y }}"></span></p></div>
@@ -16,7 +16,7 @@
         <p class="mt-1 text-4xl font-extrabold tracking-tight text-green-700">$<span data-save5>0</span></p>
     </div>
     <a href="{{ route('contact') }}" class="btn-cta btn-primary w-full mt-6"><span>Stop renting &mdash; get my demo</span></a>
-    <p class="mt-3 text-center text-[12.5px] text-slate-400">Estimate: monthly fee &times; months, minus $1,999. Hosting and payment-processor fees not included.</p>
+    <p class="mt-3 text-center text-[12.5px] text-slate-500">Estimate: monthly fee &times; months, minus $1,999. Hosting and payment-processor fees not included.</p>
 </div>
 @once
 @push('scripts')
