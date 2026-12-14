@@ -93,51 +93,21 @@
 </style>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Careers', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Careers', null]],
+    'eyebrow' => 'Careers',
+    'title' => 'Build the future of',
+    'shine' => 'transportation technology.',
+    'lead' => 'Join a team building practical software that transportation businesses use every day.',
+    'primary' => ['View Open Positions', '#open-positions'],
+    'secondary' => ['Submit Your Resume', '#apply'],
+    'proof' => [],
+])
 
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-32 lg:pb-20 text-center">
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Careers</span>
-        </div>
-
-        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
-            Build the Future of Transportation Technology
-        </h1>
-
-        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
-            We&rsquo;re building technology that helps transportation businesses manage bookings, customers and operations more efficiently.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="#open-positions"
-               class="btn-cta w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#3B82F6] text-white font-bold px-8 py-4 rounded-xl text-[15px] border border-blue-500/30">
-                <span>View Open Positions</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-            </a>
-            <a href="#apply"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold px-7 py-4 rounded-xl text-[15px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5"
-               style="background: #fff; border: 1px solid rgba(15,23,42,0.16);">
-                <span>Submit Your Resume</span>
-            </a>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      WHY JOIN LIMOSCHEDULE
@@ -503,35 +473,8 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     FINAL CTA
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
+@include('partials.brand._cta-band')
 
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
-            Want to Work With LimoSchedule?
-        </h2>
-        <p class="text-slate-600 text-[15px] leading-relaxed mb-9 max-w-lg mx-auto">
-            We&rsquo;re always interested in connecting with talented people who want to build useful technology and solve real-world business problems.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="#apply"
-               class="btn-cta w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#3B82F6] text-white font-bold px-9 py-4 rounded-xl text-[15.5px] border border-blue-500/30">
-                <span>Submit Your Resume</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="{{ url('/') }}"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold px-7 py-4 rounded-xl text-[15px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5"
-               style="background: #fff; border: 1px solid rgba(15,23,42,0.16);">
-                <span>Explore LimoSchedule</span>
-            </a>
-        </div>
-    </div>
-</section>
 
 @endsection
 
