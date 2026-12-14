@@ -131,7 +131,7 @@
     }
     #apf-page .apf-btn-primary:hover { background: #1D4ED8; transform: translateY(-1px); }
     #apf-page .apf-cta-box {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border: 1px solid #DBEAFE;
         border-radius: 20px; padding: 34px 28px; text-align: center;
     }
 
@@ -157,38 +157,20 @@
 
 <div id="apf-page">
 
-<!-- ═══════════════════════════════════════════════════════════════
-     COMPACT PAGE INTRO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative" style="background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 100%);">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Admin Panel', 'url' => null],
-    ];
-@endphp
-<style>#apf-page nav[aria-label="Breadcrumb"] a, #apf-page nav[aria-label="Breadcrumb"] span { color: #64748B !important; }
-#apf-page nav[aria-label="Breadcrumb"] a:hover { color: #0F172A !important; }
-#apf-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0F172A !important; }</style>
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', route('platform')], ['Admin Panel', null]],
+    'eyebrow' => 'Admin dashboard',
+    'title' => 'Your whole operation.',
+    'shine' => 'One screen.',
+    'lead' => 'Bookings, dispatch, drivers, fleet, pricing, payments and reports &mdash; manage everything from one dashboard and make decisions with real numbers.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['Try the interactive preview', route('admin-panel')],
+    'proof' => ['Dispatch & fleet', 'Pricing rules', 'Revenue reports'],
+    'image' => 'public/assets/images/home-showcase/showcase-admin.webp',
+    'imageAlt' => 'LimoSchedule admin dashboard',
+    'badge' => 'Revenue updated · live',
+])
 
-    <div class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-8 text-center">
-        <span class="apf-eyebrow mb-4">Admin Panel</span>
-        <h1 class="apf-h1 text-2xl sm:text-3xl lg:text-[36px] mb-3">Complete Control. One Powerful Admin Panel.</h1>
-        <p class="apf-body text-[14px] leading-relaxed max-w-2xl mx-auto mb-6">
-            Manage bookings, customers, drivers, vehicles, pricing, payments, notifications, content and system settings from one centralized control center.
-        </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="{{ route('demo') }}" class="apf-btn-primary w-full sm:w-auto">
-                <span>Book a Demo</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="{{ route('contact') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-[26px] py-[13px] rounded-xl text-[14.5px] transition-all duration-200" style="background: #ffffff; color: #0F172A; border: 1.5px solid rgba(15,23,42,0.14);">
-                Get Started
-            </a>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      MAIN FEATURE EXPLORER
