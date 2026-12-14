@@ -13,3 +13,7 @@ Schedule::command('blog:publish-scheduled')->everyMinute();
 
 // // Test cron job - runs every minute
 // Schedule::command('cron:test')->everyMinute();
+
+// Import pre-written blog posts from database/blog-queue as scheduled posts
+// (runs via the existing hPanel cron: php artisan schedule:run every minute)
+Schedule::command('blog:import-queue')->everyFiveMinutes()->withoutOverlapping();
