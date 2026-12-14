@@ -110,7 +110,7 @@
         padding: 4px 11px; font-size: 10.5px; font-weight: 700; color: #334155; letter-spacing: 0.02em;
     }
     #inst-page .inst-cta-box {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border: 1px solid #DBEAFE;
         border-radius: 20px; padding: 34px 28px; text-align: center;
     }
 
@@ -233,64 +233,17 @@
 
 <div id="inst-page">
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 60%);">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Installation & Documentation', 'url' => null],
-    ];
-@endphp
-<style>#inst-page nav[aria-label="Breadcrumb"] a, #inst-page nav[aria-label="Breadcrumb"] span { color: #64748B !important; }
-#inst-page nav[aria-label="Breadcrumb"] a:hover { color: #0F172A !important; }
-#inst-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0F172A !important; }</style>
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', route('platform')], ['Installation & Docs', null]],
+    'eyebrow' => 'Installation & docs',
+    'title' => 'Deploy LimoSchedule',
+    'shine' => 'with confidence.',
+    'lead' => 'Everything you need to install, configure, deploy, update and maintain your booking platform &mdash; or let us set it up for you.',
+    'primary' => ['Get Setup Done For Me', route('contact')],
+    'secondary' => ['Technical details', route('technical-details')],
+    'proof' => ['Step-by-step guide', 'Done-for-you option'],
+])
 
-    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-14 lg:pt-12 lg:pb-16">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
-
-            <div class="text-center lg:text-left">
-                <span class="inst-eyebrow mb-5">Installation &amp; Documentation</span>
-                <h1 class="inst-h1 text-3xl sm:text-4xl lg:text-[42px] mb-5">Deploy LimoSchedule With Confidence</h1>
-                <p class="inst-body text-[15px] leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0">
-                    Everything you need to install, configure, deploy, update and maintain your LimoSchedule booking platform on a production server.
-                </p>
-                <div class="flex flex-wrap gap-2 justify-center lg:justify-start mb-7">
-                    @foreach(['PHP 8.2+','Laravel 12','MySQL / MariaDB','Composer 2.x','Node.js + npm'] as $tech)
-                    <span class="inst-badge">{{ $tech }}</span>
-                    @endforeach
-                </div>
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                    <a href="#inst-explorer" class="inst-btn-primary w-full sm:w-auto">
-                        <span>Start Installation</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="#inst-tab-requirements" class="inst-btn-secondary w-full sm:w-auto" onclick="document.querySelector('[data-target=inst-tab-requirements]')?.click();">View Requirements</a>
-                </div>
-            </div>
-
-            <div class="inst-card p-6">
-                <span class="inst-badge mb-4" style="background:#ECFDF5; border-color:rgba(22,163,74,0.25); color:#15803D;">Production Ready</span>
-                <div class="space-y-3">
-                    @foreach([
-                        ['Application', 'LimoSchedule'],
-                        ['Architecture', 'Laravel + Blade'],
-                        ['Database', 'MySQL / MariaDB'],
-                        ['Assets', 'Vite / Tailwind'],
-                    ] as [$label, $value])
-                    <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid rgba(15,23,42,0.06);">
-                        <span class="inst-muted text-[12.5px] font-semibold">{{ $label }}</span>
-                        <span class="inst-h3 text-[13px]">{{ $value }}</span>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      QUICK START OVERVIEW
