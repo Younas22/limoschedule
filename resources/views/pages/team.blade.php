@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}",
+            "logo": "{{ url('public/logo/logo-dark.png') }}",
             "contactPoint": {
                 "@@type": "ContactPoint",
                 "contactType": "customer service",
@@ -90,7 +90,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303;">
+<section class="relative overflow-hidden" style="background: #F8FAFC;">
 @php
     $breadcrumbs = [
         ['label' => 'Home', 'url' => url('/')],
@@ -105,14 +105,14 @@
     <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-32 lg:pb-20 text-center">
         <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-400 text-[11px] font-bold tracking-[0.16em] uppercase">Our Team</span>
+            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Our Team</span>
         </div>
 
-        <h1 class="text-white text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
+        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
             Meet the Team Behind LimoSchedule
         </h1>
 
-        <p class="text-gray-400 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto">
+        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto">
             A team focused on building practical technology for modern transportation businesses.
         </p>
     </div>
@@ -121,74 +121,74 @@
 <!-- ═══════════════════════════════════════════════════════════════
      TEAM GRID
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            <article class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <div class="aspect-square overflow-hidden">
                     <img src="{{ asset('public/assets/images/team/team-younas.jpg') }}" alt="Younas, Chief Executive Officer at LimoSchedule" width="1254" height="1254" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 </div>
                 <div class="p-6">
-                    <h2 class="text-white text-[17px] font-bold mb-1">Younas</h2>
-                    <div class="text-blue-400 text-[12.5px] font-semibold mb-3">Chief Executive Officer</div>
-                    <p class="text-gray-400 text-[13.5px] leading-relaxed">Leads LimoSchedule&rsquo;s strategy and vision for transportation businesses worldwide.</p>
+                    <h2 class="text-slate-900 text-[17px] font-bold mb-1">Younas</h2>
+                    <div class="text-blue-600 text-[12.5px] font-semibold mb-3">Chief Executive Officer</div>
+                    <p class="text-slate-600 text-[13.5px] leading-relaxed">Leads LimoSchedule&rsquo;s strategy and vision for transportation businesses worldwide.</p>
                 </div>
             </article>
 
-            <article class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <div class="aspect-square overflow-hidden">
                     <img src="{{ asset('public/assets/images/team/team-ayesha-rahman.jpg') }}" alt="Ayesha Rahman, Customer Success Manager at LimoSchedule" width="1268" height="1241" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 </div>
                 <div class="p-6">
-                    <h2 class="text-white text-[17px] font-bold mb-1">Ayesha Rahman</h2>
-                    <div class="text-blue-400 text-[12.5px] font-semibold mb-3">Customer Success Manager</div>
-                    <p class="text-gray-400 text-[13.5px] leading-relaxed">Helps transportation businesses get the most out of the LimoSchedule platform.</p>
+                    <h2 class="text-slate-900 text-[17px] font-bold mb-1">Ayesha Rahman</h2>
+                    <div class="text-blue-600 text-[12.5px] font-semibold mb-3">Customer Success Manager</div>
+                    <p class="text-slate-600 text-[13.5px] leading-relaxed">Helps transportation businesses get the most out of the LimoSchedule platform.</p>
                 </div>
             </article>
 
-            <article class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <div class="aspect-square overflow-hidden">
                     <img src="{{ asset('public/assets/images/team/team-emily-carter.jpg') }}" alt="Emily Carter, Marketing and Growth Manager at LimoSchedule" width="1254" height="1254" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 </div>
                 <div class="p-6">
-                    <h2 class="text-white text-[17px] font-bold mb-1">Emily Carter</h2>
-                    <div class="text-blue-400 text-[12.5px] font-semibold mb-3">Marketing &amp; Growth Manager</div>
-                    <p class="text-gray-400 text-[13.5px] leading-relaxed">Drives marketing and growth strategy for LimoSchedule.</p>
+                    <h2 class="text-slate-900 text-[17px] font-bold mb-1">Emily Carter</h2>
+                    <div class="text-blue-600 text-[12.5px] font-semibold mb-3">Marketing &amp; Growth Manager</div>
+                    <p class="text-slate-600 text-[13.5px] leading-relaxed">Drives marketing and growth strategy for LimoSchedule.</p>
                 </div>
             </article>
 
-            <article class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <div class="aspect-square overflow-hidden">
                     <img src="{{ asset('public/assets/images/team/team-sophia-anderson.jpg') }}" alt="Sophia Anderson, Business Development Executive at LimoSchedule" width="1254" height="1254" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 </div>
                 <div class="p-6">
-                    <h2 class="text-white text-[17px] font-bold mb-1">Sophia Anderson</h2>
-                    <div class="text-blue-400 text-[12.5px] font-semibold mb-3">Business Development Executive</div>
-                    <p class="text-gray-400 text-[13.5px] leading-relaxed">Builds partnerships and new business opportunities for LimoSchedule.</p>
+                    <h2 class="text-slate-900 text-[17px] font-bold mb-1">Sophia Anderson</h2>
+                    <div class="text-blue-600 text-[12.5px] font-semibold mb-3">Business Development Executive</div>
+                    <p class="text-slate-600 text-[13.5px] leading-relaxed">Builds partnerships and new business opportunities for LimoSchedule.</p>
                 </div>
             </article>
 
-            <article class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <div class="aspect-square overflow-hidden">
                     <img src="{{ asset('public/assets/images/team/team-omar-hassan.jpg') }}" alt="Omar Hassan, Lead Software Engineer at LimoSchedule" width="1254" height="1254" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 </div>
                 <div class="p-6">
-                    <h2 class="text-white text-[17px] font-bold mb-1">Omar Hassan</h2>
-                    <div class="text-blue-400 text-[12.5px] font-semibold mb-3">Lead Software Engineer</div>
-                    <p class="text-gray-400 text-[13.5px] leading-relaxed">Leads engineering on the LimoSchedule booking platform.</p>
+                    <h2 class="text-slate-900 text-[17px] font-bold mb-1">Omar Hassan</h2>
+                    <div class="text-blue-600 text-[12.5px] font-semibold mb-3">Lead Software Engineer</div>
+                    <p class="text-slate-600 text-[13.5px] leading-relaxed">Leads engineering on the LimoSchedule booking platform.</p>
                 </div>
             </article>
 
-            <article class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <div class="aspect-square overflow-hidden">
                     <img src="{{ asset('public/assets/images/team/team-michael-thompson.jpg') }}" alt="Michael Thompson, Sales and Partnerships Manager at LimoSchedule" width="1254" height="1254" class="w-full h-full object-cover" loading="lazy" decoding="async">
                 </div>
                 <div class="p-6">
-                    <h2 class="text-white text-[17px] font-bold mb-1">Michael Thompson</h2>
-                    <div class="text-blue-400 text-[12.5px] font-semibold mb-3">Sales &amp; Partnerships Manager</div>
-                    <p class="text-gray-400 text-[13.5px] leading-relaxed">Manages sales and partnership relationships for LimoSchedule.</p>
+                    <h2 class="text-slate-900 text-[17px] font-bold mb-1">Michael Thompson</h2>
+                    <div class="text-blue-600 text-[12.5px] font-semibold mb-3">Sales &amp; Partnerships Manager</div>
+                    <p class="text-slate-600 text-[13.5px] leading-relaxed">Manages sales and partnership relationships for LimoSchedule.</p>
                 </div>
             </article>
 
@@ -200,19 +200,19 @@
 <!-- ═══════════════════════════════════════════════════════════════
      TEAM FAQ
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-16 lg:py-20 overflow-hidden" style="background: #0A0A0A;">
+<section class="relative py-16 lg:py-20 overflow-hidden" style="background: #FFFFFF;">
     <div class="relative z-10 max-w-2xl mx-auto px-5 sm:px-6 lg:px-8">
-        <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-[1.15] mb-6 text-white text-center">
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-[1.15] mb-6 text-slate-900 text-center">
             Getting in Touch
         </h2>
         <div class="flex flex-col gap-3">
-            <div class="rounded-2xl p-5" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[14.5px] mb-1.5">How can I get in touch with the LimoSchedule team?</h3>
-                <p class="text-gray-400 text-[13.5px] leading-relaxed">You can reach the LimoSchedule team by email at support@limoschedule.com, by phone, through the <a href="{{ route('contact') }}" class="text-blue-400 hover:text-blue-300 font-semibold">contact form</a>, or via WhatsApp.</p>
+            <div class="rounded-2xl p-5" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[14.5px] mb-1.5">How can I get in touch with the LimoSchedule team?</h3>
+                <p class="text-slate-600 text-[13.5px] leading-relaxed">You can reach the LimoSchedule team by email at support@limoschedule.com, by phone, through the <a href="{{ route('contact') }}" class="text-blue-600 hover:text-blue-700 font-semibold">contact form</a>, or via WhatsApp.</p>
             </div>
-            <div class="rounded-2xl p-5" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[14.5px] mb-1.5">Who do I contact for a demo or general questions?</h3>
-                <p class="text-gray-400 text-[13.5px] leading-relaxed">Use the <a href="{{ route('contact') }}" class="text-blue-400 hover:text-blue-300 font-semibold">contact page</a> to request a demo or ask a general question, or explore the <a href="{{ route('demo') }}" class="text-blue-400 hover:text-blue-300 font-semibold">live demo</a> directly to see the platform first.</p>
+            <div class="rounded-2xl p-5" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[14.5px] mb-1.5">Who do I contact for a demo or general questions?</h3>
+                <p class="text-slate-600 text-[13.5px] leading-relaxed">Use the <a href="{{ route('contact') }}" class="text-blue-600 hover:text-blue-700 font-semibold">contact page</a> to request a demo or ask a general question, or explore the <a href="{{ route('demo') }}" class="text-blue-600 hover:text-blue-700 font-semibold">live demo</a> directly to see the platform first.</p>
             </div>
         </div>
     </div>
@@ -221,10 +221,10 @@
 <!-- ═══════════════════════════════════════════════════════════════
      MORE TO EXPLORE
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-16 overflow-hidden" style="background: #060606;">
+<section class="relative py-16 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <p class="text-gray-500 text-[14px]">
-            Learn more <a href="{{ route('about') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">about LimoSchedule</a>, or explore the <a href="{{ route('platform') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">platform</a>.
+        <p class="text-slate-500 text-[14px]">
+            Learn more <a href="{{ route('about') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">about LimoSchedule</a>, or explore the <a href="{{ route('platform') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">platform</a>.
         </p>
     </div>
 </section>
@@ -232,12 +232,12 @@
 <!-- ═══════════════════════════════════════════════════════════════
      FINAL CTA
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303; padding: 100px 0 110px;">
+<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
 
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-white leading-[1.1] tracking-tight mb-9" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-9" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
             Have Questions About LimoSchedule?
         </h2>
 
@@ -248,9 +248,9 @@
         </a>
 
         <div class="text-[13px]">
-            <span class="text-gray-500">Prefer WhatsApp?</span>
+            <span class="text-slate-500">Prefer WhatsApp?</span>
             <a href="https://wa.me/923460820722?text=Hi%2C%20I%20have%20a%20question%20about%20LimoSchedule." target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 ml-1">
+               class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
                 Talk to an Expert
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>

@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
-<section id="ai-call-agent" class="relative py-28 lg:py-36 overflow-hidden" style="background: #0A0A0A;">
+<section id="ai-call-agent" class="relative py-28 lg:py-36 overflow-hidden" style="background: #FFFFFF;">
 
     <!-- Grid overlay -->
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
@@ -21,13 +21,13 @@
             <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-7"
                  style="background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.18);">
                 <div class="w-1.5 h-1.5 rounded-full bg-blue-400" style="box-shadow: 0 0 6px #3B82F6; animation: ai-pulse 1.4s ease-in-out infinite;"></div>
-                <span class="text-[11px] font-bold text-blue-400 tracking-[0.16em] uppercase">AI Voice Agent</span>
+                <span class="text-[11px] font-bold text-blue-600 tracking-[0.16em] uppercase">AI Voice Agent</span>
             </div>
-            <h2 class="text-[36px] sm:text-[48px] lg:text-[58px] font-black text-white leading-[1.06] tracking-tight mb-6">
+            <h2 class="text-[36px] sm:text-[48px] lg:text-[58px] font-black text-slate-900 leading-[1.06] tracking-tight mb-6">
                 Fire your dispatcher.<br class="hidden sm:block">
-                <span style="background: linear-gradient(135deg, #3B82F6 30%, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Your AI never sleeps.</span>
+                <span style="background: linear-gradient(135deg, #1D4ED8 20%, #3B82F6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Your AI never sleeps.</span>
             </h2>
-            <p class="text-gray-400 text-[17px] leading-relaxed max-w-2xl mx-auto">
+            <p class="text-slate-600 text-[17px] leading-relaxed max-w-2xl mx-auto">
                 Every call answered instantly &mdash; 2 AM, Christmas morning, every weekend. The AI collects trip details, quotes real-time pricing, checks availability, and confirms bookings automatically. No human delays. No missed bookings. No staff dependency. Your operation runs 24/7 on autopilot.
             </p>
         </div>
@@ -51,8 +51,8 @@
                             <div class="w-px flex-1 min-h-[36px] my-2" style="background: linear-gradient(to bottom, rgba(59,130,246,0.28), rgba(59,130,246,0.05));"></div>
                         </div>
                         <div class="pb-6 pt-1">
-                            <h3 class="text-white font-bold text-[17px] mb-1.5 group-hover:text-blue-300 transition-colors duration-200">Customer Calls In</h3>
-                            <p class="text-gray-500 text-[14px] leading-relaxed">Your AI agent answers every call instantly &mdash; 24/7, no hold music, no waiting. Fully branded to your company.</p>
+                            <h3 class="text-slate-900 font-bold text-[17px] mb-1.5 group-hover:text-blue-700 transition-colors duration-200">Customer Calls In</h3>
+                            <p class="text-slate-500 text-[14px] leading-relaxed">Your AI agent answers every call instantly &mdash; 24/7, no hold music, no waiting. Fully branded to your company.</p>
                         </div>
                     </div>
 
@@ -68,8 +68,8 @@
                             <div class="w-px flex-1 min-h-[36px] my-2" style="background: linear-gradient(to bottom, rgba(59,130,246,0.28), rgba(59,130,246,0.05));"></div>
                         </div>
                         <div class="pb-6 pt-1">
-                            <h3 class="text-white font-bold text-[17px] mb-1.5 group-hover:text-blue-300 transition-colors duration-200">Collects Trip Details</h3>
-                            <p class="text-gray-500 text-[14px] leading-relaxed">Pickup location, drop-off address, date, time, and passenger count &mdash; gathered naturally through conversation.</p>
+                            <h3 class="text-slate-900 font-bold text-[17px] mb-1.5 group-hover:text-blue-700 transition-colors duration-200">Collects Trip Details</h3>
+                            <p class="text-slate-500 text-[14px] leading-relaxed">Pickup location, drop-off address, date, time, and passenger count &mdash; gathered naturally through conversation.</p>
                         </div>
                     </div>
 
@@ -85,8 +85,8 @@
                             <div class="w-px flex-1 min-h-[36px] my-2" style="background: linear-gradient(to bottom, rgba(59,130,246,0.28), rgba(59,130,246,0.05));"></div>
                         </div>
                         <div class="pb-6 pt-1">
-                            <h3 class="text-white font-bold text-[17px] mb-1.5 group-hover:text-blue-300 transition-colors duration-200">Instant Pricing Quote</h3>
-                            <p class="text-gray-500 text-[14px] leading-relaxed">AI calculates the exact fare and presents clear pricing options &mdash; sedan, SUV, stretch, or whatever your fleet offers.</p>
+                            <h3 class="text-slate-900 font-bold text-[17px] mb-1.5 group-hover:text-blue-700 transition-colors duration-200">Instant Pricing Quote</h3>
+                            <p class="text-slate-500 text-[14px] leading-relaxed">AI calculates the exact fare and presents clear pricing options &mdash; sedan, SUV, stretch, or whatever your fleet offers.</p>
                         </div>
                     </div>
 
@@ -102,8 +102,8 @@
                             <div class="w-px flex-1 min-h-[36px] my-2" style="background: linear-gradient(to bottom, rgba(59,130,246,0.28), rgba(59,130,246,0.05));"></div>
                         </div>
                         <div class="pb-6 pt-1">
-                            <h3 class="text-white font-bold text-[17px] mb-1.5 group-hover:text-blue-300 transition-colors duration-200">Live Availability Check</h3>
-                            <p class="text-gray-500 text-[14px] leading-relaxed">Connects to your fleet in real-time and confirms exactly which vehicles are free for the requested date and time.</p>
+                            <h3 class="text-slate-900 font-bold text-[17px] mb-1.5 group-hover:text-blue-700 transition-colors duration-200">Live Availability Check</h3>
+                            <p class="text-slate-500 text-[14px] leading-relaxed">Connects to your fleet in real-time and confirms exactly which vehicles are free for the requested date and time.</p>
                         </div>
                     </div>
 
@@ -118,8 +118,8 @@
                             </div>
                         </div>
                         <div class="pt-1">
-                            <h3 class="text-white font-bold text-[17px] mb-1.5 group-hover:text-blue-300 transition-colors duration-200">Booking Confirmed Automatically</h3>
-                            <p class="text-gray-500 text-[14px] leading-relaxed">Booking created, driver notified, SMS confirmation sent to the customer &mdash; all before the call ends.</p>
+                            <h3 class="text-slate-900 font-bold text-[17px] mb-1.5 group-hover:text-blue-700 transition-colors duration-200">Booking Confirmed Automatically</h3>
+                            <p class="text-slate-500 text-[14px] leading-relaxed">Booking created, driver notified, SMS confirmation sent to the customer &mdash; all before the call ends.</p>
                         </div>
                     </div>
 
@@ -135,11 +135,11 @@
 
                     <!-- Call card -->
                     <div class="ai-call-card relative rounded-2xl overflow-hidden"
-                         style="background: rgba(12,12,20,0.98); border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(59,130,246,0.05);">
+                         style="background: rgba(255,255,255,0.98); border: 1px solid rgba(15,23,42,0.095); box-shadow: 0 32px 80px rgba(15,23,42,0.140), 0 0 0 1px rgba(59,130,246,0.05);">
 
                         <!-- Call header -->
                         <div class="px-5 py-4 flex items-center justify-between"
-                             style="background: rgba(59,130,246,0.04); border-bottom: 1px solid rgba(255,255,255,0.06);">
+                             style="background: rgba(59,130,246,0.04); border-bottom: 1px solid rgba(15,23,42,0.081);">
                             <div class="flex items-center gap-3">
                                 <!-- AI avatar -->
                                 <div class="relative w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
@@ -148,21 +148,21 @@
                                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/>
                                     </svg>
                                     <!-- Live dot -->
-                                    <div class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400 border-2 border-[#0c0c14]"
+                                    <div class="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-green-400 border-2 border-white"
                                          style="animation: ai-pulse 1.4s ease-in-out infinite;"></div>
                                 </div>
                                 <div>
-                                    <div class="text-white font-bold text-[14px] leading-none mb-1">LimoAgent AI</div>
+                                    <div class="text-slate-900 font-bold text-[14px] leading-none mb-1">LimoAgent AI</div>
                                     <div class="flex items-center gap-1.5">
                                         <div class="w-1.5 h-1.5 rounded-full bg-green-400"
                                              style="animation: ai-pulse 1.4s ease-in-out infinite 0.2s;"></div>
-                                        <span class="text-green-400 text-[10.5px] font-bold tracking-widest uppercase">Live Call</span>
+                                        <span class="text-green-600 text-[10.5px] font-bold tracking-widest uppercase">Live Call</span>
                                     </div>
                                 </div>
                             </div>
                             <!-- Duration + end-call -->
                             <div class="flex items-center gap-3">
-                                <div id="ai-call-duration" class="text-[12.5px] font-mono text-gray-400 tabular-nums">0:42</div>
+                                <div id="ai-call-duration" class="text-[12.5px] font-mono text-slate-600 tabular-nums">0:42</div>
                                 <button class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200"
                                         style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.22);"
                                         onmouseenter="this.style.background='rgba(239,68,68,0.2)'"
@@ -186,25 +186,25 @@
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
                                 </div>
                                 <div class="max-w-[80%]">
-                                    <div class="px-4 py-3 rounded-2xl rounded-bl-sm text-[13px] text-white leading-relaxed"
+                                    <div class="px-4 py-3 rounded-2xl rounded-bl-sm text-[13px] text-slate-900 leading-relaxed"
                                          style="background: rgba(59,130,246,0.09); border: 1px solid rgba(59,130,246,0.16);">
                                         Hello! Thank you for calling. I'm your AI booking agent. Where would you like to be picked up today?
                                     </div>
-                                    <div class="text-[10px] text-gray-600 mt-1 ml-1">LimoAgent &middot; just now</div>
+                                    <div class="text-[10px] text-slate-500 mt-1 ml-1">LimoAgent &middot; just now</div>
                                 </div>
                             </div>
 
                             <!-- Customer: pickup request -->
                             <div class="flex items-end justify-end gap-2.5 ai-bubble-reveal" style="transition-delay: 0.22s">
                                 <div class="max-w-[74%]">
-                                    <div class="px-4 py-3 rounded-2xl rounded-br-sm text-[13px] text-white leading-relaxed"
-                                         style="background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09);">
+                                    <div class="px-4 py-3 rounded-2xl rounded-br-sm text-[13px] text-slate-900 leading-relaxed"
+                                         style="background: rgba(15,23,42,0.074); border: 1px solid rgba(15,23,42,0.121);">
                                         JFK Airport, Terminal 4. I need a ride to Midtown Manhattan tonight at 9 PM.
                                     </div>
-                                    <div class="text-[10px] text-gray-600 mt-1 mr-1 text-right">Customer</div>
+                                    <div class="text-[10px] text-slate-500 mt-1 mr-1 text-right">Customer</div>
                                 </div>
                                 <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center"
-                                     style="background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09);">
+                                     style="background: rgba(15,23,42,0.074); border: 1px solid rgba(15,23,42,0.121);">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 </div>
                             </div>
@@ -216,49 +216,49 @@
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
                                 </div>
                                 <div class="max-w-[84%]">
-                                    <div class="px-4 py-3 rounded-2xl rounded-bl-sm text-[13px] text-white leading-relaxed"
+                                    <div class="px-4 py-3 rounded-2xl rounded-bl-sm text-[13px] text-slate-900 leading-relaxed"
                                          style="background: rgba(59,130,246,0.09); border: 1px solid rgba(59,130,246,0.16);">
                                         Got it! Checking availability for 9 PM JFK &rarr; Midtown&hellip;
                                         <!-- Pricing card inside bubble -->
                                         <div class="mt-3 rounded-xl overflow-hidden"
                                              style="background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.16);">
-                                            <div class="px-3.5 py-2.5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-default">
+                                            <div class="px-3.5 py-2.5 flex items-center justify-between hover:bg-slate-900/5 transition-colors cursor-default">
                                                 <div>
-                                                    <div class="text-white font-semibold text-[12.5px]">Executive Sedan</div>
-                                                    <div class="text-gray-500 text-[10.5px] mt-0.5">Mercedes E-Class &middot; up to 3 pax</div>
+                                                    <div class="text-slate-900 font-semibold text-[12.5px]">Executive Sedan</div>
+                                                    <div class="text-slate-500 text-[10.5px] mt-0.5">Mercedes E-Class &middot; up to 3 pax</div>
                                                 </div>
-                                                <div class="text-white font-black text-[18px]">$95</div>
+                                                <div class="text-slate-900 font-black text-[18px]">$95</div>
                                             </div>
-                                            <div class="h-px" style="background: rgba(255,255,255,0.05);"></div>
-                                            <div class="px-3.5 py-2.5 flex items-center justify-between hover:bg-white/5 transition-colors cursor-default">
+                                            <div class="h-px" style="background: rgba(15,23,42,0.068);"></div>
+                                            <div class="px-3.5 py-2.5 flex items-center justify-between hover:bg-slate-900/5 transition-colors cursor-default">
                                                 <div>
-                                                    <div class="text-white font-semibold text-[12.5px]">Luxury SUV</div>
-                                                    <div class="text-gray-500 text-[10.5px] mt-0.5">Cadillac Escalade &middot; up to 6 pax</div>
+                                                    <div class="text-slate-900 font-semibold text-[12.5px]">Luxury SUV</div>
+                                                    <div class="text-slate-500 text-[10.5px] mt-0.5">Cadillac Escalade &middot; up to 6 pax</div>
                                                 </div>
-                                                <div class="text-white font-black text-[18px]">$135</div>
+                                                <div class="text-slate-900 font-black text-[18px]">$135</div>
                                             </div>
-                                            <div class="h-px" style="background: rgba(255,255,255,0.05);"></div>
+                                            <div class="h-px" style="background: rgba(15,23,42,0.068);"></div>
                                             <div class="px-3.5 py-2 flex items-center gap-1.5">
                                                 <div class="w-1.5 h-1.5 rounded-full bg-green-400"
                                                      style="animation: ai-pulse 1.2s ease-in-out infinite;"></div>
-                                                <span class="text-green-400 text-[10.5px] font-semibold">3 vehicles available tonight</span>
+                                                <span class="text-green-600 text-[10.5px] font-semibold">3 vehicles available tonight</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="text-[10px] text-gray-600 mt-1 ml-1">LimoAgent &middot; just now</div>
+                                    <div class="text-[10px] text-slate-500 mt-1 ml-1">LimoAgent &middot; just now</div>
                                 </div>
                             </div>
 
                             <!-- Customer: confirm -->
                             <div class="flex items-end justify-end gap-2.5 ai-bubble-reveal" style="transition-delay: 0.62s">
                                 <div class="max-w-[68%]">
-                                    <div class="px-4 py-3 rounded-2xl rounded-br-sm text-[13px] text-white leading-relaxed"
-                                         style="background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09);">
+                                    <div class="px-4 py-3 rounded-2xl rounded-br-sm text-[13px] text-slate-900 leading-relaxed"
+                                         style="background: rgba(15,23,42,0.074); border: 1px solid rgba(15,23,42,0.121);">
                                         The sedan sounds perfect. Go ahead and book it.
                                     </div>
                                 </div>
                                 <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center"
-                                     style="background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09);">
+                                     style="background: rgba(15,23,42,0.074); border: 1px solid rgba(15,23,42,0.121);">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                                 </div>
                             </div>
@@ -270,14 +270,14 @@
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
                                 </div>
                                 <div class="max-w-[84%]">
-                                    <div class="px-4 py-3.5 rounded-2xl rounded-bl-sm text-[13px] text-white leading-relaxed"
+                                    <div class="px-4 py-3.5 rounded-2xl rounded-bl-sm text-[13px] text-slate-900 leading-relaxed"
                                          style="background: rgba(59,130,246,0.09); border: 1px solid rgba(59,130,246,0.16);">
                                         <div class="flex items-center gap-2 mb-2.5">
                                             <div class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0"
                                                  style="box-shadow: 0 0 10px rgba(34,197,94,0.4);">
                                                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                                             </div>
-                                            <span class="text-green-400 font-bold text-[13px] tracking-wide">Booking Confirmed!</span>
+                                            <span class="text-green-600 font-bold text-[13px] tracking-wide">Booking Confirmed!</span>
                                         </div>
                                         Executive Sedan booked for tonight at 9:00 PM. Your driver will arrive 5 minutes early. Confirmation SMS sent to your phone!
                                     </div>
@@ -287,7 +287,7 @@
                         </div><!-- /conversation -->
 
                         <!-- Waveform + controls -->
-                        <div class="px-5 pb-5 pt-3" style="border-top: 1px solid rgba(255,255,255,0.05);">
+                        <div class="px-5 pb-5 pt-3" style="border-top: 1px solid rgba(15,23,42,0.068);">
 
                             <!-- Active call waveform -->
                             <div id="ai-call-waveform" class="flex items-center justify-center gap-[3.5px] mb-4" style="height: 30px;"></div>
@@ -297,7 +297,7 @@
 
                                 <!-- Mute button -->
                                 <button class="w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200"
-                                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);"
+                                        style="background: rgba(15,23,42,0.068); border: 1px solid rgba(15,23,42,0.121);"
                                         onmouseenter="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='rgba(255,255,255,0.15)'"
                                         onmouseleave="this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(255,255,255,0.09)'"
                                         title="Mute">
@@ -324,7 +324,7 @@
 
                                 <!-- Speaker button -->
                                 <button class="w-11 h-11 rounded-full flex items-center justify-center transition-all duration-200"
-                                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);"
+                                        style="background: rgba(15,23,42,0.068); border: 1px solid rgba(15,23,42,0.121);"
                                         onmouseenter="this.style.background='rgba(255,255,255,0.1)'; this.style.borderColor='rgba(255,255,255,0.15)'"
                                         onmouseleave="this.style.background='rgba(255,255,255,0.05)'; this.style.borderColor='rgba(255,255,255,0.09)'"
                                         title="Speaker">
@@ -346,7 +346,7 @@
 
         <!-- WhatsApp nudge below AI agent section -->
         <div class="mt-16 text-center section-fade" style="transition-delay: 0.3s">
-            <p class="text-gray-500 text-[14px] mb-4">Want to see the AI agent in action? Watch a live demo on WhatsApp.</p>
+            <p class="text-slate-500 text-[14px] mb-4">Want to see the AI agent in action? Watch a live demo on WhatsApp.</p>
             <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule.%20Can%20you%20show%20me%20a%20live%20demo%3F" target="_blank" rel="noopener"
                class="wa-hero-cta inline-flex items-center gap-2.5 font-bold px-7 py-3.5 rounded-xl text-[14px] text-white"
                style="background: linear-gradient(135deg, #16a34a, #22c55e); animation: wa-pulse-glow 2.5s ease-in-out infinite;">

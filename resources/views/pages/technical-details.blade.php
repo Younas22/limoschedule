@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}"
+            "logo": "{{ url('public/logo/logo-dark.png') }}"
         },
         {
             "@@type": "WebSite",
@@ -733,13 +733,13 @@
 
         <!-- Compact CTA -->
         <div class="td-cta-box mt-14">
-            <h2 class="text-white font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Ready to Deploy Your Own Limo Booking Platform?</h2>
-            <p class="text-gray-300 text-[14px] max-w-xl mx-auto mb-7">Get a complete limo and chauffeur booking system built on a modern Laravel architecture with customer, driver and admin experiences.</p>
+            <h2 class="text-slate-900 font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Ready to Deploy Your Own Limo Booking Platform?</h2>
+            <p class="text-slate-700 text-[14px] max-w-xl mx-auto mb-7">Get a complete limo and chauffeur booking system built on a modern Laravel architecture with customer, driver and admin experiences.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
-                <a href="{{ route('features') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-white transition-all duration-200 hover:bg-white/10" style="background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.25);">
+                <a href="{{ route('features') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5" style="background: rgba(15,23,42,0.081); border: 1.5px solid rgba(15,23,42,0.16);">
                     Explore Features
                 </a>
-                <a href="{{ route('installation') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-white transition-all duration-200 hover:bg-white/10" style="background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.25);">
+                <a href="{{ route('installation') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5" style="background: rgba(15,23,42,0.081); border: 1.5px solid rgba(15,23,42,0.16);">
                     View Installation Guide
                 </a>
                 <a href="{{ route('contact') }}" class="td-btn-primary w-full sm:w-auto">

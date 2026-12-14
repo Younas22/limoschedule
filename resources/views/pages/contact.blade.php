@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}",
+            "logo": "{{ url('public/logo/logo-dark.png') }}",
             "contactPoint": {
                 "@@type": "ContactPoint",
                 "contactType": "customer service",
@@ -33,8 +33,8 @@
     html, body { overflow-x: hidden !important; }
     .select2-container { width: 100% !important; }
     .select2-container--default .select2-selection--single {
-        background: rgba(255,255,255,0.04) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
+        background: rgba(15,23,42,0.054) !important;
+        border: 1px solid rgba(15,23,42,0.135) !important;
         border-radius: 10px !important;
         height: 44px !important;
         outline: none !important;
@@ -50,7 +50,7 @@
         border-radius: 10px !important;
     }
     .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #e5e7eb !important;
+        color:#0F172A !important;
         font-size: 13.5px !important;
         line-height: 44px !important;
         padding: 0 36px 0 14px !important;
@@ -59,7 +59,7 @@
         white-space: nowrap !important;
         display: block !important;
     }
-    .select2-container--default .select2-selection--single .select2-selection__placeholder { color: #6b7280 !important; }
+    .select2-container--default .select2-selection--single .select2-selection__placeholder { color:#64748B !important; }
     .select2-container--default .select2-selection--single .select2-selection__arrow {
         height: 44px !important; width: 34px !important; top: 0 !important; right: 4px !important;
     }
@@ -72,10 +72,10 @@
         border-width: 0 4px 5px 4px !important;
     }
     .select2-dropdown {
-        background: #141414 !important;
+        background: #FFFFFF !important;
         border: 1px solid rgba(59,130,246,0.25) !important;
         border-radius: 10px !important;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.6) !important;
+        box-shadow: 0 10px 40px rgba(15,23,42,0.140) !important;
         overflow: hidden !important;
         animation: none !important;
         transition: none !important;
@@ -84,10 +84,10 @@
     .select2-dropdown--above { margin-bottom: 6px !important; }
     .select2-container--default .select2-search--dropdown { padding: 8px 10px 6px !important; }
     .select2-container--default .select2-search--dropdown .select2-search__field {
-        background: rgba(255,255,255,0.06) !important;
-        border: 1px solid rgba(255,255,255,0.1) !important;
+        background: rgba(15,23,42,0.081) !important;
+        border: 1px solid rgba(15,23,42,0.135) !important;
         border-radius: 7px !important;
-        color: #e5e7eb !important;
+        color:#0F172A !important;
         font-size: 13px !important;
         padding: 7px 10px !important;
         width: 100% !important;
@@ -104,9 +104,9 @@
     .select2-results__options { max-height: 220px !important; overflow-y: auto !important; padding: 4px 0 !important; }
     .select2-results__options::-webkit-scrollbar { width: 4px; }
     .select2-results__options::-webkit-scrollbar-track { background: transparent; }
-    .select2-results__options::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+    .select2-results__options::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.16); border-radius: 4px; }
     .select2-container--default .select2-results__option {
-        color: #d1d5db !important; font-size: 13px !important; padding: 8px 14px !important; line-height: 1.4 !important; transition: none !important;
+        color:#0F172A !important; font-size: 13px !important; padding: 8px 14px !important; line-height: 1.4 !important; transition: none !important;
     }
     .select2-container--default .select2-results__option--highlighted[aria-selected] { background: rgba(59,130,246,0.18) !important; color: #fff !important; }
     .select2-container--default .select2-results__option[aria-selected=true] { background: rgba(59,130,246,0.10) !important; color: #60a5fa !important; }
@@ -118,7 +118,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #0A0A0A;">
+<section class="relative overflow-hidden" style="background: #FFFFFF;">
 @php
     $breadcrumbs = [
         ['label' => 'Home', 'url' => url('/')],
@@ -137,36 +137,36 @@
             <div class="lg:pt-3">
                 <div class="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-                    <span class="text-blue-400 text-[11px] font-bold tracking-[0.16em] uppercase">Contact</span>
+                    <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Contact</span>
                 </div>
 
-                <h1 class="text-white text-4xl sm:text-5xl font-black tracking-tight leading-[1.08] mb-5">
+                <h1 class="text-slate-900 text-4xl sm:text-5xl font-black tracking-tight leading-[1.08] mb-5">
                     Get Started With LimoSchedule
                 </h1>
 
-                <p class="text-gray-400 text-[16px] leading-relaxed max-w-md mb-8">
+                <p class="text-slate-600 text-[16px] leading-relaxed max-w-md mb-8">
                     Tell us about your transportation business and we&rsquo;ll show you how LimoSchedule fits your operations &mdash; no obligation.
                 </p>
 
                 <div class="flex flex-col gap-3 mb-8">
-                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-gray-300">
+                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                         $1,999 one-time payment &mdash; no monthly SaaS fee
                     </span>
-                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-gray-300">
+                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                         We reply within 4 hours &mdash; usually faster
                     </span>
-                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-gray-300">
+                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                         Complete white-label platform &mdash; no obligation
                     </span>
                 </div>
 
                 <div class="text-[13px]">
-                    <span class="text-gray-500">Prefer WhatsApp?</span>
+                    <span class="text-slate-500">Prefer WhatsApp?</span>
                     <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule.%20Can%20you%20show%20me%20a%20live%20demo%3F" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 ml-1">
+                       class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
                         Talk to an Expert
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </a>
@@ -175,11 +175,11 @@
 
             <!-- RIGHT: Form (visible immediately, no scrolling required) -->
             <div>
-                <div class="rounded-2xl p-6 sm:p-8" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 90px rgba(0,0,0,0.4);">
+                <div class="rounded-2xl p-6 sm:p-8" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108); box-shadow: 0 30px 90px rgba(15,23,42,0.100);">
 
                     <div class="mb-6">
-                        <h2 class="text-[21px] font-bold text-white mb-1.5">Request Your Private Demo</h2>
-                        <p class="text-[13px] text-gray-400">Share a few details about your business and we&rsquo;ll walk you through how LimoSchedule can run it.</p>
+                        <h2 class="text-[21px] font-bold text-slate-900 mb-1.5">Request Your Private Demo</h2>
+                        <p class="text-[13px] text-slate-600">Share a few details about your business and we&rsquo;ll walk you through how LimoSchedule can run it.</p>
                     </div>
 
                     <form id="contactForm" action="{{ route('demo.store') }}" method="POST" class="space-y-5">
@@ -226,19 +226,19 @@
                                 <div>
                                     <label class="contact-label" for="cf_employees">Total Employees <span class="text-blue-500 ml-0.5">*</span></label>
                                     <select id="cf_employees" name="total_employees" class="contact-input contact-select" required>
-                                        <option value="" disabled selected style="background:#111111;">Select range&hellip;</option>
-                                        <option value="1-5" style="background:#111111;">1 &ndash; 5</option>
-                                        <option value="6-10" style="background:#111111;">6 &ndash; 10</option>
-                                        <option value="11-25" style="background:#111111;">11 &ndash; 25</option>
-                                        <option value="26-50" style="background:#111111;">26 &ndash; 50</option>
-                                        <option value="51-100" style="background:#111111;">51 &ndash; 100</option>
-                                        <option value="100+" style="background:#111111;">100+</option>
+                                        <option value="" disabled selected style="background:#FFFFFF;">Select range&hellip;</option>
+                                        <option value="1-5" style="background:#FFFFFF;">1 &ndash; 5</option>
+                                        <option value="6-10" style="background:#FFFFFF;">6 &ndash; 10</option>
+                                        <option value="11-25" style="background:#FFFFFF;">11 &ndash; 25</option>
+                                        <option value="26-50" style="background:#FFFFFF;">26 &ndash; 50</option>
+                                        <option value="51-100" style="background:#FFFFFF;">51 &ndash; 100</option>
+                                        <option value="100+" style="background:#FFFFFF;">100+</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="mt-4">
-                                <label class="contact-label" style="color: #e5e7eb; font-size: 13px; font-weight: 600; margin-bottom: 3px;">How Much Are You Planning to Invest? <span class="text-blue-500 ml-0.5">*</span></label>
-                                <p class="text-gray-500 text-[11.5px] mb-3">Your budget helps us tailor the right solution for your business.</p>
+                                <label class="contact-label" style="color:#0F172A; font-size: 13px; font-weight: 600; margin-bottom: 3px;">How Much Are You Planning to Invest? <span class="text-blue-500 ml-0.5">*</span></label>
+                                <p class="text-slate-500 text-[11.5px] mb-3">Your budget helps us tailor the right solution for your business.</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="System setup budget">
                                     <label class="budget-radio-card">
                                         <input type="radio" name="budget" value="USD — Under 1000" class="sr-only" required>
@@ -291,8 +291,8 @@
                         </div>
                     </form>
 
-                    <p class="text-center text-gray-600 text-[11.5px] mt-5">
-                        Your information is private and never shared with third parties. See our <a href="{{ route('privacy-policy') }}" class="text-gray-500 hover:text-white transition-colors duration-200">Privacy Policy</a>.
+                    <p class="text-center text-slate-500 text-[11.5px] mt-5">
+                        Your information is private and never shared with third parties. See our <a href="{{ route('privacy-policy') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">Privacy Policy</a>.
                     </p>
 
                 </div>
@@ -305,10 +305,10 @@
 <!-- ═══════════════════════════════════════════════════════════════
      MORE TO EXPLORE
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-16 overflow-hidden" style="background: #060606;">
+<section class="relative py-16 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <p class="text-gray-500 text-[14px]">
-            See the <a href="{{ route('platform') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">full platform</a>, check <a href="{{ route('pricing') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">pricing</a>, or <a href="{{ route('demo') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">explore a live demo</a>.
+        <p class="text-slate-500 text-[14px]">
+            See the <a href="{{ route('platform') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">full platform</a>, check <a href="{{ route('pricing') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">pricing</a>, or <a href="{{ route('demo') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">explore a live demo</a>.
         </p>
     </div>
 </section>

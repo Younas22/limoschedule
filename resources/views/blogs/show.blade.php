@@ -5,10 +5,10 @@
 {!! $blog->schema !!}
 @endif
 <style>
-    .toc-scroll { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.15) transparent; }
+    .toc-scroll { scrollbar-width: thin; scrollbar-color: rgba(15,23,42,0.16) transparent; }
     .toc-scroll::-webkit-scrollbar { width: 4px; }
     .toc-scroll::-webkit-scrollbar-track { background: transparent; }
-    .toc-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+    .toc-scroll::-webkit-scrollbar-thumb { background: rgba(15,23,42,0.16); border-radius: 4px; }
 
     /* Keep anchored headings from landing underneath the fixed 66px header */
     .prose-blog h2, .prose-blog h3, .prose-blog h4, .prose-blog h5, .prose-blog h6 {
@@ -22,7 +22,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      HEADER
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303;">
+<section class="relative overflow-hidden" style="background: #F8FAFC;">
 @php
     $breadcrumbs = [
         ['label' => 'Home', 'url' => url('/')],
@@ -40,12 +40,12 @@
             @if ($blog->category)
                 <span class="category-badge">{{ $blog->category->name }}</span>
             @endif
-            <span class="text-gray-500 text-[13px]">
+            <span class="text-slate-500 text-[13px]">
                 {{ $blog->published_at ? $blog->published_at->format('F d, Y') : $blog->created_at->format('F d, Y') }}
             </span>
         </div>
 
-        <h1 class="text-[1.9rem] sm:text-[2.4rem] font-extrabold text-white leading-tight mb-5">
+        <h1 class="text-[1.9rem] sm:text-[2.4rem] font-extrabold text-slate-900 leading-tight mb-5">
             {{ $blog->title }}
         </h1>
 
@@ -54,11 +54,11 @@
                  alt="LimoSchedule"
                  width="48" height="48"
                  class="w-8 h-8 rounded-full object-cover"
-                 style="border: 1px solid rgba(255,255,255,0.1);"
+                 style="border: 1px solid rgba(15,23,42,0.135);"
                  loading="lazy" decoding="async">
             <div>
-                <div class="text-gray-200 text-[13px] font-semibold leading-none mb-0.5">LimoSchedule</div>
-                <div class="text-gray-600 text-[11.5px]">
+                <div class="text-slate-800 text-[13px] font-semibold leading-none mb-0.5">LimoSchedule</div>
+                <div class="text-slate-500 text-[11.5px]">
                     {{ $blog->published_at ? $blog->published_at->diffForHumans() : $blog->created_at->diffForHumans() }}
                 </div>
             </div>
@@ -69,7 +69,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      ARTICLE
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-10 lg:py-14" style="background: #0A0A0A;">
+<section class="relative py-10 lg:py-14" style="background: #FFFFFF;">
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 {{ count($tableOfContents) ? 'lg:grid-cols-[220px_1fr]' : '' }} gap-10 lg:gap-14">
 
@@ -77,12 +77,12 @@
             <!-- Table of Contents -->
             <aside class="hidden lg:block">
                 <nav aria-label="Table of contents" class="sticky toc-scroll" style="top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; padding-bottom: 12px;">
-                    <div class="text-[11px] font-bold tracking-[0.12em] uppercase text-gray-500 mb-3">On This Page</div>
-                    <ul id="blogToc" class="text-[13px] leading-snug" style="border-left: 1px solid rgba(255,255,255,0.08);">
+                    <div class="text-[11px] font-bold tracking-[0.12em] uppercase text-slate-500 mb-3">On This Page</div>
+                    <ul id="blogToc" class="text-[13px] leading-snug" style="border-left: 1px solid rgba(15,23,42,0.108);">
                         @foreach ($tableOfContents as $item)
                             <li style="padding-left: {{ ($item['level'] - 2) * 14 }}px; margin-left: -1px;">
                                 <a href="#{{ $item['id'] }}" data-toc-link data-toc-target="{{ $item['id'] }}"
-                                   class="block text-gray-500 hover:text-white transition-colors duration-200 py-1"
+                                   class="block text-slate-500 hover:text-slate-900 transition-colors duration-200 py-1"
                                    style="border-left: 2px solid transparent; padding-left: 10px; margin-left: -12px;">
                                     {{ $item['text'] }}
                                 </a>
@@ -103,7 +103,7 @@
                             $featuredImagePath = public_path($blog->featured_image);
                             $featuredImageSize = is_file($featuredImagePath) ? @getimagesize($featuredImagePath) : false;
                         @endphp
-                        <div class="mb-8 rounded-2xl overflow-hidden" style="border: 1px solid rgba(255,255,255,0.08);">
+                        <div class="mb-8 rounded-2xl overflow-hidden" style="border: 1px solid rgba(15,23,42,0.108);">
                             <img src="{{ url('public/' . $blog->featured_image) }}"
                                  alt="{{ $blog->title }}"
                                  @if($featuredImageSize) width="{{ $featuredImageSize[0] }}" height="{{ $featuredImageSize[1] }}" @endif
@@ -115,7 +115,7 @@
 
                     <!-- Excerpt -->
                     @if ($blog->excerpt)
-                        <p class="text-[1.05rem] text-gray-400 leading-relaxed mb-8 italic"
+                        <p class="text-[1.05rem] text-slate-600 leading-relaxed mb-8 italic"
                            style="border-left: 3px solid rgba(59,130,246,0.4); padding-left: 1.2rem;">
                             {{ $blog->excerpt }}
                         </p>
@@ -129,8 +129,8 @@
                     <!-- Bottom CTA -->
                     <div class="mt-14 rounded-2xl p-8 text-center"
                          style="background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15);">
-                        <p class="text-gray-300 font-semibold text-[15px] mb-1">Ready to automate your transportation business?</p>
-                        <p class="text-gray-500 text-[13px] mb-5">Complete white-label booking platform &mdash; one-time payment, no monthly SaaS fee.</p>
+                        <p class="text-slate-700 font-semibold text-[15px] mb-1">Ready to automate your transportation business?</p>
+                        <p class="text-slate-500 text-[13px] mb-5">Complete white-label booking platform &mdash; one-time payment, no monthly SaaS fee.</p>
                         <a href="{{ route('contact') }}"
                            class="inline-flex items-center gap-2 bg-[#3B82F6] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl border border-blue-500/30 hover:bg-blue-500 transition-colors">
                             Request a Live Demo
@@ -140,7 +140,7 @@
                     <!-- Back link -->
                     <div class="mt-10">
                         <a href="{{ route('blogs.index') }}"
-                           class="inline-flex items-center gap-1.5 text-gray-500 hover:text-gray-300 text-[13px] font-medium transition-colors">
+                           class="inline-flex items-center gap-1.5 text-slate-500 hover:text-slate-700 text-[13px] font-medium transition-colors">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                             Back to Blog
                         </a>

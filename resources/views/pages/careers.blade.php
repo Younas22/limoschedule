@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}",
+            "logo": "{{ url('public/logo/logo-dark.png') }}",
             "contactPoint": {
                 "@@type": "ContactPoint",
                 "contactType": "customer service",
@@ -57,19 +57,19 @@
 }
 </script>
 <style>
-    .careers-fieldset { border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 22px 20px 24px; background: rgba(255,255,255,0.015); }
-    .careers-legend { padding: 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #60a5fa; }
+    .careers-fieldset { border: 1px solid rgba(15,23,42,0.108); border-radius: 16px; padding: 22px 20px 24px; background: rgba(15,23,42,0.03); }
+    .careers-legend { padding: 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color:#2563EB; }
     .careers-field-error { display: none; color: #f87171; font-size: 12px; margin-top: 6px; }
     .careers-field-error.is-visible { display: block; }
     .contact-input.field-invalid, .careers-dropzone.field-invalid { border-color: rgba(248,113,113,0.6) !important; }
     .careers-dropzone {
-        border: 1.5px dashed rgba(255,255,255,0.16);
+        border: 1.5px dashed rgba(15,23,42,0.16);
         border-radius: 14px;
         padding: 28px 20px;
         text-align: center;
         cursor: pointer;
         transition: border-color 0.2s ease, background 0.2s ease;
-        background: rgba(255,255,255,0.02);
+        background: rgba(15,23,42,0.03);
     }
     .careers-dropzone:hover, .careers-dropzone.is-dragover { border-color: rgba(59,130,246,0.55); background: rgba(59,130,246,0.05); }
     .careers-dropzone:focus-visible { outline: 2px solid #3B82F6; outline-offset: 3px; }
@@ -98,7 +98,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303;">
+<section class="relative overflow-hidden" style="background: #F8FAFC;">
 @php
     $breadcrumbs = [
         ['label' => 'Home', 'url' => url('/')],
@@ -113,14 +113,14 @@
     <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-32 lg:pb-20 text-center">
         <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-400 text-[11px] font-bold tracking-[0.16em] uppercase">Careers</span>
+            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Careers</span>
         </div>
 
-        <h1 class="text-white text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
+        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
             Build the Future of Transportation Technology
         </h1>
 
-        <p class="text-gray-400 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
+        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
             We&rsquo;re building technology that helps transportation businesses manage bookings, customers and operations more efficiently.
         </p>
 
@@ -131,8 +131,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
             </a>
             <a href="#apply"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold px-7 py-4 rounded-xl text-[15px] text-white transition-all duration-200 hover:bg-white/10"
-               style="background: #000; border: 1px solid rgba(255,255,255,0.28);">
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold px-7 py-4 rounded-xl text-[15px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5"
+               style="background: #fff; border: 1px solid rgba(15,23,42,0.16);">
                 <span>Submit Your Resume</span>
             </a>
         </div>
@@ -142,46 +142,46 @@
 <!-- ═══════════════════════════════════════════════════════════════
      WHY JOIN LIMOSCHEDULE
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
 
         <div class="text-center max-w-2xl mx-auto mb-14">
-            <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-5 text-white">
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-5 text-slate-900">
                 Why Join LimoSchedule?
             </h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <article class="rounded-2xl p-6" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl p-6" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <span class="w-[44px] h-[44px] rounded-xl flex items-center justify-center mb-4" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25);">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                 </span>
-                <h3 class="text-white text-[16px] font-bold mb-2">Build Real Products</h3>
-                <p class="text-gray-400 text-[13.5px] leading-relaxed">Work on software that is used to solve real operational challenges in the transportation industry.</p>
+                <h3 class="text-slate-900 text-[16px] font-bold mb-2">Build Real Products</h3>
+                <p class="text-slate-600 text-[13.5px] leading-relaxed">Work on software that is used to solve real operational challenges in the transportation industry.</p>
             </article>
 
-            <article class="rounded-2xl p-6" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl p-6" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <span class="w-[44px] h-[44px] rounded-xl flex items-center justify-center mb-4" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25);">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                 </span>
-                <h3 class="text-white text-[16px] font-bold mb-2">Solve Real Business Problems</h3>
-                <p class="text-gray-400 text-[13.5px] leading-relaxed">Build practical technology that helps transportation companies manage bookings, customers and daily operations.</p>
+                <h3 class="text-slate-900 text-[16px] font-bold mb-2">Solve Real Business Problems</h3>
+                <p class="text-slate-600 text-[13.5px] leading-relaxed">Build practical technology that helps transportation companies manage bookings, customers and daily operations.</p>
             </article>
 
-            <article class="rounded-2xl p-6" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl p-6" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <span class="w-[44px] h-[44px] rounded-xl flex items-center justify-center mb-4" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25);">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                 </span>
-                <h3 class="text-white text-[16px] font-bold mb-2">Work With Modern Technology</h3>
-                <p class="text-gray-400 text-[13.5px] leading-relaxed">Contribute to modern web applications, APIs, automation and SaaS products.</p>
+                <h3 class="text-slate-900 text-[16px] font-bold mb-2">Work With Modern Technology</h3>
+                <p class="text-slate-600 text-[13.5px] leading-relaxed">Contribute to modern web applications, APIs, automation and SaaS products.</p>
             </article>
 
-            <article class="rounded-2xl p-6" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
+            <article class="rounded-2xl p-6" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
                 <span class="w-[44px] h-[44px] rounded-xl flex items-center justify-center mb-4" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25);">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </span>
-                <h3 class="text-white text-[16px] font-bold mb-2">Make a Real Impact</h3>
-                <p class="text-gray-400 text-[13.5px] leading-relaxed">Your work directly contributes to improving the product and the experience of transportation businesses.</p>
+                <h3 class="text-slate-900 text-[16px] font-bold mb-2">Make a Real Impact</h3>
+                <p class="text-slate-600 text-[13.5px] leading-relaxed">Your work directly contributes to improving the product and the experience of transportation businesses.</p>
             </article>
         </div>
 
@@ -191,31 +191,31 @@
 <!-- ═══════════════════════════════════════════════════════════════
      OPEN POSITIONS
 ═══════════════════════════════════════════════════════════════ -->
-<section id="open-positions" class="relative py-20 lg:py-24 overflow-hidden" style="background: #0A0A0A;">
+<section id="open-positions" class="relative py-20 lg:py-24 overflow-hidden" style="background: #FFFFFF;">
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.025) 1px, transparent 1px); background-size: 56px 56px;"></div>
 
     @if($openJobs->count())
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
 
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-10 text-white text-center">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-10 text-slate-900 text-center">
             Open Positions
         </h2>
 
         <div class="flex flex-col gap-4">
             @foreach($openJobs as $job)
-            <article class="rounded-2xl p-6 sm:p-7" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
-                <h3 class="text-white text-[18px] font-bold mb-1.5">{{ $job->title }}</h3>
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-gray-500 mb-4">
+            <article class="rounded-2xl p-6 sm:p-7" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
+                <h3 class="text-slate-900 text-[18px] font-bold mb-1.5">{{ $job->title }}</h3>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-slate-500 mb-4">
                     <span>{{ $job->department }}</span>
-                    <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
                     <span>{{ $job->location }}</span>
-                    <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
                     <span>{{ $job->employment_type }}</span>
-                    <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
                     <span>{{ $job->experience_level }}</span>
                 </div>
-                <p class="text-gray-400 text-[14px] leading-relaxed mb-5">{{ $job->short_description }}</p>
-                <a href="{{ route('careers.job', $job->slug) }}" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold text-[13.5px] transition-colors duration-200">
+                <p class="text-slate-600 text-[14px] leading-relaxed mb-5">{{ $job->short_description }}</p>
+                <a href="{{ route('careers.job', $job->slug) }}" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold text-[13.5px] transition-colors duration-200">
                     View Details &amp; Apply
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -223,24 +223,24 @@
             @endforeach
         </div>
 
-        <p class="text-center text-gray-500 text-[13.5px] mt-10">
-            Don&rsquo;t see a fit? <a href="#apply" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Send your resume anyway</a> and we&rsquo;ll keep it on file.
+        <p class="text-center text-slate-500 text-[13.5px] mt-10">
+            Don&rsquo;t see a fit? <a href="#apply" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Send your resume anyway</a> and we&rsquo;ll keep it on file.
         </p>
 
     </div>
     @else
     <div class="relative z-10 max-w-2xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
 
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-10 text-white">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-10 text-slate-900">
             Open Positions
         </h2>
 
-        <div class="rounded-2xl p-10 sm:p-12" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08);">
-            <span class="w-[56px] h-[56px] mx-auto rounded-2xl flex items-center justify-center mb-6" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);">
+        <div class="rounded-2xl p-10 sm:p-12" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108);">
+            <span class="w-[56px] h-[56px] mx-auto rounded-2xl flex items-center justify-center mb-6" style="background: rgba(15,23,42,0.054); border: 1px solid rgba(15,23,42,0.135);">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
             </span>
-            <h3 class="text-white text-[19px] font-bold mb-3">No open positions at the moment.</h3>
-            <p class="text-gray-400 text-[14.5px] leading-relaxed mb-8 max-w-md mx-auto">
+            <h3 class="text-slate-900 text-[19px] font-bold mb-3">No open positions at the moment.</h3>
+            <p class="text-slate-600 text-[14.5px] leading-relaxed mb-8 max-w-md mx-auto">
                 We&rsquo;re always interested in meeting talented people. If you believe you&rsquo;d be a great fit for LimoSchedule, you can still send us your resume and we&rsquo;ll keep your profile in mind for future opportunities.
             </p>
             <a href="#apply"
@@ -257,16 +257,16 @@
 <!-- ═══════════════════════════════════════════════════════════════
      APPLICATION FORM
 ═══════════════════════════════════════════════════════════════ -->
-<section id="apply" class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section id="apply" class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-2xl mx-auto px-5 sm:px-6 lg:px-8">
 
         <div id="careersFormWrap">
 
             <div class="text-center mb-10">
-                <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-4 text-white">
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-4 text-slate-900">
                     Apply to LimoSchedule
                 </h2>
-                <p class="text-gray-400 text-[15px] leading-relaxed max-w-lg mx-auto">
+                <p class="text-slate-600 text-[15px] leading-relaxed max-w-lg mx-auto">
                     Tell us a little about yourself and your experience. We&rsquo;ll review your application and contact you if there&rsquo;s a suitable opportunity.
                 </p>
             </div>
@@ -306,9 +306,9 @@
                         <div>
                             <label class="contact-label" for="cr_country">Country <span class="text-blue-500 ml-0.5">*</span></label>
                             <select id="cr_country" name="country" class="contact-input contact-select" required aria-describedby="err_country">
-                                <option value="" disabled selected style="background:#111111;">Select your country&hellip;</option>
+                                <option value="" disabled selected style="background:#FFFFFF;">Select your country&hellip;</option>
                                 @foreach($countries as $country)
-                                    <option value="{{ $country->name }}" style="background:#111111;">{{ $country->name }}</option>
+                                    <option value="{{ $country->name }}" style="background:#FFFFFF;">{{ $country->name }}</option>
                                 @endforeach
                             </select>
                             <p class="careers-field-error" id="err_country" role="alert"></p>
@@ -329,22 +329,22 @@
                             <label class="contact-label" for="cr_position">Position Applying For <span class="text-blue-500 ml-0.5">*</span></label>
                             <select id="cr_position" name="position" class="contact-input contact-select" required aria-describedby="err_position">
                                 @foreach($openJobs as $job)
-                                    <option value="{{ $job->title }}" {{ request('position') === $job->title ? 'selected' : '' }} style="background:#111111;">{{ $job->title }}</option>
+                                    <option value="{{ $job->title }}" {{ request('position') === $job->title ? 'selected' : '' }} style="background:#FFFFFF;">{{ $job->title }}</option>
                                 @endforeach
-                                <option value="General Application" {{ !request('position') || request('position') === 'General Application' ? 'selected' : '' }} style="background:#111111;">General Application</option>
+                                <option value="General Application" {{ !request('position') || request('position') === 'General Application' ? 'selected' : '' }} style="background:#FFFFFF;">General Application</option>
                             </select>
                             <p class="careers-field-error" id="err_position" role="alert"></p>
                         </div>
                         <div>
                             <label class="contact-label" for="cr_experience_level">Experience Level <span class="text-blue-500 ml-0.5">*</span></label>
                             <select id="cr_experience_level" name="experience_level" class="contact-input contact-select" required aria-describedby="err_experience_level">
-                                <option value="" disabled selected style="background:#111111;">Select your level&hellip;</option>
-                                <option value="Entry Level" style="background:#111111;">Entry Level</option>
-                                <option value="Junior" style="background:#111111;">Junior</option>
-                                <option value="Mid-Level" style="background:#111111;">Mid-Level</option>
-                                <option value="Senior" style="background:#111111;">Senior</option>
-                                <option value="Lead" style="background:#111111;">Lead</option>
-                                <option value="Executive" style="background:#111111;">Executive</option>
+                                <option value="" disabled selected style="background:#FFFFFF;">Select your level&hellip;</option>
+                                <option value="Entry Level" style="background:#FFFFFF;">Entry Level</option>
+                                <option value="Junior" style="background:#FFFFFF;">Junior</option>
+                                <option value="Mid-Level" style="background:#FFFFFF;">Mid-Level</option>
+                                <option value="Senior" style="background:#FFFFFF;">Senior</option>
+                                <option value="Lead" style="background:#FFFFFF;">Lead</option>
+                                <option value="Executive" style="background:#FFFFFF;">Executive</option>
                             </select>
                             <p class="careers-field-error" id="err_experience_level" role="alert"></p>
                         </div>
@@ -381,18 +381,18 @@
 
                         <div id="careersDropzone" class="careers-dropzone" tabindex="0" role="button" aria-labelledby="cr_resume_label" aria-describedby="err_resume">
                             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-3"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            <p class="text-gray-300 text-[14px] font-semibold mb-1">Drag &amp; drop your resume here</p>
-                            <p class="text-gray-500 text-[13px] mb-3">or <span class="text-blue-400 font-semibold">Browse Files</span></p>
-                            <p class="text-gray-600 text-[12px]">PDF, DOC or DOCX &middot; max 5MB</p>
+                            <p class="text-slate-700 text-[14px] font-semibold mb-1">Drag &amp; drop your resume here</p>
+                            <p class="text-slate-500 text-[13px] mb-3">or <span class="text-blue-600 font-semibold">Browse Files</span></p>
+                            <p class="text-slate-500 text-[12px]">PDF, DOC or DOCX &middot; max 5MB</p>
                         </div>
                         <input type="file" id="cr_resume" name="resume" class="hidden" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
 
                         <div id="careersFileRow" class="careers-file-row mt-3">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <svg class="flex-shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                                <span id="careersFileName" class="text-gray-200 text-[13px] truncate"></span>
+                                <span id="careersFileName" class="text-slate-800 text-[13px] truncate"></span>
                             </div>
-                            <button type="button" id="careersFileRemove" class="text-red-400 hover:text-red-300 text-[12.5px] font-semibold flex-shrink-0">Remove</button>
+                            <button type="button" id="careersFileRemove" class="text-red-600 hover:text-red-300 text-[12.5px] font-semibold flex-shrink-0">Remove</button>
                         </div>
 
                         <p class="careers-field-error" id="err_resume" role="alert"></p>
@@ -415,12 +415,12 @@
                     <div class="mt-3">
                         <label class="contact-label" for="cr_availability">When can you start? <span class="text-blue-500 ml-0.5">*</span></label>
                         <select id="cr_availability" name="availability" class="contact-input contact-select" required aria-describedby="err_availability">
-                            <option value="" disabled selected style="background:#111111;">Select an option&hellip;</option>
-                            <option value="Immediately" style="background:#111111;">Immediately</option>
-                            <option value="Within 2 weeks" style="background:#111111;">Within 2 weeks</option>
-                            <option value="Within 1 month" style="background:#111111;">Within 1 month</option>
-                            <option value="1-3 months" style="background:#111111;">1&ndash;3 months</option>
-                            <option value="Other" style="background:#111111;">Other</option>
+                            <option value="" disabled selected style="background:#FFFFFF;">Select an option&hellip;</option>
+                            <option value="Immediately" style="background:#FFFFFF;">Immediately</option>
+                            <option value="Within 2 weeks" style="background:#FFFFFF;">Within 2 weeks</option>
+                            <option value="Within 1 month" style="background:#FFFFFF;">Within 1 month</option>
+                            <option value="1-3 months" style="background:#FFFFFF;">1&ndash;3 months</option>
+                            <option value="Other" style="background:#FFFFFF;">Other</option>
                         </select>
                         <p class="careers-field-error" id="err_availability" role="alert"></p>
                     </div>
@@ -430,8 +430,8 @@
                 <div>
                     <div class="careers-checkbox-row">
                         <input type="checkbox" id="cr_consent" name="consent" value="1" required aria-describedby="err_consent">
-                        <label for="cr_consent" class="text-gray-400 text-[13px] leading-relaxed">
-                            I confirm that the information provided is accurate and I agree that LimoSchedule may use my information to evaluate my application and contact me regarding relevant opportunities. Read our <a href="{{ route('privacy-policy') }}" target="_blank" class="text-blue-400 hover:text-blue-300 font-semibold">Privacy Policy</a>.
+                        <label for="cr_consent" class="text-slate-600 text-[13px] leading-relaxed">
+                            I confirm that the information provided is accurate and I agree that LimoSchedule may use my information to evaluate my application and contact me regarding relevant opportunities. Read our <a href="{{ route('privacy-policy') }}" target="_blank" class="text-blue-600 hover:text-blue-700 font-semibold">Privacy Policy</a>.
                         </label>
                     </div>
                     <p class="careers-field-error" id="err_consent" role="alert"></p>
@@ -451,11 +451,11 @@
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6" style="background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
-            <h2 class="text-white text-[22px] font-bold mb-3">Application Received</h2>
-            <p class="text-gray-400 text-[14.5px] leading-relaxed max-w-md mx-auto mb-8">
+            <h2 class="text-slate-900 text-[22px] font-bold mb-3">Application Received</h2>
+            <p class="text-slate-600 text-[14.5px] leading-relaxed max-w-md mx-auto mb-8">
                 Thank you for your application. We&rsquo;ve received your information and will review it. If your experience matches a suitable opportunity, we&rsquo;ll be in touch.
             </p>
-            <a href="#open-positions" id="careersBackLink" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold text-[13.5px] transition-colors duration-200">
+            <a href="#open-positions" id="careersBackLink" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold text-[13.5px] transition-colors duration-200">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 Back to Careers
             </a>
@@ -467,19 +467,19 @@
 <!-- ═══════════════════════════════════════════════════════════════
      APPLICATION FAQ
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-2xl mx-auto px-5 sm:px-6 lg:px-8">
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-8 text-white text-center">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-8 text-slate-900 text-center">
             Application Questions
         </h2>
         <div class="flex flex-col gap-3">
-            <div class="rounded-2xl p-5" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[15px] mb-1.5">Can I apply if there's no open position that matches my skills?</h3>
-                <p class="text-gray-400 text-[14px] leading-relaxed">Yes. The application form includes a General Application option, so you can submit your resume even if none of the current openings match exactly.</p>
+            <div class="rounded-2xl p-5" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[15px] mb-1.5">Can I apply if there's no open position that matches my skills?</h3>
+                <p class="text-slate-600 text-[14px] leading-relaxed">Yes. The application form includes a General Application option, so you can submit your resume even if none of the current openings match exactly.</p>
             </div>
-            <div class="rounded-2xl p-5" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[15px] mb-1.5">What do I need to submit with my application?</h3>
-                <p class="text-gray-400 text-[14px] leading-relaxed">A resume or CV (PDF or Word document) is required. LinkedIn, portfolio and GitHub links, plus a cover letter, are optional but help your application stand out.</p>
+            <div class="rounded-2xl p-5" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[15px] mb-1.5">What do I need to submit with my application?</h3>
+                <p class="text-slate-600 text-[14px] leading-relaxed">A resume or CV (PDF or Word document) is required. LinkedIn, portfolio and GitHub links, plus a cover letter, are optional but help your application stand out.</p>
             </div>
         </div>
     </div>
@@ -488,15 +488,15 @@
 <!-- ═══════════════════════════════════════════════════════════════
      TRUST SECTION
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #0A0A0A;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #FFFFFF;">
     <div class="relative z-10 max-w-2xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-5 text-white">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-5 text-slate-900">
             Build Something That Matters
         </h2>
-        <p class="text-gray-400 text-[16px] leading-relaxed mb-8">
+        <p class="text-slate-600 text-[16px] leading-relaxed mb-8">
             At LimoSchedule, we&rsquo;re focused on making transportation operations simpler through practical technology.
         </p>
-        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold text-[14px] transition-colors duration-200">
+        <a href="{{ route('about') }}" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold text-[14px] transition-colors duration-200">
             Learn More About LimoSchedule
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
@@ -506,15 +506,15 @@
 <!-- ═══════════════════════════════════════════════════════════════
      FINAL CTA
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303; padding: 100px 0 110px;">
+<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
 
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-white leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
             Want to Work With LimoSchedule?
         </h2>
-        <p class="text-gray-400 text-[15px] leading-relaxed mb-9 max-w-lg mx-auto">
+        <p class="text-slate-600 text-[15px] leading-relaxed mb-9 max-w-lg mx-auto">
             We&rsquo;re always interested in connecting with talented people who want to build useful technology and solve real-world business problems.
         </p>
 
@@ -525,8 +525,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <a href="{{ url('/') }}"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold px-7 py-4 rounded-xl text-[15px] text-white transition-all duration-200 hover:bg-white/10"
-               style="background: #000; border: 1px solid rgba(255,255,255,0.28);">
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-semibold px-7 py-4 rounded-xl text-[15px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5"
+               style="background: #fff; border: 1px solid rgba(15,23,42,0.16);">
                 <span>Explore LimoSchedule</span>
             </a>
         </div>

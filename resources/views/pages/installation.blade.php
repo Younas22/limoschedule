@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}"
+            "logo": "{{ url('public/logo/logo-dark.png') }}"
         },
         {
             "@@type": "WebSite",
@@ -120,8 +120,8 @@
     }
     #inst-page .inst-code-header {
         display: flex; align-items: center; justify-content: space-between;
-        padding: 9px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
-        background: rgba(255,255,255,0.03);
+        padding: 9px 16px; border-bottom: 1px solid rgba(15,23,42,0.108);
+        background: rgba(15,23,42,0.041);
     }
     #inst-page .inst-code-lang {
         font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748B;
@@ -553,17 +553,17 @@ DB_PASSWORD=</pre>
 
                     <div class="mt-6 inst-card p-5" style="background:#0F172A; border-color:#0F172A;">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="text-white font-bold text-[15px]">Prefer a One-Command Setup?</h3>
+                            <h3 class="text-slate-900 font-bold text-[15px]">Prefer a One-Command Setup?</h3>
                             <span class="inst-badge">Recommended</span>
                         </div>
-                        <p class="text-gray-400 text-[12.5px] mb-3">The project includes a Composer convenience script that automates the primary installation steps.</p>
+                        <p class="text-slate-600 text-[12.5px] mb-3">The project includes a Composer convenience script that automates the primary installation steps.</p>
                         <div class="inst-code-box">
                             <div class="inst-code-header"><span class="inst-code-lang">bash</span><button type="button" class="inst-copy-btn" data-copy="composer setup">Copy</button></div>
                             <pre class="inst-code-pre">composer setup</pre>
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5 my-3">
                             @foreach(['composer install','cp .env.example .env','key:generate','migrate --force','npm install','npm run build'] as $step)
-                                <div class="inst-flow-step" style="background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.1); color:#E2E8F0;">{{ $step }}</div>
+                                <div class="inst-flow-step" style="background:rgba(15,23,42,0.068); border-color:rgba(15,23,42,0.135); color:#E2E8F0;">{{ $step }}</div>
                                 @if(!$loop->last)<svg class="inst-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>@endif
                             @endforeach
                         </div>
@@ -1180,17 +1180,17 @@ php artisan view:cache</pre>
 
         <!-- Compact CTA -->
         <div class="inst-cta-box mt-14">
-            <h2 class="text-white font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Ready to Put LimoSchedule Into Production?</h2>
-            <p class="text-gray-300 text-[14px] max-w-xl mx-auto mb-7">Follow the installation guide, configure your integrations, complete the production checklist and launch your own limo booking platform.</p>
+            <h2 class="text-slate-900 font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Ready to Put LimoSchedule Into Production?</h2>
+            <p class="text-slate-700 text-[14px] max-w-xl mx-auto mb-7">Follow the installation guide, configure your integrations, complete the production checklist and launch your own limo booking platform.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
                 <a href="#inst-explorer" class="inst-btn-primary w-full sm:w-auto">
                     <span>Start Installation</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="{{ route('technical-details') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-white transition-all duration-200 hover:bg-white/10" style="background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.25);">
+                <a href="{{ route('technical-details') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5" style="background: rgba(15,23,42,0.081); border: 1.5px solid rgba(15,23,42,0.16);">
                     View Technical Details
                 </a>
-                <a href="{{ route('contact') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-white transition-all duration-200 hover:bg-white/10" style="background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.25);">
+                <a href="{{ route('contact') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5" style="background: rgba(15,23,42,0.081); border: 1.5px solid rgba(15,23,42,0.16);">
                     Explore LimoSchedule
                 </a>
             </div>

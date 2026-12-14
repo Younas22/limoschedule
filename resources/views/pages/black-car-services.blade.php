@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}"
+            "logo": "{{ url('public/logo/logo-dark.png') }}"
         },
         {
             "@@type": "Service",

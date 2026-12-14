@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}"
+            "logo": "{{ url('public/logo/logo-dark.png') }}"
         },
         {
             "@@type": "WebSite",
@@ -53,7 +53,7 @@
 <!-- ═══════════════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303;">
+<section class="relative overflow-hidden" style="background: #F8FAFC;">
 @php
     $breadcrumbs = [
         ['label' => 'Home', 'url' => url('/')],
@@ -69,14 +69,14 @@
 
         <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-400 text-[11px] font-bold tracking-[0.16em] uppercase">Platform Features</span>
+            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Platform Features</span>
         </div>
 
-        <h1 class="text-white text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] mb-6">
+        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] mb-6">
             Everything You Need to Run a Modern Transportation Business
         </h1>
 
-        <p class="text-gray-400 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
+        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
             From online reservations to driver operations, LimoSchedule brings your essential transportation workflows into one complete platform.
         </p>
 
@@ -98,37 +98,37 @@
      1. BOOKING & RESERVATIONS
 ═══════════════════════════════════════════════════════════════ -->
 <article aria-labelledby="booking-reservations-heading">
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #0A0A0A;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #FFFFFF;">
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.025) 1px, transparent 1px); background-size: 56px 56px;"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-center">
 
             <div class="text-center lg:text-left">
-                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-400 mb-4">Booking &amp; Reservations</div>
-                <h2 id="booking-reservations-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-white">
+                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-600 mb-4">Booking &amp; Reservations</div>
+                <h2 id="booking-reservations-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-slate-900">
                     Take Bookings Online, Automatically
                 </h2>
 
                 <div class="space-y-5 max-w-lg mx-auto lg:mx-0 text-left">
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Advanced Booking</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Customers book online in a few steps &mdash; pickup, drop-off, date and vehicle type.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Advanced Booking</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Customers book online in a few steps &mdash; pickup, drop-off, date and vehicle type.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Fare Calculator</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Instant, transparent pricing shown before the customer confirms a booking.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Fare Calculator</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Instant, transparent pricing shown before the customer confirms a booking.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Reservation Management</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Every reservation is organized and searchable, so nothing gets lost as booking volume grows.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Reservation Management</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Every reservation is organized and searchable, so nothing gets lost as booking volume grows.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Online Payments</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Stripe and PayPal are built in, so customers can pay by card or PayPal at the time of booking.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Online Payments</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Stripe and PayPal are built in, so customers can pay by card or PayPal at the time of booking.</p>
                     </div>
                 </div>
 
-                <a href="{{ route('website-features') }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 mt-6">
+                <a href="{{ route('website-features') }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 mt-6">
                     Explore all website features
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -136,12 +136,12 @@
 
             <!-- Screenshot: booking form -->
             <div class="max-w-md mx-auto lg:max-w-none">
-                <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(59,130,246,0.2); box-shadow: 0 30px 90px rgba(0,0,0,0.5), 0 0 50px rgba(59,130,246,0.08);">
-                    <div class="flex items-center gap-2 px-4 py-3" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <div class="rounded-2xl overflow-hidden" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(59,130,246,0.2); box-shadow: 0 30px 90px rgba(15,23,42,0.125), 0 0 50px rgba(59,130,246,0.08);">
+                    <div class="flex items-center gap-2 px-4 py-3" style="border-bottom: 1px solid rgba(15,23,42,0.108);">
                         <span class="w-2.5 h-2.5 rounded-full" style="background: rgba(239,68,68,0.6);"></span>
                         <span class="w-2.5 h-2.5 rounded-full" style="background: rgba(234,179,8,0.6);"></span>
                         <span class="w-2.5 h-2.5 rounded-full" style="background: rgba(34,197,94,0.6);"></span>
-                        <div class="ml-2 flex-1 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10.5px] text-gray-500" style="background: rgba(255,255,255,0.04);">
+                        <div class="ml-2 flex-1 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10.5px] text-slate-500" style="background: rgba(15,23,42,0.054);">
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
                             yourcompany.com
                         </div>
@@ -150,17 +150,17 @@
                         <div class="flex items-center justify-between mb-5">
                             <div class="flex items-center gap-2">
                                 <span class="w-7 h-7 rounded-md" style="background: #3B82F6;"></span>
-                                <span class="text-white font-bold text-[14px]">Your Brand</span>
+                                <span class="text-slate-900 font-bold text-[14px]">Your Brand</span>
                             </div>
-                            <span class="text-[9.5px] font-semibold text-gray-500 uppercase tracking-wide">Booking Website</span>
+                            <span class="text-[9.5px] font-semibold text-slate-500 uppercase tracking-wide">Booking Website</span>
                         </div>
                         <div class="grid grid-cols-2 gap-3 mb-3">
-                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-gray-500" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);">Pickup Location</div>
-                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-gray-500" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);">Drop-off Location</div>
+                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-slate-500" style="background: rgba(15,23,42,0.054); border: 1px solid rgba(15,23,42,0.121);">Pickup Location</div>
+                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-slate-500" style="background: rgba(15,23,42,0.054); border: 1px solid rgba(15,23,42,0.121);">Drop-off Location</div>
                         </div>
                         <div class="grid grid-cols-2 gap-3 mb-4">
-                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-gray-500" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);">Date &amp; Time</div>
-                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-gray-500" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);">Vehicle Type</div>
+                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-slate-500" style="background: rgba(15,23,42,0.054); border: 1px solid rgba(15,23,42,0.121);">Date &amp; Time</div>
+                            <div class="rounded-lg px-3 py-2.5 text-[11px] text-slate-500" style="background: rgba(15,23,42,0.054); border: 1px solid rgba(15,23,42,0.121);">Vehicle Type</div>
                         </div>
                         <div class="w-full rounded-lg text-center text-[12.5px] font-semibold text-white py-3" style="background: #3B82F6;">Get Instant Fare &rarr;</div>
                     </div>
@@ -176,60 +176,60 @@
      2. CUSTOMER EXPERIENCE
 ═══════════════════════════════════════════════════════════════ -->
 <article aria-labelledby="customer-experience-heading">
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
 
             <!-- Screenshot: customer panel -->
             <div class="max-w-sm mx-auto lg:max-w-none lg:order-1 order-2">
-                <div class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(59,130,246,0.2); box-shadow: 0 30px 90px rgba(0,0,0,0.5), 0 0 50px rgba(59,130,246,0.08);">
+                <div class="rounded-2xl p-6" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(59,130,246,0.2); box-shadow: 0 30px 90px rgba(15,23,42,0.125), 0 0 50px rgba(59,130,246,0.08);">
                     <div class="flex items-center gap-2.5 mb-5">
                         <span class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.25);">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         </span>
-                        <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Upcoming Ride</span>
+                        <span class="text-[11px] font-semibold text-slate-600 uppercase tracking-wide">Upcoming Ride</span>
                     </div>
-                    <div class="text-[13px] text-gray-300 leading-snug mb-1.5">May 15 &middot; 10:30 AM</div>
-                    <div class="text-[13px] text-gray-500 leading-snug mb-3">JFK Airport &rarr; Manhattan, NY</div>
-                    <span class="inline-block px-2.5 py-1 rounded text-[10px] font-semibold mb-5" style="background: rgba(59,130,246,0.12); color:#60a5fa;">Executive Sedan</span>
-                    <div class="pt-4" style="border-top: 1px solid rgba(255,255,255,0.07);">
-                        <div class="text-[11px] font-semibold text-gray-400 uppercase tracking-wide mb-3">Trip History</div>
-                        <div class="flex items-center justify-between text-[12px] text-gray-500 mb-2"><span>May 10 &middot; Manhattan &rarr; JFK</span><span class="text-gray-600">$120</span></div>
-                        <div class="flex items-center justify-between text-[12px] text-gray-500"><span>Apr 28 &middot; Manhattan &rarr; LGA</span><span class="text-gray-600">$95</span></div>
+                    <div class="text-[13px] text-slate-700 leading-snug mb-1.5">May 15 &middot; 10:30 AM</div>
+                    <div class="text-[13px] text-slate-500 leading-snug mb-3">JFK Airport &rarr; Manhattan, NY</div>
+                    <span class="inline-block px-2.5 py-1 rounded text-[10px] font-semibold mb-5" style="background: rgba(59,130,246,0.12); color:#2563EB;">Executive Sedan</span>
+                    <div class="pt-4" style="border-top: 1px solid rgba(15,23,42,0.095);">
+                        <div class="text-[11px] font-semibold text-slate-600 uppercase tracking-wide mb-3">Trip History</div>
+                        <div class="flex items-center justify-between text-[12px] text-slate-500 mb-2"><span>May 10 &middot; Manhattan &rarr; JFK</span><span class="text-slate-500">$120</span></div>
+                        <div class="flex items-center justify-between text-[12px] text-slate-500"><span>Apr 28 &middot; Manhattan &rarr; LGA</span><span class="text-slate-500">$95</span></div>
                     </div>
                 </div>
             </div>
 
             <div class="text-center lg:text-left lg:order-2 order-1">
-                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-400 mb-4">Customer Experience</div>
-                <h2 id="customer-experience-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-white">
+                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-600 mb-4">Customer Experience</div>
+                <h2 id="customer-experience-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-slate-900">
                     A Professional Experience for Every Customer
                 </h2>
 
                 <div class="space-y-5 max-w-lg mx-auto lg:mx-0 text-left">
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Booking Website</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">A professional, branded website where customers book directly &mdash; no app download required.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Booking Website</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">A professional, branded website where customers book directly &mdash; no app download required.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Customer Panel</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Customers view upcoming rides, trip history and manage their account in one place.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Customer Panel</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Customers view upcoming rides, trip history and manage their account in one place.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Mobile Responsive</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Looks and works great on any device, from desktop to mobile.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Mobile Responsive</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Looks and works great on any device, from desktop to mobile.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Multi-Language</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Serve customers in their preferred language, wherever your business operates.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Multi-Language</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Serve customers in their preferred language, wherever your business operates.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Multi-Currency</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Display pricing in the currency your customers expect.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Multi-Currency</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Display pricing in the currency your customers expect.</p>
                     </div>
                 </div>
 
-                <a href="{{ route('customer-panel-features') }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 mt-6">
+                <a href="{{ route('customer-panel-features') }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 mt-6">
                     Explore all customer panel features
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -244,32 +244,32 @@
      3. DRIVER OPERATIONS
 ═══════════════════════════════════════════════════════════════ -->
 <article aria-labelledby="driver-operations-heading">
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #0A0A0A;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #FFFFFF;">
     <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-center">
 
             <div class="text-center lg:text-left">
-                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-400 mb-4">Driver Operations</div>
-                <h2 id="driver-operations-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-white">
+                <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-600 mb-4">Driver Operations</div>
+                <h2 id="driver-operations-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-slate-900">
                     Keep Drivers Connected and On Schedule
                 </h2>
 
                 <div class="space-y-5 max-w-lg mx-auto lg:mx-0 text-left">
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Driver Panel</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Drivers see assigned trips, pickup and drop-off details, and status updates in real time.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Driver Panel</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Drivers see assigned trips, pickup and drop-off details, and status updates in real time.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Driver Management</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Add, organize and manage your driver roster from one place.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Driver Management</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Add, organize and manage your driver roster from one place.</p>
                     </div>
                     <div>
-                        <h3 class="text-white text-[15px] font-bold mb-1">Booking Assignment</h3>
-                        <p class="text-gray-500 text-[13.5px] leading-relaxed">Assign bookings to the right driver quickly, without phone calls or manual coordination.</p>
+                        <h3 class="text-slate-900 text-[15px] font-bold mb-1">Booking Assignment</h3>
+                        <p class="text-slate-500 text-[13.5px] leading-relaxed">Assign bookings to the right driver quickly, without phone calls or manual coordination.</p>
                     </div>
                 </div>
 
-                <a href="{{ route('driver-panel-features') }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 mt-6">
+                <a href="{{ route('driver-panel-features') }}" class="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 mt-6">
                     Explore all driver panel features
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
@@ -277,21 +277,21 @@
 
             <!-- Screenshot: driver panel -->
             <div class="max-w-sm mx-auto lg:max-w-none">
-                <div class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(59,130,246,0.2); box-shadow: 0 30px 90px rgba(0,0,0,0.5), 0 0 50px rgba(59,130,246,0.08);">
+                <div class="rounded-2xl p-6" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(59,130,246,0.2); box-shadow: 0 30px 90px rgba(15,23,42,0.125), 0 0 50px rgba(59,130,246,0.08);">
                     <div class="flex items-center gap-2.5 mb-5">
                         <span class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.25);">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-2l2-5h14l2 5v2a2 2 0 01-2 2M5 17v2a1 1 0 001 1h1a1 1 0 001-1v-2m8 0v2a1 1 0 001 1h1a1 1 0 001-1v-2"/></svg>
                         </span>
-                        <span class="text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Today&rsquo;s Trips</span>
+                        <span class="text-[11px] font-semibold text-slate-600 uppercase tracking-wide">Today&rsquo;s Trips</span>
                     </div>
                     <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-[13px] text-gray-300">10:30 AM &middot; JFK &rarr; Manhattan</span>
+                        <span class="text-[13px] text-slate-700">10:30 AM &middot; JFK &rarr; Manhattan</span>
                     </div>
                     <span class="inline-block px-2 py-0.5 rounded text-[10px] font-semibold mb-4" style="background: rgba(34,197,94,0.12); color:#4ade80;">On The Way</span>
-                    <div class="pt-4" style="border-top: 1px solid rgba(255,255,255,0.07);">
-                        <div class="flex items-center justify-between text-[13px] text-gray-500">
+                    <div class="pt-4" style="border-top: 1px solid rgba(15,23,42,0.095);">
+                        <div class="flex items-center justify-between text-[13px] text-slate-500">
                             <span>12:45 PM &middot; Manhattan &rarr; LGA</span>
-                            <span class="text-[10px] font-semibold text-gray-600 uppercase">Upcoming</span>
+                            <span class="text-[10px] font-semibold text-slate-500 uppercase">Upcoming</span>
                         </div>
                     </div>
                 </div>
@@ -306,97 +306,97 @@
      4. BUSINESS MANAGEMENT
 ═══════════════════════════════════════════════════════════════ -->
 <article aria-labelledby="business-management-heading">
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.025) 1px, transparent 1px); background-size: 56px 56px;"></div>
     <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
 
         <div class="text-center max-w-2xl mx-auto mb-14 lg:mb-16">
-            <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-400 mb-4">Business Management</div>
-            <h2 id="business-management-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-white">
+            <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-600 mb-4">Business Management</div>
+            <h2 id="business-management-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-slate-900">
                 Run Your Entire Operation From One Admin Dashboard
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-3xl mx-auto mt-8">
                 <div>
-                    <h3 class="text-white text-[15px] font-bold mb-1">Admin Dashboard</h3>
-                    <p class="text-gray-500 text-[13.5px] leading-relaxed">A complete view of bookings, revenue and daily operations from a single screen.</p>
+                    <h3 class="text-slate-900 text-[15px] font-bold mb-1">Admin Dashboard</h3>
+                    <p class="text-slate-500 text-[13.5px] leading-relaxed">A complete view of bookings, revenue and daily operations from a single screen.</p>
                 </div>
                 <div>
-                    <h3 class="text-white text-[15px] font-bold mb-1">Booking Management</h3>
-                    <p class="text-gray-500 text-[13.5px] leading-relaxed">Track every booking from request to completion, with full visibility for your team.</p>
+                    <h3 class="text-slate-900 text-[15px] font-bold mb-1">Booking Management</h3>
+                    <p class="text-slate-500 text-[13.5px] leading-relaxed">Track every booking from request to completion, with full visibility for your team.</p>
                 </div>
                 <div>
-                    <h3 class="text-white text-[15px] font-bold mb-1">Customer Management</h3>
-                    <p class="text-gray-500 text-[13.5px] leading-relaxed">Keep customer details, booking history and preferences organized in one system.</p>
+                    <h3 class="text-slate-900 text-[15px] font-bold mb-1">Customer Management</h3>
+                    <p class="text-slate-500 text-[13.5px] leading-relaxed">Keep customer details, booking history and preferences organized in one system.</p>
                 </div>
             </div>
         </div>
 
         <!-- Screenshot: admin dashboard -->
-        <div class="rounded-2xl overflow-hidden max-w-3xl mx-auto" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(59,130,246,0.22); box-shadow: 0 30px 90px rgba(0,0,0,0.5), 0 0 60px rgba(59,130,246,0.08);">
-            <div class="flex items-center justify-between px-5 py-3.5" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+        <div class="rounded-2xl overflow-hidden max-w-3xl mx-auto" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(59,130,246,0.22); box-shadow: 0 30px 90px rgba(15,23,42,0.125), 0 0 60px rgba(59,130,246,0.08);">
+            <div class="flex items-center justify-between px-5 py-3.5" style="border-bottom: 1px solid rgba(15,23,42,0.095);">
                 <div class="flex items-center gap-2">
                     <span class="w-6 h-6 rounded-md flex items-center justify-center" style="background: #3B82F6;">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                     </span>
-                    <span class="text-white font-bold text-[13px]">Admin Dashboard</span>
+                    <span class="text-slate-900 font-bold text-[13px]">Admin Dashboard</span>
                 </div>
-                <span class="text-[9.5px] font-semibold text-gray-500 uppercase tracking-wide">This Month</span>
+                <span class="text-[9.5px] font-semibold text-slate-500 uppercase tracking-wide">This Month</span>
             </div>
             <div class="flex">
-                <div class="hidden md:flex flex-col items-center gap-2.5 px-3 py-4 flex-shrink-0" style="border-right: 1px solid rgba(255,255,255,0.06);">
+                <div class="hidden md:flex flex-col items-center gap-2.5 px-3 py-4 flex-shrink-0" style="border-right: 1px solid rgba(15,23,42,0.081);">
                     <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.15); border:1px solid rgba(59,130,246,0.35);">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
                     </span>
-                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(255,255,255,0.03);">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(15,23,42,0.041);">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
                     </span>
-                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(255,255,255,0.03);">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(15,23,42,0.041);">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 01-2-2v-2l2-5h14l2 5v2a2 2 0 01-2 2M5 17v2a1 1 0 001 1h1a1 1 0 001-1v-2m8 0v2a1 1 0 001 1h1a1 1 0 001-1v-2"/></svg>
                     </span>
-                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(255,255,255,0.03);">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(15,23,42,0.041);">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     </span>
-                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(255,255,255,0.03);">
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(15,23,42,0.041);">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
                     </span>
                 </div>
                 <div class="flex-1 p-5 min-w-0">
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-                        <div class="rounded-lg p-2.5" style="background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);">
-                            <div class="text-[9px] text-gray-500 mb-1">Total Bookings</div>
-                            <div class="text-[15px] font-bold text-white">1,248</div>
+                        <div class="rounded-lg p-2.5" style="background: rgba(15,23,42,0.034); border: 1px solid rgba(15,23,42,0.095);">
+                            <div class="text-[9px] text-slate-500 mb-1">Total Bookings</div>
+                            <div class="text-[15px] font-bold text-slate-900">1,248</div>
                         </div>
-                        <div class="rounded-lg p-2.5" style="background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);">
-                            <div class="text-[9px] text-gray-500 mb-1">Revenue</div>
-                            <div class="text-[15px] font-bold text-white">$24,860</div>
+                        <div class="rounded-lg p-2.5" style="background: rgba(15,23,42,0.034); border: 1px solid rgba(15,23,42,0.095);">
+                            <div class="text-[9px] text-slate-500 mb-1">Revenue</div>
+                            <div class="text-[15px] font-bold text-slate-900">$24,860</div>
                         </div>
-                        <div class="rounded-lg p-2.5" style="background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);">
-                            <div class="text-[9px] text-gray-500 mb-1">Total Drivers</div>
-                            <div class="text-[15px] font-bold text-white">156</div>
+                        <div class="rounded-lg p-2.5" style="background: rgba(15,23,42,0.034); border: 1px solid rgba(15,23,42,0.095);">
+                            <div class="text-[9px] text-slate-500 mb-1">Total Drivers</div>
+                            <div class="text-[15px] font-bold text-slate-900">156</div>
                         </div>
-                        <div class="rounded-lg p-2.5" style="background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);">
-                            <div class="text-[9px] text-gray-500 mb-1">Active Rides</div>
-                            <div class="text-[15px] font-bold text-white">24</div>
+                        <div class="rounded-lg p-2.5" style="background: rgba(15,23,42,0.034); border: 1px solid rgba(15,23,42,0.095);">
+                            <div class="text-[9px] text-slate-500 mb-1">Active Rides</div>
+                            <div class="text-[15px] font-bold text-slate-900">24</div>
                         </div>
                     </div>
-                    <div class="rounded-lg overflow-hidden" style="border: 1px solid rgba(255,255,255,0.07);">
-                        <div class="hidden sm:grid grid-cols-[1fr_1.3fr_1fr_0.9fr_0.8fr] gap-2 px-3 py-2 text-[8.5px] font-semibold text-gray-500 uppercase tracking-wide" style="background: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.06);">
+                    <div class="rounded-lg overflow-hidden" style="border: 1px solid rgba(15,23,42,0.095);">
+                        <div class="hidden sm:grid grid-cols-[1fr_1.3fr_1fr_0.9fr_0.8fr] gap-2 px-3 py-2 text-[8.5px] font-semibold text-slate-500 uppercase tracking-wide" style="background: rgba(15,23,42,0.03); border-bottom: 1px solid rgba(15,23,42,0.081);">
                             <span>Booking</span><span>Customer</span><span>Vehicle</span><span>Status</span><span class="text-right">Amount</span>
                         </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-[1fr_1.3fr_1fr_0.9fr_0.8fr] gap-2 px-3 py-2 text-[10px] items-center" style="border-bottom: 1px solid rgba(255,255,255,0.05);">
-                            <span class="text-gray-500">#LS-7842</span><span class="text-gray-300">John Smith</span><span class="text-gray-500 hidden sm:inline">S-Class</span><span class="px-1.5 py-0.5 rounded text-[8px] font-semibold inline-block w-fit" style="background: rgba(34,197,94,0.12); color:#4ade80;">Confirmed</span><span class="text-white text-right font-semibold hidden sm:inline">$120</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-[1fr_1.3fr_1fr_0.9fr_0.8fr] gap-2 px-3 py-2 text-[10px] items-center" style="border-bottom: 1px solid rgba(15,23,42,0.068);">
+                            <span class="text-slate-500">#LS-7842</span><span class="text-slate-700">John Smith</span><span class="text-slate-500 hidden sm:inline">S-Class</span><span class="px-1.5 py-0.5 rounded text-[8px] font-semibold inline-block w-fit" style="background: rgba(34,197,94,0.12); color:#4ade80;">Confirmed</span><span class="text-slate-900 text-right font-semibold hidden sm:inline">$120</span>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-[1fr_1.3fr_1fr_0.9fr_0.8fr] gap-2 px-3 py-2 text-[10px] items-center">
-                            <span class="text-gray-500">#LS-7841</span><span class="text-gray-300">Sarah Johnson</span><span class="text-gray-500 hidden sm:inline">SUV</span><span class="px-1.5 py-0.5 rounded text-[8px] font-semibold inline-block w-fit" style="background: rgba(59,130,246,0.12); color:#60a5fa;">On The Way</span><span class="text-white text-right font-semibold hidden sm:inline">$95</span>
+                            <span class="text-slate-500">#LS-7841</span><span class="text-slate-700">Sarah Johnson</span><span class="text-slate-500 hidden sm:inline">SUV</span><span class="px-1.5 py-0.5 rounded text-[8px] font-semibold inline-block w-fit" style="background: rgba(59,130,246,0.12); color:#2563EB;">On The Way</span><span class="text-slate-900 text-right font-semibold hidden sm:inline">$95</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <p class="text-center text-gray-500 text-[14px] mt-8">
-            See the full dashboard in action &mdash; <a href="{{ route('demo') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">explore the live demo</a>,
-            or <a href="{{ route('admin-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">browse all admin dashboard features</a>.
+        <p class="text-center text-slate-500 text-[14px] mt-8">
+            See the full dashboard in action &mdash; <a href="{{ route('demo') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">explore the live demo</a>,
+            or <a href="{{ route('admin-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">browse all admin dashboard features</a>.
         </p>
 
     </div>
@@ -407,41 +407,41 @@
      5. WHITE-LABEL & OWNERSHIP
 ═══════════════════════════════════════════════════════════════ -->
 <article aria-labelledby="white-label-heading">
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #0A0A0A;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #FFFFFF;">
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(59,130,246,0.07) 0%, transparent 68%);"></div>
 
     <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-400 mb-4">White-Label &amp; Ownership</div>
-        <h2 id="white-label-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-white">
+        <div class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-600 mb-4">White-Label &amp; Ownership</div>
+        <h2 id="white-label-heading" class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.15] mb-6 text-slate-900">
             Your Brand. Your Platform. Yours to Keep.
         </h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left max-w-3xl mx-auto mb-10">
             <div>
-                <h3 class="text-white text-[15px] font-bold mb-1">White-Label Branding</h3>
-                <p class="text-gray-500 text-[13.5px] leading-relaxed">Your logo, your colors &mdash; customers and drivers only ever see your brand.</p>
+                <h3 class="text-slate-900 text-[15px] font-bold mb-1">White-Label Branding</h3>
+                <p class="text-slate-500 text-[13.5px] leading-relaxed">Your logo, your colors &mdash; customers and drivers only ever see your brand.</p>
             </div>
             <div>
-                <h3 class="text-white text-[15px] font-bold mb-1">Your Domain</h3>
-                <p class="text-gray-500 text-[13.5px] leading-relaxed">Run the platform on your own domain &mdash; yourcompany.com, not ours.</p>
+                <h3 class="text-slate-900 text-[15px] font-bold mb-1">Your Domain</h3>
+                <p class="text-slate-500 text-[13.5px] leading-relaxed">Run the platform on your own domain &mdash; yourcompany.com, not ours.</p>
             </div>
             <div>
-                <h3 class="text-white text-[15px] font-bold mb-1">One-Time Payment</h3>
-                <p class="text-gray-500 text-[13.5px] leading-relaxed">Pay once for the platform &mdash; no recurring software bills to manage.</p>
+                <h3 class="text-slate-900 text-[15px] font-bold mb-1">One-Time Payment</h3>
+                <p class="text-slate-500 text-[13.5px] leading-relaxed">Pay once for the platform &mdash; no recurring software bills to manage.</p>
             </div>
             <div>
-                <h3 class="text-white text-[15px] font-bold mb-1">No Monthly SaaS Fee</h3>
-                <p class="text-gray-500 text-[13.5px] leading-relaxed">Unlike typical booking SaaS tools, there&rsquo;s no monthly subscription eating into your margins.</p>
+                <h3 class="text-slate-900 text-[15px] font-bold mb-1">No Monthly SaaS Fee</h3>
+                <p class="text-slate-500 text-[13.5px] leading-relaxed">Unlike typical booking SaaS tools, there&rsquo;s no monthly subscription eating into your margins.</p>
             </div>
             <div>
-                <h3 class="text-white text-[15px] font-bold mb-1">Your Brand</h3>
-                <p class="text-gray-500 text-[13.5px] leading-relaxed">LimoSchedule disappears into the background; your business is what customers see.</p>
+                <h3 class="text-slate-900 text-[15px] font-bold mb-1">Your Brand</h3>
+                <p class="text-slate-500 text-[13.5px] leading-relaxed">LimoSchedule disappears into the background; your business is what customers see.</p>
             </div>
         </div>
 
-        <div class="inline-flex items-center gap-3 px-5 py-3 rounded-xl" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(59,130,246,0.2);">
+        <div class="inline-flex items-center gap-3 px-5 py-3 rounded-xl" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(59,130,246,0.2);">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20 15.3 15.3 0 010-20z"/></svg>
-            <span class="text-[13px] text-gray-400">yourcompany.com &mdash; no LimoSchedule branding, anywhere</span>
+            <span class="text-[13px] text-slate-600">yourcompany.com &mdash; no LimoSchedule branding, anywhere</span>
         </div>
     </div>
 </section>
@@ -450,28 +450,28 @@
 <!-- ═══════════════════════════════════════════════════════════════
      FEATURE QUESTIONS
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #060606;">
+<section class="relative py-20 lg:py-24 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center mb-12 lg:mb-14">
-            <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.1] mb-4 text-white">
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-[1.1] mb-4 text-slate-900">
                 Feature Questions
             </h2>
-            <p class="text-gray-400 text-[15px] leading-relaxed">
-                For pricing, setup and account questions, see the <a href="{{ url('/') }}#quick-faq" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">full FAQ</a>. A few questions specific to what's included:
+            <p class="text-slate-600 text-[15px] leading-relaxed">
+                For pricing, setup and account questions, see the <a href="{{ url('/') }}#quick-faq" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">full FAQ</a>. A few questions specific to what's included:
             </p>
         </div>
         <div class="flex flex-col gap-4">
-            <div class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[15px] mb-2">Can limo booking software calculate fares automatically?</h3>
-                <p class="text-gray-400 text-[14px] leading-relaxed">Yes. LimoSchedule's Fare Calculator shows customers an instant, transparent price for pickup, drop-off, date and vehicle type before they confirm a booking &mdash; no manual quoting needed.</p>
+            <div class="rounded-2xl p-6" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[15px] mb-2">Can limo booking software calculate fares automatically?</h3>
+                <p class="text-slate-600 text-[14px] leading-relaxed">Yes. LimoSchedule's Fare Calculator shows customers an instant, transparent price for pickup, drop-off, date and vehicle type before they confirm a booking &mdash; no manual quoting needed.</p>
             </div>
-            <div class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[15px] mb-2">Can limo booking software manage drivers?</h3>
-                <p class="text-gray-400 text-[14px] leading-relaxed">Yes. The Driver Panel lets drivers see assigned trips and status updates in real time, and Driver Management lets your team add and organize the driver roster from one place.</p>
+            <div class="rounded-2xl p-6" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[15px] mb-2">Can limo booking software manage drivers?</h3>
+                <p class="text-slate-600 text-[14px] leading-relaxed">Yes. The Driver Panel lets drivers see assigned trips and status updates in real time, and Driver Management lets your team add and organize the driver roster from one place.</p>
             </div>
-            <div class="rounded-2xl p-6" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);">
-                <h3 class="text-white font-semibold text-[15px] mb-2">Do customers need to download an app to book a ride?</h3>
-                <p class="text-gray-400 text-[14px] leading-relaxed">No. Customers book directly from your branded booking website in a browser &mdash; there's no app to download or install.</p>
+            <div class="rounded-2xl p-6" style="background: rgba(15,23,42,0.041); border: 1px solid rgba(15,23,42,0.095);">
+                <h3 class="text-slate-900 font-semibold text-[15px] mb-2">Do customers need to download an app to book a ride?</h3>
+                <p class="text-slate-600 text-[14px] leading-relaxed">No. Customers book directly from your branded booking website in a browser &mdash; there's no app to download or install.</p>
             </div>
         </div>
     </div>
@@ -480,10 +480,10 @@
 <!-- ═══════════════════════════════════════════════════════════════
      MORE TO EXPLORE
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative py-16 overflow-hidden" style="background: #060606;">
+<section class="relative py-16 overflow-hidden" style="background: #F8FAFC;">
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <p class="text-gray-500 text-[14px]">
-            See how these features come together for your industry on our <a href="{{ route('solutions') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">solutions page</a>, or explore the <a href="{{ route('website-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">website</a>, <a href="{{ route('customer-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">customer panel</a>, <a href="{{ route('driver-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">driver panel</a>, and <a href="{{ route('admin-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">admin panel</a> features in detail, check the <a href="{{ route('technical-details') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">technical details</a>, or see <a href="{{ route('pricing') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">pricing</a> for the full breakdown.
+        <p class="text-slate-500 text-[14px]">
+            See how these features come together for your industry on our <a href="{{ route('solutions') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">solutions page</a>, or explore the <a href="{{ route('website-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">website</a>, <a href="{{ route('customer-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">customer panel</a>, <a href="{{ route('driver-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">driver panel</a>, and <a href="{{ route('admin-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">admin panel</a> features in detail, check the <a href="{{ route('technical-details') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">technical details</a>, or see <a href="{{ route('pricing') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">pricing</a> for the full breakdown.
         </p>
     </div>
 </section>
@@ -491,16 +491,16 @@
 <!-- ═══════════════════════════════════════════════════════════════
      FINAL CTA
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #030303; padding: 100px 0 110px;">
+<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
     <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
 
     <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-white leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
+        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
             See LimoSchedule in Action
         </h2>
-        <p class="text-gray-400 text-[15px] mb-9">
-            One complete platform &middot; <a href="{{ route('pricing') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">$1,999 one-time payment</a> &middot; no monthly SaaS fee
+        <p class="text-slate-600 text-[15px] mb-9">
+            One complete platform &middot; <a href="{{ route('pricing') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">$1,999 one-time payment</a> &middot; no monthly SaaS fee
         </p>
 
         <a href="{{ route('demo') }}"
@@ -510,17 +510,17 @@
         </a>
 
         <div class="text-[13px]">
-            <span class="text-gray-500">Prefer WhatsApp?</span>
+            <span class="text-slate-500">Prefer WhatsApp?</span>
             <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20features.%20Can%20I%20talk%20to%20an%20expert%3F" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 ml-1">
+               class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
                 Talk to an Expert
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
         </div>
 
-        <p class="text-gray-600 text-[12.5px] mt-10">
-            <a href="{{ route('platform') }}" class="text-gray-500 hover:text-white transition-colors duration-200">See the full platform</a> &middot;
-            <a href="{{ route('solutions') }}" class="text-gray-500 hover:text-white transition-colors duration-200">Find your solution</a>
+        <p class="text-slate-500 text-[12.5px] mt-10">
+            <a href="{{ route('platform') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">See the full platform</a> &middot;
+            <a href="{{ route('solutions') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">Find your solution</a>
         </p>
     </div>
 </section>

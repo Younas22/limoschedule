@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}"
+            "logo": "{{ url('public/logo/logo-dark.png') }}"
         },
         {
             "@@type": "WebSite",
@@ -43,7 +43,7 @@
     #wf-page .wf-h2 { color: #0B1220; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
     #wf-page .wf-h3 { color: #0B1220; font-weight: 700; }
     #wf-page .wf-body { color: #4B5563; }
-    #wf-page .wf-muted { color: #6B7280; }
+    #wf-page .wf-muted { color:#64748B; }
     #wf-page .wf-card {
         background: #ffffff; border: 1px solid rgba(15,23,42,0.08); border-radius: 16px;
         box-shadow: 0 10px 30px rgba(15,23,42,0.05);
@@ -73,7 +73,7 @@
         padding: 3px 9px; border-radius: 999px;
     }
     #wf-page .wf-not-avail {
-        color: #9CA3AF; text-decoration: line-through; text-decoration-color: rgba(156,163,175,0.6);
+        color:#475569; text-decoration: line-through; text-decoration-color: rgba(156,163,175,0.6);
     }
     #wf-page .wf-flow-step {
         background: #ffffff; border: 1px solid rgba(15,23,42,0.08); border-radius: 12px;
@@ -144,7 +144,7 @@
         padding: 7px 10px; font-size: 11.5px; font-weight: 600; color: #0B1220; text-align: center;
     }
     #wf-page .wf-cta-box {
-        background: linear-gradient(135deg, #0B1220 0%, #14213D 100%);
+        background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border: 1px solid #DBEAFE;
         border-radius: 20px; padding: 34px 28px; text-align: center;
     }
 
@@ -182,7 +182,7 @@
 <div style="filter: none;">
 @include('partials._breadcrumbs')
 </div>
-<style>#wf-page nav[aria-label="Breadcrumb"] a, #wf-page nav[aria-label="Breadcrumb"] span { color: #6B7280 !important; }
+<style>#wf-page nav[aria-label="Breadcrumb"] a, #wf-page nav[aria-label="Breadcrumb"] span { color:#64748B !important; }
 #wf-page nav[aria-label="Breadcrumb"] a:hover { color: #0B1220 !important; }
 #wf-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0B1220 !important; }</style>
 
@@ -553,19 +553,19 @@
 
         <!-- Compact CTA -->
         <div class="wf-cta-box mt-14">
-            <h2 class="text-white font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Give Your Limo Business a Website That Does More Than Look Good.</h2>
-            <p class="text-gray-300 text-[14px] max-w-xl mx-auto mb-7">Showcase your fleet, accept bookings, calculate fares and give customers a complete online booking experience with LimoSchedule.</p>
+            <h2 class="text-slate-900 font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Give Your Limo Business a Website That Does More Than Look Good.</h2>
+            <p class="text-slate-700 text-[14px] max-w-xl mx-auto mb-7">Showcase your fleet, accept bookings, calculate fares and give customers a complete online booking experience with LimoSchedule.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="{{ route('demo') }}" class="wf-btn-primary w-full sm:w-auto">
                     <span>Book a Demo</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="{{ route('features') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-white transition-all duration-200 hover:bg-white/10" style="background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.25);">
+                <a href="{{ route('features') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5" style="background: rgba(15,23,42,0.081); border: 1.5px solid rgba(15,23,42,0.16);">
                     View All Features
                 </a>
             </div>
-            <p class="text-gray-400 text-[12.5px] mt-6">
-                Also see the <a href="{{ route('customer-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Customer Panel</a>, <a href="{{ route('driver-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Driver Panel</a>, and <a href="{{ route('admin-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Admin Panel</a> feature pages.
+            <p class="text-slate-600 text-[12.5px] mt-6">
+                Also see the <a href="{{ route('customer-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Customer Panel</a>, <a href="{{ route('driver-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Driver Panel</a>, and <a href="{{ route('admin-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Admin Panel</a> feature pages.
             </p>
         </div>
 

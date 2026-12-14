@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "build:css": "npx tailwindcss@3 -c tailwind.site.config.cjs -i resources/css/site.css -o public/assets/css/site.css --minify"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

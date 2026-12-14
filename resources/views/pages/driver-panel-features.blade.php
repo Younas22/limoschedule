@@ -10,7 +10,7 @@
             "@@id": "{{ url('/') }}#organization",
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
-            "logo": "{{ url('public/logo/logo-white.png') }}"
+            "logo": "{{ url('public/logo/logo-dark.png') }}"
         },
         {
             "@@type": "WebSite",
@@ -516,19 +516,19 @@
 
         <!-- Compact CTA -->
         <div class="dp-cta-box mt-14">
-            <h2 class="text-white font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Give Your Drivers a Better Way to Work</h2>
-            <p class="text-gray-300 text-[14px] max-w-xl mx-auto mb-7">Launch a complete limo, taxi, chauffeur, and airport-transfer booking system with a dedicated Driver Panel built into LimoSchedule.</p>
+            <h2 class="text-slate-900 font-extrabold tracking-tight text-2xl sm:text-3xl mb-3">Give Your Drivers a Better Way to Work</h2>
+            <p class="text-slate-700 text-[14px] max-w-xl mx-auto mb-7">Launch a complete limo, taxi, chauffeur, and airport-transfer booking system with a dedicated Driver Panel built into LimoSchedule.</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="{{ route('contact') }}" class="dp-btn-primary w-full sm:w-auto">
                     <span>Get LimoSchedule</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="{{ route('features') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-white transition-all duration-200 hover:bg-white/10" style="background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.25);">
+                <a href="{{ route('features') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold px-8 py-[13px] rounded-xl text-[14.5px] text-slate-900 transition-all duration-200 hover:bg-slate-900/5" style="background: rgba(15,23,42,0.081); border: 1.5px solid rgba(15,23,42,0.16);">
                     Explore All Features
                 </a>
             </div>
-            <p class="text-gray-400 text-[12.5px] mt-6">
-                Also see the <a href="{{ route('website-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Website</a>, <a href="{{ route('customer-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Customer Panel</a>, and <a href="{{ route('admin-panel-features') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">Admin Panel</a> feature pages, or <a href="{{ route('demo') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors duration-200">explore the live demo</a>.
+            <p class="text-slate-600 text-[12.5px] mt-6">
+                Also see the <a href="{{ route('website-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Website</a>, <a href="{{ route('customer-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Customer Panel</a>, and <a href="{{ route('admin-panel-features') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">Admin Panel</a> feature pages, or <a href="{{ route('demo') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">explore the live demo</a>.
             </p>
         </div>
 

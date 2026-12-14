@@ -26,21 +26,21 @@
             @if ($blog->category)
                 <span class="category-badge">{{ $blog->category->name }}</span>
             @endif
-            <span class="text-gray-500 text-[11.5px]">
+            <span class="text-slate-500 text-[11.5px]">
                 {{ $blog->published_at ? $blog->published_at->format('M d, Y') : $blog->created_at->format('M d, Y') }}
             </span>
         </div>
 
         <!-- Title -->
-        <h2 class="font-bold text-gray-100 text-[15.5px] leading-snug mb-2 line-clamp-2">
-            <a href="{{ route('blog.show', $blog->slug) }}" class="hover:text-blue-400 transition-colors">
+        <h2 class="font-bold text-slate-800 text-[15.5px] leading-snug mb-2 line-clamp-2">
+            <a href="{{ route('blog.show', $blog->slug) }}" class="hover:text-blue-700 transition-colors">
                 {{ $blog->title }}
             </a>
         </h2>
 
         <!-- Excerpt -->
         @if ($blog->excerpt)
-            <p class="text-gray-500 text-[13px] leading-relaxed mb-4 line-clamp-3 flex-1">
+            <p class="text-slate-500 text-[13px] leading-relaxed mb-4 line-clamp-3 flex-1">
                 {{ $blog->excerpt }}
             </p>
         @else
@@ -49,7 +49,7 @@
 
         <!-- Read More -->
         <a href="{{ route('blog.show', $blog->slug) }}"
-           class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 text-[13px] font-semibold transition-colors mt-auto">
+           class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 text-[13px] font-semibold transition-colors mt-auto">
             Read More
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>

@@ -23,7 +23,26 @@ class PublicController extends Controller
             'twitter_card'=> 'summary_large_image',
         ];
 
-        return view('home', compact('countries', 'seo'));
+        // Single source for the visible FAQ accordion AND the FAQPage JSON-LD,
+        // so the structured data always matches the on-page text.
+        $faqs = [
+            ['What is included in LimoSchedule?', 'A complete white-label platform: a branded booking website, a Customer Portal, a Driver Panel, and a full Admin Dashboard — all included in a single one-time license.'],
+            ['Is LimoSchedule white-label?', "Yes. LimoSchedule is fully white-label — your logo, your brand colors, your domain. There's no LimoSchedule branding on the platform your customers see."],
+            ['How quickly can my platform be set up?', 'Most businesses are fully configured and ready to launch in as little as 30 minutes once your branding and business settings are in place.'],
+            ['Is this a monthly SaaS subscription?', 'No. LimoSchedule is a one-time payment of $1,999 — there are no recurring subscription fees to use the platform.'],
+            ['Does it support multiple languages and currencies?', 'Yes. LimoSchedule includes multi-language and multi-currency support, so you can serve customers in their language and show prices in the currency they pay in.'],
+            ['Does it include a booking website?', 'Yes. Your license includes a complete, branded booking website where customers can search, book and manage their rides.'],
+            ['Does it include customer and driver panels?', 'Yes. LimoSchedule includes a dedicated Customer Portal for bookings and trip history, and a Driver Panel for assigned trips and trip details — alongside the Admin Dashboard.'],
+            ['Can I customize my branding?', 'Yes. Because LimoSchedule is white-label, you can fully customize your branding — logo, colors and domain — so the platform looks and feels like your own product.'],
+            ['How does the setup process work?', 'We configure your branding, business settings, currency, language and platform details for you, so your complete platform is ready to launch without you having to build anything yourself.'],
+            ["What's the difference between limo booking software and limo dispatch software?", 'Limo dispatch software focuses mainly on assigning drivers to jobs and tracking vehicles. Limo booking software is broader — it also includes the customer-facing booking website, online payments and admin tools to run the business day to day. LimoSchedule includes driver assignment through its Driver Panel as one part of a complete platform, not as a separate product.'],
+            ['Is LimoSchedule suitable for a small or one-person limo company?', "Yes. Because LimoSchedule is a one-time purchase rather than a monthly subscription, a one-vehicle operator pays the same license fee as a larger fleet — the cost doesn't scale with the number of drivers or bookings."],
+            ['What should I look for when choosing limo booking software?', 'Compare the pricing model (subscription vs. one-time), whether the platform is truly white-label, which panels are included (customer, driver, admin), which payment processors are supported, how long setup takes, and whether fares are calculated automatically. LimoSchedule is a one-time payment with all four panels, Stripe and PayPal support, and a 30-minute setup.'],
+            ['Can I see LimoSchedule before I buy it?', 'Yes. The live demo walks through the booking website, customer panel, driver panel and admin dashboard before you purchase the $1,999 license.'],
+            ['What payment methods can my customers use to pay?', 'LimoSchedule supports Stripe and PayPal out of the box, so customers can pay by card or PayPal at the time of booking.'],
+        ];
+
+        return view('home', compact('countries', 'seo', 'faqs'));
     }
 
     public function platform()
