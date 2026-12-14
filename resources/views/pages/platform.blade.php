@@ -48,70 +48,24 @@
 </script>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Platform', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', null]],
+    'eyebrow' => 'The LimoSchedule platform',
+    'title' => 'Run your entire transportation business',
+    'shine' => 'from one platform.',
+    'lead' => 'Booking website, customer app, driver app and admin dashboard &mdash; all connected, all under <strong class="text-white">your brand</strong>. Stop juggling phones, WhatsApp and spreadsheets and let every booking flow through one system.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['See the live demo', route('demo')],
+    'proof' => ['4 apps included', '$1,999 one-time', 'Live in ~30 minutes'],
+    'image' => 'public/assets/images/home-showcase/showcase-admin.webp',
+    'imageAlt' => 'LimoSchedule admin dashboard with live dispatch map',
+    'badge' => 'Booking received · driver assigned',
+])
 
-
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-32 lg:pb-24">
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-14 lg:gap-16 items-center">
-
-            <!-- Copy -->
-            <div class="text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-                    <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">White-Label Transportation Platform</span>
-                </div>
-
-                <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] mb-6">
-                    One Platform. Your Entire Transportation Business.
-                </h1>
-
-                <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-9">
-                    Manage bookings, customers, drivers and daily operations with a complete white-label platform built for transportation businesses.
-                </p>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                    <a href="{{ route('demo') }}"
-                       class="btn-cta btn-primary w-full sm:w-auto">
-                        <span>Book a Demo</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20white-label%20platform.%20Can%20I%20talk%20to%20an%20expert%3F" target="_blank" rel="noopener"
-                       class="btn-outline w-full sm:w-auto">
-                        <span>Talk to an Expert</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Product visual -->
-            <div class="relative">
-                <div class="rounded-2xl overflow-hidden" style="border: 1px solid rgba(59,130,246,0.25); box-shadow: 0 30px 90px rgba(15,23,42,0.140), 0 0 60px rgba(59,130,246,0.1);">
-                    <img
-                        src="{{ asset('public/assets/images/hero/hero-luxury-dashboard.jpg') }}?v={{ filemtime(public_path('assets/images/hero/hero-luxury-dashboard.jpg')) }}"
-                        alt="LimoSchedule white-label transportation booking platform admin dashboard with a luxury chauffeur vehicle"
-                        width="1672" height="941"
-                        class="w-full h-auto block"
-                        loading="eager" fetchpriority="high" decoding="sync">
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      PLATFORM OVERVIEW
@@ -540,42 +494,7 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     FINAL CTA
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
+@include('partials.brand._cta-band', ['ctaTitle' => "Everything your business needs. <span class=\"text-shine\">One payment.</span>"])
 
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
-            Ready to Run Your Transportation Business on One Platform?
-        </h2>
-        <p class="text-slate-600 text-[15px] mb-9">
-            One complete platform &middot; <a href="{{ route('pricing') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">$1,999 one-time payment</a> &middot; no monthly SaaS fee
-        </p>
-
-        <a href="{{ route('contact') }}"
-           class="btn-cta btn-primary mb-5">
-            <span>Get Started</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <div class="text-[13px]">
-            <span class="text-slate-500">Prefer WhatsApp?</span>
-            <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20white-label%20platform.%20Can%20I%20talk%20to%20an%20expert%3F" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
-                Talk to an Expert
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-        </div>
-
-        <p class="text-slate-500 text-[12.5px] mt-10">
-            See how LimoSchedule fits your business &mdash;
-            <a href="{{ route('solutions') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">explore solutions</a> &middot;
-            <a href="{{ route('features') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">view all features</a>
-        </p>
-    </div>
-</section>
 
 @endsection
