@@ -37,38 +37,21 @@
 </script>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'About', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['About', null]],
+    'eyebrow' => 'About LimoSchedule',
+    'title' => 'We help transportation businesses',
+    'shine' => 'own their technology.',
+    'lead' => 'LimoSchedule gives limo, taxi and chauffeur companies a complete, white-label booking platform for a single payment &mdash; so you can grow your business instead of paying rent on software.',
+    'primary' => ['Talk to Our Team', route('contact')],
+    'secondary' => ['See the platform', route('platform')],
+    'proof' => ['White-label', 'One-time payment', 'Built for transportation'],
+])
 
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-16 lg:pt-32 lg:pb-20 text-center">
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">About LimoSchedule</span>
-        </div>
-
-        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.08] mb-6">
-            Technology Built for Transportation Businesses
-        </h1>
-
-        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto">
-            LimoSchedule provides transportation businesses with a complete white-label booking platform designed to simplify bookings, operations and customer management.
-        </p>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      OUR MISSION
@@ -277,28 +260,7 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     FINAL CTA
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
+@include('partials.brand._cta-band')
 
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-9" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
-            Let&rsquo;s Build a Better Booking Experience for Your Business.
-        </h2>
-
-        <a href="https://wa.me/923460820722?text=Hi%2C%20I%27d%20like%20to%20talk%20to%20an%20expert%20about%20LimoSchedule%20for%20my%20business." target="_blank" rel="noopener"
-           class="btn-cta inline-flex items-center justify-center gap-2.5 bg-[#3B82F6] text-white font-bold px-9 py-4 rounded-xl text-[15.5px] border border-blue-500/30 mb-5">
-            <span>Talk to an Expert</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <p class="text-slate-500 text-[12.5px] mt-8">
-            <a href="{{ route('contact') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">Or get started via the contact form</a>
-        </p>
-    </div>
-</section>
 
 @endsection
