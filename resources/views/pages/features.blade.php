@@ -48,51 +48,24 @@
 </script>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Features', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Features', null]],
+    'eyebrow' => 'Features',
+    'title' => 'Every tool you need to win more rides',
+    'shine' => 'and run them smoothly.',
+    'lead' => 'Online booking, instant fares, payments, dispatch, driver app, customer accounts, multi-language and more &mdash; all included in one <strong class="text-white">$1,999 license</strong>. No add-ons. No upgrade tiers.',
+    'primary' => ['Book My Free Demo', route('contact')],
+    'secondary' => ['See pricing', route('pricing')],
+    'proof' => ['Everything included', 'No feature tiers', 'Setup done for you'],
+    'image' => 'public/assets/images/home-showcase/showcase-website.webp',
+    'imageAlt' => 'LimoSchedule booking website with live fare quote',
+    'badge' => 'Fare calculated · $120',
+])
 
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-20 lg:pt-32 lg:pb-24 text-center">
-
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Platform Features</span>
-        </div>
-
-        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] mb-6">
-            Everything You Need to Run a Modern Transportation Business
-        </h1>
-
-        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
-            From online reservations to driver operations, LimoSchedule brings your essential transportation workflows into one complete platform.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="{{ route('platform') }}"
-               class="btn-cta btn-primary w-full sm:w-auto">
-                <span>Explore the Platform</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20features.%20Can%20I%20talk%20to%20an%20expert%3F" target="_blank" rel="noopener"
-               class="btn-outline w-full sm:w-auto">
-                <span>Talk to an Expert</span>
-            </a>
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      1. BOOKING & RESERVATIONS
@@ -488,41 +461,7 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     FINAL CTA
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
+@include('partials.brand._cta-band', ['ctaTitle' => "All these features. <span class=\"text-shine\">One payment.</span>"])
 
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
-            See LimoSchedule in Action
-        </h2>
-        <p class="text-slate-600 text-[15px] mb-9">
-            One complete platform &middot; <a href="{{ route('pricing') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">$1,999 one-time payment</a> &middot; no monthly SaaS fee
-        </p>
-
-        <a href="{{ route('demo') }}"
-           class="btn-cta btn-primary mb-5">
-            <span>Request a Demo</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <div class="text-[13px]">
-            <span class="text-slate-500">Prefer WhatsApp?</span>
-            <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20features.%20Can%20I%20talk%20to%20an%20expert%3F" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
-                Talk to an Expert
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-        </div>
-
-        <p class="text-slate-500 text-[12.5px] mt-10">
-            <a href="{{ route('platform') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">See the full platform</a> &middot;
-            <a href="{{ route('solutions') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">Find your solution</a>
-        </p>
-    </div>
-</section>
 
 @endsection
