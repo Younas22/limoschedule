@@ -14,8 +14,8 @@
             @endforeach
         </nav>
     </div>
-    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-12 lg:pb-24 {{ !empty($image) ? 'grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center' : 'text-center max-w-4xl' }}">
-        <div class="{{ !empty($image) ? 'text-center lg:text-left' : '' }} pop-in">
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-12 lg:pb-24 {{ !empty($image) ? 'grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center' : 'text-center' }}">
+        <div class="{{ !empty($image) ? 'text-center lg:text-left' : 'max-w-3xl mx-auto' }} pop-in">
             <p class="text-[12.5px] font-bold uppercase tracking-[0.14em] text-blue-400">{{ $eyebrow }}</p>
             <h1 class="mt-4 font-extrabold tracking-tight leading-[1.07]" style="font-size: clamp(2.1rem, 1.3rem + 3vw, 3.6rem);">
                 {{ $title }}@if(!empty($shine)) <span class="text-shine">{{ $shine }}</span>@endif
