@@ -32,6 +32,9 @@ Route::get('/hotel-resort-transfers', [PublicController::class, 'hotelResortTran
 Route::get('/tour-travel-transportation', [PublicController::class, 'tourTravelTransportation'])->name('tour-travel-transportation');
 Route::get('/party-bus-services', [PublicController::class, 'partyBusServices'])->name('party-bus-services');
 Route::get('/executive-transportation', [PublicController::class, 'executiveTransportation'])->name('executive-transportation');
+// Growth services (marketing)
+Route::get('/google-ads-management', [PublicController::class, 'googleAds'])->name('google-ads-management');
+Route::get('/local-seo-services', [PublicController::class, 'localSeo'])->name('local-seo-services');
 Route::get('/features', [PublicController::class, 'features'])->name('features');
 Route::get('/website-features', [PublicController::class, 'websiteFeatures'])->name('website-features');
 Route::get('/customer-panel-features', [PublicController::class, 'customerPanelFeatures'])->name('customer-panel-features');
@@ -133,6 +136,8 @@ Route::get('/sitemap.xml', function () {
     foreach (['limo-services','black-car-services','taxi-companies','chauffeur-services','airport-transfers','corporate-travel','wedding-transportation','event-transportation','hotel-resort-transfers','tour-travel-transportation','party-bus-services','executive-transportation'] as $solutionRoute) {
         $urls->push(['loc' => route($solutionRoute), 'lastmod' => $lm($view('pages.'.$solutionRoute), $view('partials._solution-page'), 'app/Support/solutions.php', 'app/Support/solutions_extra.php'), 'priority' => '0.7', 'changefreq' => 'monthly']);
     }
+    $urls->push(['loc' => route('google-ads-management'), 'lastmod' => $lm($view('pages.service'), 'app/Support/services.php'), 'priority' => '0.8', 'changefreq' => 'monthly']);
+    $urls->push(['loc' => route('local-seo-services'),    'lastmod' => $lm($view('pages.service'), 'app/Support/services.php'), 'priority' => '0.8', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('features'),           'lastmod' => $lm($view('pages.features')), 'priority' => '0.9', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('website-features'),   'lastmod' => $lm($view('pages.website-features')), 'priority' => '0.8', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('customer-panel-features'), 'lastmod' => $lm($view('pages.customer-panel-features')), 'priority' => '0.8', 'changefreq' => 'monthly']);

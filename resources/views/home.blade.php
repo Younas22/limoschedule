@@ -420,8 +420,36 @@
     </div>
 </section>
 
+{{-- ═════════════════════════ MARKETING SERVICES ═════════════════════════ --}}
+<section id="marketing-services" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-14 items-center">
+            <div class="section-fade">
+                <p class="eyebrow">Need more customers too?</p>
+                <h2 class="section-title mt-3">We don&rsquo;t just build your booking platform. We fill it.</h2>
+                <p class="section-lead mt-4">Our marketing team runs Google Ads and Local SEO for limo, taxi and chauffeur companies &mdash; sending ready-to-book customers straight to your booking website.</p>
+                <a href="{{ route('google-ads-management') }}#audit" class="btn-cta btn-primary mt-8"><span>Get a Free Marketing Audit</span></a>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+                @foreach([
+                    ['google-ads-management', 'Google Ads Management', 'Campaigns that target people searching “airport limo” or “black car service” right now — with booking & call tracking.', '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'],
+                    ['local-seo-services', 'Local SEO', 'Show up on Google Maps and local results in the cities and airports you serve, and get booked directly.', '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>'],
+                ] as $i => $svc)
+                <a href="{{ route($svc[0]) }}" class="card card-hover group p-7 relative overflow-hidden section-fade" style="transition-delay: {{ $i * .08 }}s">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-blue-50 group-hover:bg-blue-100 transition" aria-hidden="true"></div>
+                    <span class="icon-tile relative !w-12 !h-12 !bg-blue-600 !text-white"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $svc[3] !!}</svg></span>
+                    <h3 class="relative mt-5 text-slate-900 text-[20px] font-bold">{{ $svc[1] }}</h3>
+                    <p class="relative mt-2 text-[15.5px] leading-relaxed text-slate-600">{{ $svc[2] }}</p>
+                    <span class="relative mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-blue-600 group-hover:gap-2.5 transition-all">Learn more &rarr;</span>
+                </a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
 {{-- ═════════════════════════ PRICING ═════════════════════════ --}}
-<section id="pricing" class="py-20 lg:py-28 bg-white">
+<section id="pricing" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
     <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto section-fade">
             <p class="eyebrow">Simple pricing</p>
@@ -460,7 +488,7 @@
 
 @if(isset($latestPosts) && $latestPosts->count())
 {{-- ═════════════════════════ LATEST FROM THE BLOG ═════════════════════════ --}}
-<section id="latest-articles" class="py-20 lg:py-24 bg-slate-50 border-y border-slate-200">
+<section id="latest-articles" class="py-20 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 section-fade">
             <div class="max-w-2xl">
@@ -490,7 +518,7 @@
 @endif
 
 {{-- ═════════════════════════ FAQ ═════════════════════════ --}}
-<section id="quick-faq" class="py-20 lg:py-28 bg-white">
+<section id="quick-faq" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.8fr] gap-10 lg:gap-16">
         <div class="section-fade lg:sticky lg:top-28 self-start">
             <p class="eyebrow">FAQ</p>

@@ -102,6 +102,19 @@
                         </div>
                     </li>
 
+                    <li class="nav-dropdown-item">
+                        <button type="button" class="nav-dropdown-trigger nav-link" aria-haspopup="true" aria-expanded="false" data-dropdown-trigger="growth">
+                            <span>Marketing</span>
+                            <svg class="nav-dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </button>
+                        <div class="nav-dropdown-panel" data-dropdown-panel="growth" role="menu" aria-label="Marketing services" style="width:360px">
+                            <div class="nav-dropdown-links" style="flex:1 1 auto">
+                                <a href="{{ route('google-ads-management') }}" class="nav-dropdown-link !whitespace-normal !items-start !flex-col !gap-0.5" role="menuitem"><span class="font-semibold text-slate-900">Google Ads Management</span><span class="text-[12.5px] text-slate-500">Campaigns that bring booked rides</span></a>
+                                <a href="{{ route('local-seo-services') }}" class="nav-dropdown-link !whitespace-normal !items-start !flex-col !gap-0.5" role="menuitem"><span class="font-semibold text-slate-900">Local SEO</span><span class="text-[12.5px] text-slate-500">Rank on Google Maps in your city</span></a>
+                            </div>
+                        </div>
+                    </li>
+
                     <li><a href="{{ route('pricing') }}" class="nav-link block whitespace-nowrap">Pricing</a></li>
 
                     <li class="nav-dropdown-item">
@@ -189,6 +202,16 @@
                         <a href="{{ route('tour-travel-transportation') }}" class="mob-sub-link">Tour &amp; Travel Transportation</a>
                         <a href="{{ route('party-bus-services') }}" class="mob-sub-link">Party Bus Services</a>
                         <a href="{{ route('executive-transportation') }}" class="mob-sub-link">Executive Transportation</a>
+                    </div>
+                </li>
+                <li class="mob-accordion-item">
+                    <button type="button" class="mob-nav-item" data-mob-accordion-trigger="growth" aria-expanded="false">
+                        <span>Marketing</span>
+                        <svg class="mob-accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="mob-accordion-panel">
+                        <a href="{{ route('google-ads-management') }}" class="mob-sub-link">Google Ads Management</a>
+                        <a href="{{ route('local-seo-services') }}" class="mob-sub-link">Local SEO</a>
                     </div>
                 </li>
                 <li><a href="{{ route('pricing') }}" class="mob-nav-item">Pricing</a></li>
@@ -290,6 +313,11 @@
             </div>
 
             <div>
+                <p class="footer-heading">Marketing</p>
+                <ul class="footer-list mb-8">
+                    <li><a href="{{ route('google-ads-management') }}">Google Ads Management</a></li>
+                    <li><a href="{{ route('local-seo-services') }}">Local SEO</a></li>
+                </ul>
                 <p class="footer-heading">Company</p>
                 <ul class="footer-list">
                     <li><a href="{{ route('pricing') }}">Pricing</a></li>

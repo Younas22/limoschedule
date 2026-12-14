@@ -113,6 +113,29 @@ class PublicController extends Controller
         return view('pages.'.$slug, compact('solution', 'seo'));
     }
 
+    /** Google Ads / Local SEO growth-service pages (content: app/Support/services.php). */
+    private function servicePage(string $slug)
+    {
+        $services  = require base_path('app/Support/services.php');
+        $service   = $services[$slug];
+        $related   = $services[$service['related']] + ['slug' => $service['related']];
+        $countries = Country::orderBy('name')->get();
+
+        $seo = [
+            'title'        => $service['title'],
+            'description'  => $service['meta'],
+            'canonical'    => route($slug),
+            'og_type'      => 'website',
+            'og_image'     => url('public/assets/images/home-showcase/showcase-website.webp'),
+            'twitter_card' => 'summary_large_image',
+        ];
+
+        return view('pages.service', compact('service', 'slug', 'related', 'countries', 'seo'));
+    }
+
+    public function googleAds() { return $this->servicePage('google-ads-management'); }
+    public function localSeo()  { return $this->servicePage('local-seo-services'); }
+
     public function limoServices() { return $this->solutionPage('limo-services'); }
     public function blackCarServices() { return $this->solutionPage('black-car-services'); }
     public function taxiCompanies() { return $this->solutionPage('taxi-companies'); }
