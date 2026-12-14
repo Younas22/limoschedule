@@ -32,45 +32,24 @@
 {{-- Per-solution Service schema now lives on each dedicated solution page. --}}
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Solutions', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Solutions', null]],
+    'eyebrow' => 'Solutions by industry',
+    'title' => 'Booking software built for',
+    'shine' => 'the way you move people.',
+    'lead' => 'Limo, black car, taxi, chauffeur, airport transfers, weddings, events, hotels, tours, party buses and executive travel &mdash; one platform, shaped around your type of business.',
+    'primary' => ['Find My Solution', '#solutions-grid'],
+    'secondary' => ['Book a free demo', route('contact')],
+    'proof' => ['12 industries', '$1,999 one-time', 'Setup done for you'],
+    'image' => 'public/assets/images/home-showcase/showcase-driver.webp',
+    'imageAlt' => 'LimoSchedule driver panel',
+    'badge' => 'Driver on the way',
+])
 
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 pt-24 pb-20 lg:pt-32 lg:pb-24 text-center">
-
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-            <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Solutions By Industry</span>
-        </div>
-
-        <h1 class="text-slate-900 text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight leading-[1.05] mb-6">
-            Transportation Booking Solutions Built Around Your Business
-        </h1>
-
-        <p class="text-slate-600 text-[17px] sm:text-[18px] leading-relaxed max-w-2xl mx-auto mb-9">
-            Power your limo, taxi, chauffeur, corporate, wedding or event transportation business with a complete white-label booking platform.
-        </p>
-
-        <a href="#solutions-grid"
-           class="btn-cta inline-flex items-center justify-center gap-2 bg-[#3B82F6] text-white font-bold px-8 py-4 rounded-xl text-[15px] border border-blue-500/30">
-            <span>Find Your Solution</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-        </a>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      INTRO
@@ -147,40 +126,7 @@
     </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     FINAL CTA
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #F8FAFC; padding: 100px 0 110px;">
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.02) 1px, transparent 1px); background-size: 64px 64px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.14) 0%, transparent 70%);"></div>
+@include('partials.brand._cta-band')
 
-    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-black text-slate-900 leading-[1.1] tracking-tight mb-5" style="font-size: clamp(2.2rem, 5vw, 3.5rem);">
-            Find the Right Booking Solution for Your Business
-        </h2>
-        <p class="text-slate-600 text-[15px] mb-9">
-            One complete platform &middot; <a href="{{ route('pricing') }}" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">$1,999 one-time payment</a> &middot; no monthly SaaS fee
-        </p>
-
-        <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%20for%20my%20transportation%20business.%20Can%20I%20talk%20to%20an%20expert%3F" target="_blank" rel="noopener"
-           class="btn-cta inline-flex items-center justify-center gap-2.5 bg-[#3B82F6] text-white font-bold px-9 py-4 rounded-xl text-[15.5px] border border-blue-500/30 mb-5">
-            <span>Talk to an Expert</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-
-        <div class="text-[13px]">
-            <span class="text-slate-500">Prefer to see it in action first?</span>
-            <a href="{{ route('demo') }}" class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
-                Explore the live demo
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-        </div>
-
-        <p class="text-slate-500 text-[12.5px] mt-10">
-            <a href="{{ route('platform') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">See the full platform</a> &middot;
-            <a href="{{ route('contact') }}" class="text-slate-500 hover:text-slate-900 transition-colors duration-200">Get started</a>
-        </p>
-    </div>
-</section>
 
 @endsection
