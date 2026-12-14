@@ -112,7 +112,7 @@
     #td-page .td-code-box .td-comment { color: #64748B; }
     #td-page .td-code-box .td-dollar { color: #38BDF8; }
     #td-page .td-cta-box {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); border: 1px solid #DBEAFE;
         border-radius: 20px; padding: 34px 28px; text-align: center;
     }
 
@@ -177,63 +177,17 @@
 
 <div id="td-page">
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 60%);">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Technical Details', 'url' => null],
-    ];
-@endphp
-<style>#td-page nav[aria-label="Breadcrumb"] a, #td-page nav[aria-label="Breadcrumb"] span { color: #64748B !important; }
-#td-page nav[aria-label="Breadcrumb"] a:hover { color: #0F172A !important; }
-#td-page nav[aria-label="Breadcrumb"] span[aria-current] { color: #0F172A !important; }</style>
-@include('partials._breadcrumbs')
+@include('partials.brand._page-hero', [
+    'crumbs' => [['Home', url('/')], ['Platform', route('platform')], ['Technical Details', null]],
+    'eyebrow' => 'Technical details',
+    'title' => 'Modern, secure and',
+    'shine' => 'built to scale.',
+    'lead' => 'Laravel architecture, secure authentication, Stripe & PayPal, Google Maps, browser push notifications and a production-ready MySQL database.',
+    'primary' => ['Talk to an Expert', route('contact')],
+    'secondary' => ['Installation & docs', route('installation')],
+    'proof' => ['Laravel', 'MySQL', 'Stripe & PayPal'],
+])
 
-    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-12 lg:pb-20">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
-
-            <div class="text-center lg:text-left">
-                <span class="td-eyebrow mb-5">Technical Details</span>
-                <h1 class="td-h1 text-3xl sm:text-4xl lg:text-[44px] mb-5">Built on a Modern, Secure &amp; Scalable Architecture</h1>
-                <p class="td-body text-[15.5px] leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-                    LimoSchedule is engineered with a modern Laravel architecture, structured business logic, secure authentication, integrated payment gateways, Google Maps services, browser push notifications, and a production-ready MySQL database.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                    <a href="#td-explorer" class="td-btn-primary w-full sm:w-auto">
-                        <span>Explore Architecture</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="{{ route('installation') }}" class="td-btn-secondary w-full sm:w-auto">View Installation Guide</a>
-                </div>
-            </div>
-
-            <!-- Architecture visual -->
-            <div class="td-card p-6 sm:p-7">
-                <div class="flex flex-col gap-2.5 mb-6">
-                    @foreach(['Frontend','Laravel Application','Business Services','Database','External Integrations'] as $layer)
-                    <div class="rounded-xl px-4 py-3 text-center" style="background:#F8FAFC; border:1px solid rgba(15,23,42,0.07);">
-                        <span class="text-[13px] font-bold" style="color:#0F172A;">{{ $layer }}</span>
-                    </div>
-                    @if(!$loop->last)
-                    <div class="flex justify-center">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93A3B8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-                    </div>
-                    @endif
-                    @endforeach
-                </div>
-                <div class="flex flex-wrap gap-2 justify-center">
-                    @foreach(['PHP 8.2+','Laravel 12','MySQL','Blade','Alpine.js','Tailwind CSS','Vite'] as $tech)
-                    <span class="td-badge">{{ $tech }}</span>
-                    @endforeach
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════════
      COMPACT INTRO
