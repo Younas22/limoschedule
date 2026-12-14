@@ -113,69 +113,46 @@
 </style>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 
 <!-- ═══════════════════════════════════════════════════════════════
      HERO
 ═══════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden" style="background: #FFFFFF;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Contact', 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
+<section class="hero-night relative overflow-hidden text-white">
+    @include('partials.brand._streaks')
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-slate-400"><a href="{{ url('/') }}" class="hover:text-white">Home</a> <span class="mx-1.5">/</span> <span class="text-slate-200">Contact</span></nav>
+    </div>
 
-    <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px); background-size: 56px 56px;"></div>
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] pointer-events-none" style="background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.1) 0%, transparent 70%);"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-10 lg:pb-24">
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-12 lg:pb-28">
         <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 xl:gap-20 items-start">
 
             <!-- LEFT: Heading + reassurance -->
-            <div class="lg:pt-3">
-                <div class="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.25);">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>
-                    <span class="text-blue-600 text-[11px] font-bold tracking-[0.16em] uppercase">Contact</span>
-                </div>
-
-                <h1 class="text-slate-900 text-4xl sm:text-5xl font-black tracking-tight leading-[1.08] mb-5">
-                    Get Started With LimoSchedule
+            <div class="lg:pt-3 lg:sticky lg:top-28 pop-in">
+                <p class="text-[12.5px] font-bold uppercase tracking-[0.14em] text-blue-400">Free, no-obligation demo</p>
+                <h1 class="mt-4 font-extrabold tracking-tight leading-[1.07]" style="font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.4rem);">
+                    Let&rsquo;s get your business <span class="text-shine">booking online.</span>
                 </h1>
-
-                <p class="text-slate-600 text-[16px] leading-relaxed max-w-md mb-8">
-                    Tell us about your transportation business and we&rsquo;ll show you how LimoSchedule fits your operations &mdash; no obligation.
-                </p>
-
-                <div class="flex flex-col gap-3 mb-8">
-                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                        $1,999 one-time payment &mdash; no monthly SaaS fee
-                    </span>
-                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                        We reply within 4 hours &mdash; usually faster
-                    </span>
-                    <span class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                        Complete white-label platform &mdash; no obligation
-                    </span>
-                </div>
-
-                <div class="text-[13px]">
-                    <span class="text-slate-500">Prefer WhatsApp?</span>
-                    <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule.%20Can%20you%20show%20me%20a%20live%20demo%3F" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 transition-colors duration-200 ml-1">
-                        Talk to an Expert
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
+                <p class="mt-5 text-[17px] leading-relaxed text-slate-300 max-w-md">Tell us about your transportation business. We&rsquo;ll show you the website, customer, driver and admin panels &mdash; and answer every question before you pay anything.</p>
+                <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-200">
+                    @foreach(['$1,999 one-time — no monthly SaaS fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
+                    <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
+                    @endforeach
+                </ul>
+                <a href="https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule.%20Can%20you%20show%20me%20a%20live%20demo%3F" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 text-[15px] font-semibold hover:bg-white/10 transition">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
+                    Prefer WhatsApp? Chat with an expert now
+                </a>
+                <div class="mt-10 pt-8 border-t border-white/10 text-[14.5px] text-slate-400">
+                    Looking for marketing help? We also offer <a href="{{ route('google-ads-management') }}" class="text-white font-semibold hover:underline">Google Ads</a> and <a href="{{ route('local-seo-services') }}" class="text-white font-semibold hover:underline">Local SEO</a> for transportation businesses.
                 </div>
             </div><!-- /left -->
 
             <!-- RIGHT: Form (visible immediately, no scrolling required) -->
             <div>
-                <div class="rounded-2xl p-6 sm:p-8" style="background: rgba(15,23,42,0.03); border: 1px solid rgba(15,23,42,0.108); box-shadow: 0 30px 90px rgba(15,23,42,0.100);">
+                <div class="rounded-3xl p-6 sm:p-8 bg-white text-slate-900 shadow-2xl pop-in" style="animation-delay:.12s">
 
                     <div class="mb-6">
                         <h2 class="text-[21px] font-bold text-slate-900 mb-1.5">Request Your Private Demo</h2>
