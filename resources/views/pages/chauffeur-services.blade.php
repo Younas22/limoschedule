@@ -34,6 +34,8 @@
 </script>
 @endpush
 
+@section('no_footer_cta', '1')
+
 @section('content')
 @include('partials._solution-page', ['solution' => $solution])
 @endsection

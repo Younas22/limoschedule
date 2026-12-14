@@ -6,41 +6,43 @@
 @php $s = $solution; @endphp
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="relative overflow-hidden" style="background: radial-gradient(60rem 26rem at 80% -10%, rgba(37,99,235,.10), transparent 60%), #fff;">
-@php
-    $breadcrumbs = [
-        ['label' => 'Home', 'url' => url('/')],
-        ['label' => 'Solutions', 'url' => route('solutions')],
-        ['label' => $s['name'], 'url' => null],
-    ];
-@endphp
-@include('partials._breadcrumbs')
-
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
-        <div class="text-center lg:text-left">
-            <p class="eyebrow">{{ $s['eyebrow'] }}</p>
-            <h1 class="mt-4 text-slate-900 font-extrabold tracking-tight leading-[1.1]" style="font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem);">{{ $s['heading'] }}</h1>
-            <p class="mt-5 text-[17px] leading-relaxed text-slate-600 max-w-xl mx-auto lg:mx-0">{{ $s['intro'] ?? $s['helps'] }}</p>
+<section class="hero-night relative overflow-hidden text-white">
+    @include('partials.brand._streaks')
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-8">
+        <nav aria-label="Breadcrumb" class="text-[13px] text-slate-400">
+            <a href="{{ url('/') }}" class="hover:text-white">Home</a> <span class="mx-1.5">/</span>
+            <a href="{{ route('solutions') }}" class="hover:text-white">Solutions</a> <span class="mx-1.5">/</span>
+            <span class="text-slate-200">{{ $s['name'] }}</span>
+        </nav>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-12 lg:pb-24 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+        <div class="text-center lg:text-left pop-in">
+            <p class="text-[12.5px] font-bold uppercase tracking-[0.14em] text-blue-400">{{ $s['eyebrow'] }}</p>
+            <h1 class="mt-4 font-extrabold tracking-tight leading-[1.08]" style="font-size: clamp(2rem, 1.3rem + 2.6vw, 3.2rem);">{{ $s['heading'] }}</h1>
+            <p class="mt-5 text-[17px] leading-relaxed text-slate-300 max-w-xl mx-auto lg:mx-0">{{ $s['intro'] ?? $s['helps'] }}</p>
             <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <a href="{{ route('contact') }}" class="btn-cta btn-primary"><span>{{ $s['cta_label'] }}</span></a>
-                <a href="{{ route('demo') }}" class="btn-outline-light">See the live demo</a>
+                <a href="{{ route('contact') }}" class="btn-cta btn-primary" style="padding:15px 26px; font-size:16px;"><span>{{ $s['cta_label'] }}</span></a>
+                <a href="{{ route('demo') }}" class="inline-flex items-center justify-center rounded-[10px] border border-white/20 bg-white/5 px-6 py-[15px] text-[16px] font-semibold text-white hover:bg-white/10 transition">See the live demo</a>
             </div>
-            <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-[14px] text-slate-700 check-list">
-                @foreach($s['bullets'] as $bullet)<li>{{ $bullet }}</li>@endforeach
+            <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14.5px] text-slate-300">
+                @foreach(['$1,999 one-time', 'No monthly fees', 'Setup done for you'] as $p)
+                <li class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
+                @endforeach
             </ul>
         </div>
-        <div class="max-w-md mx-auto lg:max-w-none w-full">
+        <div class="relative max-w-md mx-auto lg:max-w-none w-full pop-in" style="animation-delay:.12s">
+            <div class="absolute -inset-8 bg-blue-600/25 blur-3xl rounded-full" aria-hidden="true"></div>
             @if($s['image'])
-                <div class="rounded-2xl overflow-hidden aspect-[4/3] border border-slate-200 shadow-[0_30px_60px_-30px_rgba(15,23,42,.4)]">
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/10 shadow-2xl">
                     <img src="{{ asset($s['image']) }}" alt="{{ $s['image_alt'] }}" width="1448" height="1086" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async">
                 </div>
             @else
-                <div class="rounded-2xl aspect-[4/3] flex items-center justify-center bg-gradient-to-br from-blue-50 to-slate-50 border border-slate-200">
-                    <span class="flex items-center justify-center w-24 h-24 rounded-3xl bg-white border border-blue-100 shadow-sm">
-                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $s['icon_svg'] !!}</svg>
-                    </span>
-                </div>
+                <img src="{{ asset('public/assets/images/home-showcase/showcase-website.webp') }}" alt="{{ $s['name'] }} booking website built with LimoSchedule" width="1024" height="683" class="relative w-full h-auto drop-shadow-2xl" loading="eager" fetchpriority="high" decoding="async">
             @endif
+            <div class="float-card absolute -left-3 bottom-6 rounded-2xl bg-white text-slate-900 px-4 py-3 shadow-2xl hidden sm:flex items-center gap-3" aria-hidden="true">
+                <span class="live-dot w-2.5 h-2.5 rounded-full bg-green-500 text-green-500"></span>
+                <span class="text-[13.5px] font-semibold">New booking received &middot; paid online</span>
+            </div>
         </div>
     </div>
 </section>
@@ -178,3 +180,5 @@
     </div>
 </section>
 @endif
+
+@include('partials.brand._cta-band', ['ctaTitle' => 'Ready to automate your <span class="text-shine">'.e(strtolower($s['name'])).' business?</span>'])
