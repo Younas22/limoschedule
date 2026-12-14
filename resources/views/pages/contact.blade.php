@@ -161,6 +161,7 @@
 
                     <form id="contactForm" action="{{ route('demo.store') }}" method="POST" class="space-y-5">
                         @csrf
+                @include('partials._antispam', ['hpId' => 'contact', 'tsTheme' => 'light'])
 
                         <!-- Contact Information -->
                         <fieldset class="contact-fieldset">

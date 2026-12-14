@@ -563,6 +563,7 @@
 
             <form id="contactForm" action="{{ route('demo.store') }}" method="POST" class="mt-7 space-y-5">
                 @csrf
+                @include('partials._antispam', ['hpId' => 'home', 'tsTheme' => 'dark'])
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
                         <label class="contact-label" for="cf_name">Full name <span class="text-blue-600">*</span></label>

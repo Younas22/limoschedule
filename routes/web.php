@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
-Route::post('/demo-request', [DemoRequestController::class, 'store'])->name('demo.store');
+Route::post('/demo-request', [DemoRequestController::class, 'store'])->name('demo.store')->middleware('throttle:6,10');
 Route::get('/demo-thankyou', fn() => view('demo-thankyou'))->name('demo.thankyou');
 
 // Public section pages

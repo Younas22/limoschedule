@@ -214,6 +214,7 @@
             <h3 class="text-[22px] font-bold">Request your free audit</h3>
             <form action="{{ route('demo.store') }}" method="POST" class="mt-6 space-y-5" data-service-form>
                 @csrf
+                @include('partials._antispam', ['hpId' => 'svc', 'tsTheme' => 'light'])
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div><label class="contact-label" for="sv_name">Full name <span class="text-blue-600">*</span></label><input id="sv_name" name="name" class="contact-input" autocomplete="name" required></div>
                     <div><label class="contact-label" for="sv_company">Company</label><input id="sv_company" name="company" class="contact-input" autocomplete="organization"></div>

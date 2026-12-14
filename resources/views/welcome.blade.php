@@ -3015,6 +3015,7 @@
                     <div id="cfFormWrap" class="relative z-10">
                         <form id="contactForm" action="{{ route('demo.store') }}" method="POST" class="space-y-4">
                             @csrf
+                @include('partials._antispam', ['hpId' => 'w', 'tsTheme' => 'light'])
 
                             <!-- Row 1: Name + Company -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
