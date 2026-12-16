@@ -244,7 +244,7 @@ class PublicController extends Controller
     {
         $seo = [
             'title'       => 'Limo Booking Software Pricing — One-Time, $0 Per Ride | LimoSchedule',
-            'description' => "LimoSchedule pricing: three one-time packages from \$1,999 for a complete white-label limo booking platform. No monthly fee, \$0 per ride. Support \$149/year from year 2, lifetime updates \$149.",
+            'description' => "LimoSchedule pricing: one-time packages from \$999 — Starter, Professional and Complete — for a white-label limo booking platform with live flight tracking, Stripe & PayPal and 30+ languages. No monthly fee, \$0 per ride.",
             'canonical'   => route('pricing'),
             'og_type'     => 'website',
             'og_image'    => url('public/assets/images/hero/hero-luxury-dashboard.jpg'),
