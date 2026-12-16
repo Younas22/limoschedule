@@ -243,7 +243,7 @@ class PublicController extends Controller
     public function pricing()
     {
         $seo = [
-            'title'       => 'Limo Booking Software Pricing — One-Time, \$0 Per Ride | LimoSchedule',
+            'title'       => 'Limo Booking Software Pricing — One-Time, $0 Per Ride | LimoSchedule',
             'description' => "LimoSchedule pricing: three one-time packages from \$1,999 for a complete white-label limo booking platform. No monthly fee, \$0 per ride. Support \$149/year from year 2, lifetime updates \$149.",
             'canonical'   => route('pricing'),
             'og_type'     => 'website',
