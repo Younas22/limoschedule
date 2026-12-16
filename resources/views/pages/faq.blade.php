@@ -40,7 +40,7 @@
                 {
                     "@@type": "Question",
                     "name": "Is this a monthly SaaS subscription?",
-                    "acceptedAnswer": { "@@type": "Answer", "text": "No. LimoSchedule is a one-time payment of $1,999 — there are no recurring subscription fees to use the platform." }
+                    "acceptedAnswer": { "@@type": "Answer", "text": "No. LimoSchedule is a one-time payment — Starter $999, Professional $1,999 or Complete $2,297 — with $0 per ride and no monthly subscription. Support after year 1 is optional at $149 a year." }
                 },
                 {
                     "@@type": "Question",
@@ -90,7 +90,7 @@
                 {
                     "@@type": "Question",
                     "name": "Can I see LimoSchedule before I buy it?",
-                    "acceptedAnswer": { "@@type": "Answer", "text": "Yes. The live demo walks through the booking website, customer panel, driver panel and admin dashboard before you purchase the $1,999 license." }
+                    "acceptedAnswer": { "@@type": "Answer", "text": "Yes. The live demo walks through the booking website, customer panel, driver panel and admin dashboard before you buy." }
                 },
                 {
                     "@@type": "Question",
@@ -208,7 +208,7 @@
                 </button>
                 <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1);">
                     <div class="px-6 pb-6 pl-[4.25rem]">
-                        <p class="text-slate-600 text-[14px] leading-relaxed">No. LimoSchedule is a <span class="text-slate-900 font-medium">one-time payment of $1,999</span> &mdash; there are no recurring subscription fees to use the platform.</p>
+                        <p class="text-slate-600 text-[14px] leading-relaxed">No. LimoSchedule is a <span class="text-slate-900 font-medium">one-time payment from $999</span> &mdash; Starter $999, Professional $1,999 or Complete $2,297, with $0 per ride and no monthly subscription. Support after year 1 is optional at $149 a year.</p>
                     </div>
                 </div>
             </div>
@@ -388,7 +388,7 @@
                 </button>
                 <div class="faq-body" style="max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1);">
                     <div class="px-6 pb-6 pl-[4.25rem]">
-                        <p class="text-slate-600 text-[14px] leading-relaxed">Yes. <a href="{{ route('demo') }}" class="text-blue-600 hover:text-blue-700 font-medium">The live demo</a> walks through the booking website, customer panel, driver panel and admin dashboard before you purchase the $1,999 license.</p>
+                        <p class="text-slate-600 text-[14px] leading-relaxed">Yes. <a href="{{ route('demo') }}" class="text-blue-600 hover:text-blue-700 font-medium">The live demo</a> walks through the booking website, customer panel, driver panel and admin dashboard before you buy.</p>
                     </div>
                 </div>
             </div>

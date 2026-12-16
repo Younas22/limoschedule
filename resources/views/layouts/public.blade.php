@@ -263,7 +263,7 @@
         <div class="py-12 lg:py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-b border-white/10">
             <div>
                 <p class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight">Launch your branded booking platform.</p>
-                <p class="mt-2 text-slate-400 text-[15px]">$1,999 one-time &middot; No monthly fees &middot; Ready in about 30 minutes</p>
+                <p class="mt-2 text-slate-400 text-[15px]">From $999 one-time &middot; $0 per ride &middot; No monthly fees</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <a href="{{ route('demo') }}" class="btn-cta btn-primary"><span>Book a Demo</span></a>
@@ -340,6 +340,10 @@
 
         <div class="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px]">
             <p>&copy; {{ date('Y') }} LimoSchedule. All rights reserved.</p>
+            <div class="footer-pay">
+                <span class="text-slate-500">We accept</span>
+                <img src="{{ url('public/assets/images/integrations/payments.webp') }}" alt="PayPal, Mastercard, Visa, American Express and Discover" width="228" height="38" loading="lazy" decoding="async">
+            </div>
             <a href="{{ route('privacy-policy') }}" class="hover:text-white">Privacy Policy</a>
         </div>
     </div>

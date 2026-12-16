@@ -50,10 +50,10 @@
             "operatingSystem": "Web",
             "image": "{{ url('public/assets/images/hero/hero-fleet-lineup.jpg') }}",
             "description": "White-label transportation booking software with a booking website, customer panel, driver panel and admin dashboard.",
-            "featureList": "Online booking website, Customer panel, Driver panel, Admin dashboard, Fare calculator, Stripe and PayPal payments, Google Maps integration, Multi-language, Multi-currency, Browser push notifications",
+            "featureList": "Online booking website, Customer panel, Driver panel, Admin dashboard, Fare calculator, Live flight tracking, Stripe and PayPal payments, Google Maps integration, 30+ languages, Multi-currency, Browser push notifications",
             "offers": {
                 "@@type": "Offer",
-                "price": "1999",
+                "price": "999",
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock",
                 "url": "{{ route('pricing') }}"
@@ -124,7 +124,7 @@
             <div class="text-center lg:text-left pop-in">
                 <a href="{{ route('pricing') }}" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-1.5 pr-3.5 py-1 text-[13px] text-blue-100 hover:bg-white/10 transition">
                     <span class="rounded-full bg-blue-600 px-2 py-0.5 text-[11.5px] font-bold text-white">NEW</span>
-                    Own your platform for $1,999 &mdash; no monthly fees
+                    New: live flight tracking &middot; packages from $999
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
                 </a>
 
@@ -134,7 +134,7 @@
                 </h1>
 
                 <p class="mt-6 text-[17.5px] sm:text-lg leading-relaxed text-slate-300 max-w-xl mx-auto lg:mx-0">
-                    Stop losing rides to missed calls and WhatsApp chaos. Get your own booking website, customer app, driver app and admin dashboard &mdash; <strong class="text-white">live in about 30 minutes</strong>, under your brand, for a single <strong class="text-white">$1,999</strong> payment.
+                    Stop losing rides to missed calls and WhatsApp chaos. Get your own booking website, customer app, driver app and admin dashboard &mdash; <strong class="text-white">live in about 30 minutes</strong>, under your brand, for a one-time payment from <strong class="text-white">$999</strong>. $0 per ride, forever.
                 </p>
 
                 <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
@@ -191,7 +191,7 @@
     {{-- Value strip --}}
     <div class="relative border-t border-white/10 bg-white/[.03]">
         <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div><p class="text-3xl sm:text-4xl font-extrabold">$<span data-count-to="1999">1,999</span></p><p class="mt-1 text-[13.5px] text-slate-400">one-time, forever</p></div>
+            <div><p class="text-3xl sm:text-4xl font-extrabold">$<span data-count-to="999">999</span></p><p class="mt-1 text-[13.5px] text-slate-400">one-time, starting price</p></div>
             <div><p class="text-3xl sm:text-4xl font-extrabold"><span data-count-to="4">4</span> apps</p><p class="mt-1 text-[13.5px] text-slate-400">website, customer, driver, admin</p></div>
             <div><p class="text-3xl sm:text-4xl font-extrabold">~<span data-count-to="30">30</span> min</p><p class="mt-1 text-[13.5px] text-slate-400">to go live</p></div>
             <div><p class="text-3xl sm:text-4xl font-extrabold"><span data-count-to="0">0</span>%</p><p class="mt-1 text-[13.5px] text-slate-400">commission on your rides</p></div>
@@ -204,7 +204,7 @@
     <div class="marquee overflow-hidden">
         <div class="marquee-track text-[15px] font-semibold text-slate-500">
             @for($r = 0; $r < 2; $r++)
-                @foreach(['Online booking website','Live fare calculator','Stripe & PayPal','Google Maps','Driver app','Customer portal','Admin dashboard','Push notifications','Multi-language','Multi-currency','Coupon codes','PDF invoices','AI voice agent','100% white-label'] as $chip)
+                @foreach(['Online booking website','Live fare calculator','Stripe & PayPal','Google Maps','Driver app','Customer portal','Admin dashboard','Push notifications','Live flight tracking','30+ languages','Multi-currency','Coupon codes','PDF invoices','AI voice agent','100% white-label'] as $chip)
                 <span class="inline-flex items-center gap-2 whitespace-nowrap" @if($r) aria-hidden="true" @endif>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="#2563EB" aria-hidden="true"><path d="M12 2l2.4 6.6L21 10l-5 4.6L17.4 21 12 17.4 6.6 21 8 14.6 3 10l6.6-1.4L12 2z"/></svg>{{ $chip }}
                 </span>
@@ -297,7 +297,7 @@
         <div class="section-fade">
             <p class="eyebrow">Own it, don&rsquo;t rent it</p>
             <h2 class="section-title mt-3">How much is renting software really costing you?</h2>
-            <p class="section-lead mt-4">Publicly listed prices for competing limo platforms run roughly <strong class="text-slate-900">$99&ndash;$349 per month</strong>. That&rsquo;s $1,188&ndash;$4,188 in the first year alone &mdash; and it never stops. LimoSchedule is one $1,999 payment.</p>
+            <p class="section-lead mt-4">Publicly listed prices for competing limo platforms run roughly <strong class="text-slate-900">$99&ndash;$349 per month</strong>. That&rsquo;s $1,188&ndash;$4,188 in the first year alone &mdash; and it never stops. LimoSchedule is one payment, from $999.</p>
             <ul class="mt-6 space-y-3 text-[15.5px] text-slate-700 check-list">
                 <li>No subscription, no per-driver or per-booking fees</li>
                 <li>Same price for a one-car operator and a growing fleet</li>
@@ -450,40 +450,86 @@
 </section>
 
 {{-- ═════════════════════════ PRICING ═════════════════════════ --}}
+{{-- ═════════════════════════ WHAT'S NEW ═════════════════════════ --}}
+<section id="whats-new" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto section-fade">
+            <p class="eyebrow">What&rsquo;s new</p>
+            <h2 class="section-title mt-3">Flight tracking, 30+ languages and online payments &mdash; built in</h2>
+            <p class="section-lead mt-4">The features your competitors charge extra for come inside LimoSchedule.</p>
+        </div>
+        <div class="mt-14 hl-grid">
+            {{-- Flight tracking --}}
+            <div class="hl-card hl-card--dark section-fade">
+                <p class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-blue-300">Live flight tracking</p>
+                <h3 class="mt-2 text-white text-[21px] font-bold">Your chauffeur knows when the plane lands</h3>
+                <div class="mt-6 pf-flight__row">
+                    <div><p class="pf-flight__code">DXB</p><p class="pf-flight__city">Dubai</p></div>
+                    <div class="pf-flight__path" aria-hidden="true">
+                        <svg class="pf-flight__plane" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(90 12 12)"/></svg>
+                    </div>
+                    <div class="text-right"><p class="pf-flight__code">JFK</p><p class="pf-flight__city">New York</p></div>
+                </div>
+                <div class="pf-flight__grid">
+                    <div><small>Expected</small><b class="ok">13:36</b></div>
+                    <div><small>Terminal / Gate</small><b>4 / B22</b></div>
+                </div>
+                <p class="mt-5 text-[14.5px] text-slate-400">Delays, landing time, terminal, gate and baggage belt &mdash; for the dispatcher, the driver and the passenger.</p>
+            </div>
+
+            {{-- Languages --}}
+            <div class="hl-card section-fade" style="transition-delay:.08s">
+                <p class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-blue-600">30+ languages</p>
+                <h3 class="mt-2 text-slate-900 text-[21px] font-bold">Speak your customers&rsquo; language</h3>
+                <p class="mt-2 text-[15px] text-slate-600">Run the website and apps in many languages and currencies, including right-to-left Arabic and Urdu.</p>
+                <div class="hl-flags">
+                    @foreach([['English','gb'],['العربية','sa'],['اردو','pk'],['Deutsch','de'],['Français','fr'],['Español','es'],['Italiano','it'],['Türkçe','tr'],['Nederlands','nl'],['中文','cn']] as $i => $l)
+                    <span style="animation-delay: {{ $i * .06 }}s"><img src="https://flagcdn.com/w40/{{ $l[1] }}.png" alt="" width="18" height="13" loading="lazy">{{ $l[0] }}</span>
+                    @endforeach
+                    <span>+ more</span>
+                </div>
+            </div>
+
+            {{-- Payments --}}
+            <div class="hl-card section-fade" style="transition-delay:.16s">
+                <p class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-blue-600">Online payments</p>
+                <h3 class="mt-2 text-slate-900 text-[21px] font-bold">Get paid when they book</h3>
+                <p class="mt-2 text-[15px] text-slate-600">Stripe and PayPal checkout are built in &mdash; cards, PayPal, PDF invoices and refunds from the admin.</p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                    <span class="pf-gw"><img src="{{ url('public/assets/images/integrations/stripe.webp') }}" alt="" width="40" height="40">Stripe</span>
+                    <span class="pf-gw"><img src="{{ url('public/assets/images/integrations/paypal.webp') }}" alt="" width="40" height="40">PayPal</span>
+                </div>
+                <img src="{{ url('public/assets/images/integrations/payments.webp') }}" alt="PayPal, Mastercard, Visa, American Express and Discover" width="228" height="38" class="mt-5" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ═════════════════════════ PRICING TEASER ═════════════════════════ --}}
 <section id="pricing" class="py-20 lg:py-28 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto section-fade">
             <p class="eyebrow">Simple pricing</p>
-            <h2 class="section-title mt-3">One price. Everything included. Yours forever.</h2>
+            <h2 class="section-title mt-3">Pay once. $0 per ride. Yours forever.</h2>
+            <p class="section-lead mt-4">Three one-time packages &mdash; start with your website and admin, or get the complete platform.</p>
         </div>
-        <div class="mt-12 rounded-3xl overflow-hidden border border-slate-200 shadow-[0_40px_80px_-40px_rgba(15,23,42,.45)] grid md:grid-cols-[1fr_1.15fr] section-fade">
-            <div class="bg-slate-950 text-white p-8 sm:p-10 flex flex-col">
-                <p class="text-[13px] font-bold uppercase tracking-[0.12em] text-blue-400">Complete Platform License</p>
-                <p class="mt-5 flex items-end gap-2"><span class="text-6xl font-extrabold tracking-tight">$1,999</span><span class="pb-2 text-slate-400">one-time</span></p>
-                <p class="mt-3 text-slate-300 text-[15.5px]">Compare: $99&ndash;$349 <em>every month</em> with typical SaaS platforms.</p>
-                <a href="#contact" class="btn-cta btn-primary mt-8" style="padding: 16px 26px; font-size: 16px;"><span>Get Started Today</span></a>
-                <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="mt-3 text-center text-[14.5px] font-semibold text-slate-300 hover:text-white">Questions? WhatsApp an expert &rarr;</a>
-                <p class="mt-auto pt-8 text-[13px] text-slate-300">Need multi-fleet or custom integrations? <a href="{{ route('contact') }}" class="underline hover:text-white">Talk to us</a>.</p>
+        <div class="mt-12 pr-cards">
+            @foreach([
+                ['Starter', 999, 'Booking website + admin dashboard, Stripe & PayPal, your brand.', null],
+                ['Professional', 1999, 'Adds the customer & driver panels, flight tracking, 30+ languages, coupons & wallet.', 'Most popular'],
+                ['Complete', 2297, 'Professional with lifetime updates and two years of priority support.', null],
+            ] as $i => $pk)
+            <div class="pr-card {{ $pk[3] ? 'pr-card--pick' : '' }} section-fade" style="transition-delay: {{ $i * .08 }}s">
+                @if($pk[3])<span class="pr-badge">{{ $pk[3] }}</span>@endif
+                <p class="pr-name">{{ $pk[0] }}</p>
+                <p class="pr-price"><b>${{ number_format($pk[1]) }}</b><span>one-time</span></p>
+                <span class="pr-zero">$0 per ride &middot; $0 per month</span>
+                <p class="mt-5 text-[15px] text-slate-600 flex-1">{{ $pk[2] }}</p>
+                <a href="{{ route('pricing') }}#packages" class="btn-cta {{ $pk[3] ? 'btn-primary' : 'btn-outline' }}" style="padding:14px 22px;"><span>See what&rsquo;s included</span></a>
             </div>
-            <div class="p-8 sm:p-10 bg-white">
-                <p class="text-slate-900 font-bold text-lg">Everything you get</p>
-                <ul class="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-3.5 text-[15px] text-slate-700 check-list">
-                    <li>Branded booking website</li>
-                    <li>Customer panel</li>
-                    <li>Driver panel</li>
-                    <li>Admin dashboard</li>
-                    <li>Live fare calculator</li>
-                    <li>Stripe &amp; PayPal payments</li>
-                    <li>Google Maps integration</li>
-                    <li>Push notifications</li>
-                    <li>Multi-language &amp; currency</li>
-                    <li>Your logo, colors &amp; domain</li>
-                    <li>Setup done for you</li>
-                    <li>Unlimited bookings</li>
-                </ul>
-                <a href="{{ route('pricing') }}" class="mt-8 inline-flex items-center gap-1.5 text-[15px] font-semibold text-blue-600 hover:underline">Full pricing details &rarr;</a>
-            </div>
+            @endforeach
         </div>
+        <p class="mt-8 text-center text-[14px] text-slate-500">Support from year 2: $149/year &middot; Lifetime updates: $149 once &middot; <a href="{{ route('pricing') }}" class="font-semibold text-blue-600 hover:underline">Full pricing &amp; comparison &rarr;</a></p>
     </div>
 </section>
 
@@ -547,7 +593,7 @@
             <h2 class="mt-3 font-extrabold tracking-tight leading-[1.1]" style="font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);">See your branded booking platform before you pay a cent.</h2>
             <p class="mt-5 text-[17px] text-slate-300 leading-relaxed">Tell us about your business. We&rsquo;ll show you the website, customer, driver and admin panels and answer every question.</p>
             <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-200">
-                @foreach(['$1,999 one-time — no monthly SaaS fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
+                @foreach(['From $999 one-time — $0 per ride, no monthly fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
                 <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
                 @endforeach
             </ul>

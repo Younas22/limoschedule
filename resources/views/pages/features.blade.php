@@ -57,7 +57,7 @@
     'eyebrow' => 'Features',
     'title' => 'Every tool you need to win more rides',
     'shine' => 'and run them smoothly.',
-    'lead' => 'Online booking, instant fares, payments, dispatch, driver app, customer accounts, multi-language and more &mdash; all included in one <strong class="text-white">$1,999 license</strong>. No add-ons. No upgrade tiers.',
+    'lead' => 'Online booking, instant fares, payments, dispatch, driver app, customer accounts, multi-language and more &mdash; all included in the one-time <strong class="text-white">$1,999 Professional license</strong>. $0 per ride, no monthly fees.',
     'primary' => ['Book My Free Demo', route('contact')],
     'secondary' => ['See pricing', route('pricing')],
     'proof' => ['Everything included', 'No feature tiers', 'Setup done for you'],

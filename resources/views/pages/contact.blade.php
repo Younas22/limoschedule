@@ -137,7 +137,7 @@
                 </h1>
                 <p class="mt-5 text-[17px] leading-relaxed text-slate-300 max-w-md">Tell us about your transportation business. We&rsquo;ll show you the website, customer, driver and admin panels &mdash; and answer every question before you pay anything.</p>
                 <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-200">
-                    @foreach(['$1,999 one-time — no monthly SaaS fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
+                    @foreach(['From $999 one-time — $0 per ride, no monthly fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
                     <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
                     @endforeach
                 </ul>

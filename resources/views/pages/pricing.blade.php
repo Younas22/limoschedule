@@ -50,7 +50,12 @@
         ['Email (SMTP)', 'smtp', '#2563EB', 'Confirmations'],
         ['Wallet', 'wallet', '#0F172A', 'Customer credit'],
     ];
-    $languages = ['English', 'العربية', 'اردو', 'Deutsch', 'Français', 'Español', 'Italiano', 'Português', 'Nederlands', 'Türkçe', 'Русский', 'Polski', 'Svenska', 'हिन्दी', '中文', '日本語', '한국어', 'فارسی', 'עברית', 'Bahasa Indonesia'];
+    $languages = [
+        ['English', 'gb'], ['العربية', 'sa'], ['اردو', 'pk'], ['Deutsch', 'de'], ['Français', 'fr'],
+        ['Español', 'es'], ['Italiano', 'it'], ['Português', 'pt'], ['Nederlands', 'nl'], ['Türkçe', 'tr'],
+        ['Русский', 'ru'], ['Polski', 'pl'], ['Svenska', 'se'], ['हिन्दी', 'in'], ['中文', 'cn'],
+        ['日本語', 'jp'], ['한국어', 'kr'], ['فارسی', 'ir'], ['עברית', 'il'], ['Bahasa Indonesia', 'id'],
+    ];
 
     $faqs = [
         ['Do you charge per ride or per booking?', 'No. LimoSchedule charges $0 per ride, $0 per booking and $0 per driver — on every package, forever. You pay once for the software and keep 100% of your fares.'],
@@ -212,10 +217,10 @@
         <p class="mt-14 text-center text-[13px] font-bold uppercase tracking-[0.14em] text-blue-300 section-fade">Your website and apps in your customers&rsquo; language</p>
     </div>
     <div class="relative mt-6 marquee">
-        <div class="marquee-track">@foreach(array_merge($languages, $languages) as $l)<span class="pf-lang">{{ $l }}</span>@endforeach</div>
+        <div class="marquee-track">@foreach(array_merge($languages, $languages) as $l)<span class="pf-lang"><img src="https://flagcdn.com/w40/{{ $l[1] }}.png" alt="" width="20" height="15" loading="lazy">{{ $l[0] }}</span>@endforeach</div>
     </div>
     <div class="relative mt-4 marquee">
-        <div class="marquee-track rev">@foreach(array_merge(array_reverse($languages), array_reverse($languages)) as $l)<span class="pf-lang">{{ $l }}</span>@endforeach</div>
+        <div class="marquee-track rev">@foreach(array_merge(array_reverse($languages), array_reverse($languages)) as $l)<span class="pf-lang"><img src="https://flagcdn.com/w40/{{ $l[1] }}.png" alt="" width="20" height="15" loading="lazy">{{ $l[0] }}</span>@endforeach</div>
     </div>
     <p class="relative mt-6 text-center text-[13.5px] text-slate-400 px-5">Right-to-left layouts for Arabic, Urdu, Persian and Hebrew &middot; multi-currency pricing &middot; Professional and Complete</p>
 </section>
@@ -264,13 +269,20 @@
         <p class="eyebrow">Payments &amp; integrations</p>
         <h2 class="section-title mt-3">Get paid online from day one</h2>
         <p class="section-lead mt-4">Stripe and PayPal checkout, Google Maps, flight data, WhatsApp, push and email &mdash; connected and ready in every package.</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <span class="pf-gw"><img src="{{ url('public/assets/images/integrations/stripe.webp') }}" alt="" width="40" height="40">Stripe</span>
+            <span class="pf-gw"><img src="{{ url('public/assets/images/integrations/paypal.webp') }}" alt="" width="40" height="40">PayPal</span>
+        </div>
+        <p class="mt-6 text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-400">Your customers pay with</p>
+        <img src="{{ url('public/assets/images/integrations/payments.webp') }}" alt="PayPal, Mastercard, Visa, American Express and Discover" width="228" height="38" class="mx-auto mt-3" loading="lazy">
     </div>
     <div class="mt-12 marquee">
         <div class="marquee-track">
             @foreach(array_merge($integrations, $integrations) as $it)
-            @php $logo = 'public/assets/images/integrations/'.$it[1].'.svg'; @endphp
+            @php $logo = collect(['webp', 'svg', 'png'])->map(fn ($ext) => 'assets/images/integrations/'.$it[1].'.'.$ext)->first(fn ($f) => file_exists(public_path($f))); @endphp
             <span class="pf-pill">
-                @if(file_exists(base_path($logo)))<img src="{{ url($logo) }}" alt="{{ $it[0] }}" loading="lazy">@else<i style="--dot: {{ $it[2] }}"></i>{{ $it[0] }}@endif
+                @if($logo)<img src="{{ url('public/'.$logo) }}" alt="" width="26" height="26" loading="lazy">@else<i style="--dot: {{ $it[2] }}"></i>@endif
+                {{ $it[0] }}
                 <small>{{ $it[3] }}</small>
             </span>
             @endforeach
