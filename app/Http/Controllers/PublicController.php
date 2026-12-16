@@ -15,8 +15,8 @@ class PublicController extends Controller
         $countries = Country::orderBy('name')->get();
 
         $seo = [
-            'title'       => 'LimoSchedule — White-Label Limo Booking Software ($1,999)',
-            'description' => 'White-label limo, taxi & chauffeur booking software — booking website, customer, driver and admin panels, for a $1,999 one-time payment. No monthly fees.',
+            'title'       => 'LimoSchedule — White-Label Limo Booking Software (from $999)',
+            'description' => 'White-label limo, taxi & chauffeur booking software — booking website, customer, driver and admin panels, live flight tracking and Stripe & PayPal. One-time payment from $999, $0 per ride.',
             'canonical'   => url('/'),
             'og_type'     => 'website',
             'og_image'    => url('public/assets/images/hero/hero-fleet-lineup.jpg'),

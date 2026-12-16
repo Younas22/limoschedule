@@ -494,7 +494,7 @@
             <div class="hl-card section-fade" style="transition-delay:.16s">
                 <p class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-blue-600">Online payments</p>
                 <h3 class="mt-2 text-slate-900 text-[21px] font-bold">Get paid when they book</h3>
-                <p class="mt-2 text-[15px] text-slate-600">Stripe and PayPal checkout are built in &mdash; cards, PayPal, PDF invoices and refunds from the admin.</p>
+                <p class="mt-2 text-[15px] text-slate-600">Stripe and PayPal checkout are built in &mdash; cards, PayPal and PDF invoices for every ride.</p>
                 <div class="mt-5 flex flex-wrap gap-3">
                     <span class="pf-gw"><img src="{{ url('public/assets/images/integrations/stripe.webp') }}" alt="" width="40" height="40">Stripe</span>
                     <span class="pf-gw"><img src="{{ url('public/assets/images/integrations/paypal.webp') }}" alt="" width="40" height="40">PayPal</span>
