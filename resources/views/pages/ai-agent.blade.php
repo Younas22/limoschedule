@@ -23,10 +23,10 @@
                 <div class="w-1.5 h-1.5 rounded-full bg-blue-400" style="box-shadow: 0 0 6px #3B82F6; animation: ai-pulse 1.4s ease-in-out infinite;"></div>
                 <span class="text-[11px] font-bold text-blue-600 tracking-[0.16em] uppercase">AI Voice Agent</span>
             </div>
-            <h2 class="text-[36px] sm:text-[48px] lg:text-[58px] font-black text-slate-900 leading-[1.06] tracking-tight mb-6">
+            <h1 class="text-[36px] sm:text-[48px] lg:text-[58px] font-black text-slate-900 leading-[1.06] tracking-tight mb-6">
                 Fire your dispatcher.<br class="hidden sm:block">
                 <span style="background: linear-gradient(135deg, #1D4ED8 20%, #3B82F6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Your AI never sleeps.</span>
-            </h2>
+            </h1>
             <p class="text-slate-600 text-[17px] leading-relaxed max-w-2xl mx-auto">
                 Every call answered instantly &mdash; 2 AM, Christmas morning, every weekend. The AI collects trip details, quotes real-time pricing, checks availability, and confirms bookings automatically. No human delays. No missed bookings. No staff dependency. Your operation runs 24/7 on autopilot.
             </p>

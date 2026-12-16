@@ -4,16 +4,14 @@
     $seo = [
         'title'       => 'Page Not Found — LimoSchedule',
         'description' => 'The page you were looking for could not be found. Return to LimoSchedule to explore the platform, pricing and more.',
-        'canonical'   => url()->current(),
+        'canonical'   => false,
+        'robots'      => 'noindex, follow',
         'og_type'     => 'website',
         'og_image'    => url('public/logo/favicon.png'),
         'twitter_card'=> 'summary',
     ];
 @endphp
 
-@push('styles')
-<meta name="robots" content="noindex, follow">
-@endpush
 
 @section('content')
 

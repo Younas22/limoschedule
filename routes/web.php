@@ -130,7 +130,7 @@ Route::get('/sitemap.xml', function () {
     };
     $view = fn (string $name) => 'resources/views/' . str_replace('.', '/', $name) . '.blade.php';
 
-    $urls->push(['loc' => url('/'),                    'lastmod' => $lm($view('home'), 'app/Http/Controllers/PublicController.php'), 'priority' => '1.0', 'changefreq' => 'weekly']);
+    $urls->push(['loc' => url('/') . '/',                    'lastmod' => $lm($view('home'), 'app/Http/Controllers/PublicController.php'), 'priority' => '1.0', 'changefreq' => 'weekly']);
     $urls->push(['loc' => route('platform'),           'lastmod' => $lm($view('pages.platform')), 'priority' => '0.9', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('solutions'),          'lastmod' => $lm($view('pages.solutions')), 'priority' => '0.9', 'changefreq' => 'monthly']);
     foreach (['limo-services','black-car-services','taxi-companies','chauffeur-services','airport-transfers','corporate-travel','wedding-transportation','event-transportation','hotel-resort-transfers','tour-travel-transportation','party-bus-services','executive-transportation'] as $solutionRoute) {
@@ -174,6 +174,10 @@ Route::get('/sitemap.xml', function () {
 // 301s for removed blog posts that Google still reports as 404
 Route::redirect('/top-limo-anywhere-alternatives-for-modern-fleet-owners-moving-past-legacy-saas-traps', '/best-limo-booking-software-for-small-fleets-why-monthly-subscriptions-are-killing-your-margins', 301);
 Route::redirect('/how-to-scale-a-chauffeur-service-in-london-using-advanced-tech', '/chauffeur-services', 301);
+Route::redirect('/how-much-does-a-custom-limo-website-cost-in-2026-the-ultimate-roi-guide', '/pricing', 301);
+Route::redirect('/why-your-luxury-transport-business-needs-an-online-booking-widget-converting-high-ticket-clients', '/website-features', 301);
+Route::redirect('/choosing-the-best-luxury-car-rental-booking-engine-for-wordpress-sites', '/website-features', 301);
+Route::redirect('/custom-limo-website-design-with-real-time-fare-calculator-the-key-to-corporate-conversions', '/website-features', 301);
 
 // Blog detail – must be LAST (catch-all slug)
 Route::get('/{slug}', [PublicController::class, 'blogShow'])->name('blog.show')

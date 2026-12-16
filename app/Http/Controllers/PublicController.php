@@ -459,7 +459,9 @@ class PublicController extends Controller
             'og_section'         => $blog->category?->name,
         ];
 
-        [$contentHtml, $tableOfContents] = $this->buildTableOfContents($blog->content ?? '');
+        // The page already has the post title as its only <h1>; demote any <h1> inside the body.
+        $body = preg_replace(['~<h1(\s[^>]*)?>~i', '~</h1>~i'], ['<h2$1>', '</h2>'], $blog->content ?? '');
+        [$contentHtml, $tableOfContents] = $this->buildTableOfContents($body);
 
         // Related posts: same category first, then the latest posts — gives
         // every article internal links so Google can discover and index them.

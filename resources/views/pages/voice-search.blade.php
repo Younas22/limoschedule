@@ -11,10 +11,10 @@
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                 <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-600">AI Voice Interface</span>
             </div>
-            <h2 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.1] mb-5">
+            <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-[1.1] mb-5">
                 Your customers speak.<br>
                 <span style="background: linear-gradient(135deg, #1D4ED8 0%, #3B82F6 60%, #60A5FA 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Revenue appears instantly.</span>
-            </h2>
+            </h1>
             <p class="text-slate-600 text-[16.5px] leading-relaxed">
                 The world's most frictionless booking experience &mdash; passengers speak a single voice command in any language, and the AI instantly finds vehicles, quotes fares, and confirms bookings.
             </p>

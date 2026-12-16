@@ -18,9 +18,9 @@
                 </svg>
                 Enterprise Admin Panel
             </div>
-            <h2 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight mb-5">
+            <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight mb-5">
                 Complete Control.<br class="hidden sm:block"> Zero Limitations.
-            </h2>
+            </h1>
             <p class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
                 A fully-featured operations dashboard &mdash; manage bookings, fleet, pricing,
                 analytics and your entire team from one powerful interface. Fully yours, fully branded.
