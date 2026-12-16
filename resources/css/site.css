@@ -360,7 +360,7 @@ input[type=range].calc::-moz-range-thumb { width:22px; height:22px; border-radiu
 .pr-price b { font-size: 52px; line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
 .pr-price span { padding-bottom: 6px; color: #64748B; font-weight: 600; }
 .pr-zero { margin-top: 10px; display: inline-flex; align-self: flex-start; gap: 6px; padding: 4px 10px; border-radius: 8px; background: #F0FDF4; border: 1px solid #BBF7D0; color: #15803D; font-size: 13px; font-weight: 700; }
-.pr-list { margin: 24px 0 0; padding: 22px 0 0; border-top: 1px solid #E2E8F0; display: grid; gap: 11px; font-size: 15px; color: #334155; flex: 1; }
+.pr-list { margin: 24px 0 0; padding: 22px 0 0; border-top: 1px solid #E2E8F0; display: grid; align-content: start; gap: 11px; font-size: 15px; color: #334155; flex: 1; }
 .pr-list li.pr-plus { color: #0F172A; font-weight: 600; }
 .pr-after { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #F8FAFC; font-size: 13px; line-height: 1.5; color: #64748B; }
 .pr-card .btn-cta { margin-top: 20px; width: 100%; }
