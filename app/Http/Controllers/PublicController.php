@@ -449,7 +449,7 @@ class PublicController extends Controller
             ->firstOrFail();
 
         $seo = [
-            'title'              => ($blog->meta_title ?: $blog->title) . ' — LimoSchedule Blog',
+            'title'              => $this->blogTitle($blog->meta_title ?: $blog->title),
             'description'        => $blog->meta_description ?: ($blog->excerpt ?: 'Read this article on the LimoSchedule blog.'),
             'canonical'          => route('blog.show', $blog->slug),
             'og_type'            => 'article',
@@ -461,6 +461,8 @@ class PublicController extends Controller
 
         // The page already has the post title as its only <h1>; demote any <h1> inside the body.
         $body = preg_replace(['~<h1(\s[^>]*)?>~i', '~</h1>~i'], ['<h2$1>', '</h2>'], $blog->content ?? '');
+        // Drop empty headings left by the old editor (e.g. <h2><br></h2>), they confuse the outline.
+        $body = preg_replace('~<(h[1-6])[^>]*>(\s|&nbsp;|<br\s*/?>)*</\1>~i', '', $body);
         [$contentHtml, $tableOfContents] = $this->buildTableOfContents($body);
 
         // Related posts: same category first, then the latest posts — gives
@@ -481,6 +483,16 @@ class PublicController extends Controller
      * build a matching table-of-contents array, so the ToC always reflects
      * every real heading in the post — nothing invented or manually maintained.
      */
+    /** Blog <title>: add the brand once, and only when it keeps the title a sensible length. */
+    private function blogTitle(string $title): string
+    {
+        $title = trim($title);
+        if (stripos($title, 'limoschedule') !== false) {
+            return $title;
+        }
+        return mb_strlen($title) <= 48 ? $title . ' | LimoSchedule' : $title;
+    }
+
     private function buildTableOfContents(string $html): array
     {
         if (trim($html) === '') {
