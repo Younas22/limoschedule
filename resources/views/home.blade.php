@@ -1,7 +1,6 @@
 @extends('layouts.public')
 
 @push('styles')
-<link rel="preload" as="image" href="{{ asset('public/assets/images/home-showcase/showcase-admin.webp') }}" imagesrcset="{{ asset('public/assets/images/home-showcase/showcase-admin-640.webp') }} 640w, {{ asset('public/assets/images/home-showcase/showcase-admin.webp') }} 1024w" imagesizes="(min-width: 1024px) 560px, 92vw" fetchpriority="high">
 <script type="application/ld+json">
 {
     "@@context": "https://schema.org",
@@ -172,12 +171,9 @@
             {{-- Product visual with live, animated booking cards --}}
             <div class="relative">
                 <div class="absolute -inset-10 bg-blue-600/25 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
-                <img src="{{ asset('public/assets/images/home-showcase/showcase-admin.webp') }}"
-                     srcset="{{ asset('public/assets/images/home-showcase/showcase-admin-640.webp') }} 640w, {{ asset('public/assets/images/home-showcase/showcase-admin.webp') }} 1024w" sizes="(min-width: 1024px) 560px, 92vw"
-                     alt="LimoSchedule admin dashboard with live dispatch map, bookings and revenue"
-                     width="1024" height="683" class="relative w-full h-auto drop-shadow-2xl" loading="eager" fetchpriority="high" decoding="async">
+                <div class="relative">@include('partials.brand._live-map')</div>
 
-                <div class="float-card absolute -left-2 sm:-left-6 top-[8%] w-[250px] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
+                <div class="float-card absolute -left-2 sm:-left-8 -top-14 w-[250px] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
                     <div class="flex items-center gap-2.5">
                         <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg></span>
                         <div class="min-w-0">
@@ -188,16 +184,13 @@
                     </div>
                 </div>
 
-                <div class="float-card d2 absolute -right-2 sm:-right-4 top-[46%] w-[200px] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
+                <div class="float-card d2 absolute -right-2 sm:-right-6 top-[38%] w-[200px] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
                     <p class="text-[12px] text-slate-500">Revenue this month</p>
                     <p class="text-[22px] font-extrabold tracking-tight mt-0.5">$<span data-count-to="24580">24,580</span></p>
                     <p class="text-[12px] font-semibold text-green-600">&uarr; paid via Stripe &amp; PayPal</p>
                 </div>
 
-                <div class="float-card d3 absolute left-[12%] -bottom-4 rounded-full bg-white text-slate-900 pl-2 pr-4 py-2 shadow-2xl hidden sm:flex items-center gap-2.5" aria-hidden="true">
-                    <span class="live-dot w-2.5 h-2.5 rounded-full bg-green-500 text-green-500"></span>
-                    <span class="text-[13px] font-semibold">Driver assigned &middot; on the way</span>
-                </div>
+                
             </div>
         </div>
     </div>

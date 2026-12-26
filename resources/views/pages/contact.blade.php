@@ -137,7 +137,7 @@
                 </h1>
                 <p class="mt-5 text-[17px] leading-relaxed text-slate-300 max-w-md">Tell us about your transportation business. We&rsquo;ll show you the website, customer, driver and admin panels &mdash; and answer every question before you pay anything.</p>
                 <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-200">
-                    @foreach(['From $999 one-time — $0 per ride, no monthly fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
+                    @foreach([(\App\Support\Promo::active() ? \App\Support\Promo::percent().'% off until '.\App\Support\Promo::endsAt()->format('j M').' — from '.\App\Support\Promo::money(\App\Support\Promo::price(999)).' one-time' : 'From $999 one-time').' — $0 per ride, no monthly fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
                     <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
                     @endforeach
                 </ul>
@@ -145,6 +145,16 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
                     Prefer WhatsApp? Chat with an expert now
                 </a>
+                <div class="mt-8 grid sm:grid-cols-2 gap-3" aria-label="Contact details">
+                    <a href="mailto:support@limoschedule.com" class="flex items-center gap-3.5 rounded-2xl border border-white/12 bg-white/5 px-4 py-4 hover:bg-white/10 transition" data-cta="contact-email">
+                        <span class="w-11 h-11 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+                        <span class="min-w-0"><span class="block text-[12px] font-bold uppercase tracking-wider text-slate-400">Email us</span><span class="block text-[15.5px] font-semibold text-white truncate">support@limoschedule.com</span></span>
+                    </a>
+                    <a href="tel:+923460820722" class="flex items-center gap-3.5 rounded-2xl border border-white/12 bg-white/5 px-4 py-4 hover:bg-white/10 transition" data-cta="contact-phone">
+                        <span class="w-11 h-11 rounded-xl bg-green-600 flex items-center justify-center shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+                        <span class="min-w-0"><span class="block text-[12px] font-bold uppercase tracking-wider text-slate-400">Call or WhatsApp</span><span class="block text-[15.5px] font-semibold text-white">+92 346 0820722</span></span>
+                    </a>
+                </div>
                 <div class="mt-10 pt-8 border-t border-white/10 text-[14.5px] text-slate-400">
                     Looking for marketing help? We also offer <a href="{{ route('google-ads-management') }}" class="text-white font-semibold hover:underline">Google Ads</a> and <a href="{{ route('local-seo-services') }}" class="text-white font-semibold hover:underline">Local SEO</a> for transportation businesses.
                 </div>

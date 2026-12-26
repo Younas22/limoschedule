@@ -153,12 +153,21 @@
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
                     <span>Talk to an Expert</span>
                 </a>
+                <a href="{{ route('contact') }}" class="btn-ghost" data-cta="nav-contact">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                    <span>Contact</span>
+                </a>
                 <a href="{{ route('demo') }}" class="btn-cta btn-primary btn-sm">
                     <span>Book a Demo</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
             </div>
 
+            <!-- Mobile quick contact -->
+            <a href="{{ route('contact') }}" class="xl:hidden ml-auto mr-2 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg bg-blue-600 text-white text-[14px] font-semibold flex-shrink-0" data-cta="nav-contact-mobile">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Contact
+            </a>
             <!-- Mobile hamburger -->
             <button id="hamburger" type="button"
                 class="xl:hidden flex flex-col justify-center items-center gap-[5.5px] w-10 h-10 rounded-lg border border-slate-200 hover:bg-slate-50 flex-shrink-0 transition-colors"
@@ -239,6 +248,11 @@
             </ul>
             <div class="mt-4 pt-4 border-t border-slate-200 flex flex-col gap-2.5">
                 <a href="{{ $waLink }}" target="_blank" rel="noopener" class="btn-ghost w-full justify-center">Talk to an Expert on WhatsApp</a>
+                <a href="{{ route('contact') }}" class="btn-ghost w-full justify-center">Contact Us</a>
+                <div class="text-center text-[13.5px] text-slate-600 leading-relaxed">
+                    <a href="tel:+923460820722" class="font-semibold text-slate-900">+92 346 0820722</a> &middot;
+                    <a href="mailto:support@limoschedule.com" class="font-semibold text-slate-900">support@limoschedule.com</a>
+                </div>
                 <a href="{{ route('demo') }}" class="btn-cta btn-primary w-full"><span>Book a Demo</span></a>
             </div>
         </div>
@@ -281,6 +295,7 @@
                 </a>
                 <p class="text-[14px] leading-relaxed max-w-xs">White-label booking software for limo, black car, taxi and chauffeur businesses &mdash; website, customer, driver and admin panels in one.</p>
                 <a href="mailto:support@limoschedule.com" class="text-[14px] text-slate-300 hover:text-white">support@limoschedule.com</a>
+                <a href="tel:+923460820722" class="text-[14px] text-slate-300 hover:text-white">+92 346 0820722 (Phone &amp; WhatsApp)</a>
             </div>
 
             <div>

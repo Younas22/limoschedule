@@ -530,3 +530,7 @@ html { scroll-padding-top: calc(84px + var(--promo-h)); }
 /* Hidden overlays must never catch clicks */
 .cv-modal[hidden], .cv-card[hidden], .promo-bar[hidden] { display: none !important; }
 .cv-modal:not(.is-open), .cv-card:not(.is-open) { pointer-events: none; }
+/* Live dispatch map */
+.lm-route { stroke-dasharray: 10 12; animation: lmDash 1.6s linear infinite; }
+@keyframes lmDash { to { stroke-dashoffset: -44; } }
+@media (prefers-reduced-motion: reduce) { .lm-route { animation: none; } }
