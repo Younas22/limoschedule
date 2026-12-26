@@ -527,3 +527,6 @@ html { scroll-padding-top: calc(84px + var(--promo-h)); }
 .cv-modal__title { margin-top: 8px; font-size: 26px; font-weight: 800; line-height: 1.15; color: #0F172A; }
 .cv-modal__text { margin-top: 10px; font-size: 15px; color: #475569; line-height: 1.55; }
 .cv-modal__alt { display: inline-block; margin-top: 12px; font-size: 13.5px; color: #64748B; text-decoration: underline; }
+/* Hidden overlays must never catch clicks */
+.cv-modal[hidden], .cv-card[hidden], .promo-bar[hidden] { display: none !important; }
+.cv-modal:not(.is-open), .cv-card:not(.is-open) { pointer-events: none; }
