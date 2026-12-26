@@ -530,7 +530,15 @@ html { scroll-padding-top: calc(84px + var(--promo-h)); }
 /* Hidden overlays must never catch clicks */
 .cv-modal[hidden], .cv-card[hidden], .promo-bar[hidden] { display: none !important; }
 .cv-modal:not(.is-open), .cv-card:not(.is-open) { pointer-events: none; }
-/* Live dispatch map */
-.lm-route { stroke-dasharray: 10 12; animation: lmDash 1.6s linear infinite; }
-@keyframes lmDash { to { stroke-dashoffset: -44; } }
-@media (prefers-reduced-motion: reduce) { .lm-route { animation: none; } }
+/* Live dispatch map (real OSM tiles) */
+.lm-map { height: 400px; background: #E5E3DF linear-gradient(110deg,#e5e3df 30%,#efede9 50%,#e5e3df 70%); background-size: 200% 100%; animation: lmShimmer 1.4s linear infinite; }
+.lm-map.is-ready { animation: none; }
+@media (max-width: 640px) { .lm-map { height: 330px; } }
+@keyframes lmShimmer { to { background-position: -200% 0; } }
+.lm-map .leaflet-tile-pane { filter: saturate(.9) contrast(1.02); }
+.lm-car { background: none !important; border: 0 !important; }
+.lm-car-in { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); will-change: transform; }
+.lm-tip { background: #0F172A !important; color: #fff !important; border: 0 !important; border-radius: 6px !important; font: 600 11.5px/1.2 Inter, system-ui, sans-serif !important; padding: 4px 7px !important; box-shadow: 0 4px 10px rgba(0,0,0,.25) !important; }
+.lm-tip::before { display: none !important; }
+.lm-map .leaflet-control-attribution { font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { .lm-map { animation: none; } }
