@@ -53,8 +53,9 @@
             "featureList": "Online booking website, Customer panel, Driver panel, Admin dashboard, Fare calculator, Live flight tracking, Stripe and PayPal payments, Google Maps integration, 30+ languages, Multi-currency, Browser push notifications",
             "offers": {
                 "@@type": "Offer",
-                "price": "999",
-                "priceCurrency": "USD",
+                "price": "{{ \App\Support\Promo::price(999) }}",
+                "priceCurrency": "USD",@if(\App\Support\Promo::active())
+                "priceValidUntil": "{{ \App\Support\Promo::endsAt()->toDateString() }}",@endif
                 "availability": "https://schema.org/InStock",
                 "url": "{{ route('pricing') }}"
             },
@@ -105,6 +106,10 @@
 
 @section('content')
 @php
+    $promoOn  = \App\Support\Promo::active();
+    $promoPct = \App\Support\Promo::percent();
+    $promoS   = \App\Support\Promo::money(\App\Support\Promo::price(999));
+    $waClaim  = \App\Support\Promo::wa($promoOn ? "Hi! I want to claim the {$promoPct}% OFF offer on LimoSchedule. Can you show me how it works?" : "Hi! I'm interested in LimoSchedule. Can I talk to an expert?");
     $waExpert = 'https://wa.me/923460820722?text=Hi%2C%20I%27m%20interested%20in%20LimoSchedule%27s%20white-label%20chauffeur%20platform.%20Can%20I%20talk%20to%20an%20expert%3F';
 @endphp
 
@@ -122,9 +127,14 @@
     <div class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 lg:pt-24 lg:pb-28">
         <div class="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-8 items-center">
             <div class="text-center lg:text-left pop-in">
-                <a href="{{ route('pricing') }}" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-1.5 pr-3.5 py-1 text-[13px] text-blue-100 hover:bg-white/10 transition">
+                <a href="#pricing" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 pl-1.5 pr-3.5 py-1 text-[13px] text-blue-100 hover:bg-white/10 transition" data-cta="hero-badge">
+                    @if($promoOn)
+                    <span class="rounded-full bg-red-600 px-2 py-0.5 text-[11.5px] font-bold text-white">{{ $promoPct }}% OFF</span>
+                    Half price on every package until {{ \App\Support\Promo::endsAt()->format('j M') }} &middot; Starter now {{ $promoS }}
+                    @else
                     <span class="rounded-full bg-blue-600 px-2 py-0.5 text-[11.5px] font-bold text-white">NEW</span>
                     New: live flight tracking &middot; packages from $999
+                    @endif
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
                 </a>
 
@@ -134,19 +144,23 @@
                 </h1>
 
                 <p class="mt-6 text-[17.5px] sm:text-lg leading-relaxed text-slate-300 max-w-xl mx-auto lg:mx-0">
-                    Stop losing rides to missed calls and WhatsApp chaos. Get your own booking website, customer app, driver app and admin dashboard &mdash; <strong class="text-white">live in about 30 minutes</strong>, under your brand, for a one-time payment from <strong class="text-white">$999</strong>. $0 per ride, forever.
+                    Stop losing rides to missed calls and WhatsApp chaos. Get your own booking website, customer app, driver app and admin dashboard &mdash; <strong class="text-white">live in about 30 minutes</strong>, under your brand, for a one-time payment from <strong class="text-white">@include('partials._price', ['amount' => 999])</strong>. $0 per ride, forever.
                 </p>
 
                 <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                    <a href="#contact" class="btn-cta btn-primary" style="padding: 16px 30px; font-size: 16.5px;">
-                        <span>Book My Free Demo</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <a href="{{ $waClaim }}" target="_blank" rel="noopener" class="btn-cta inline-flex items-center justify-center gap-2 rounded-[10px] bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg shadow-green-900/30 transition" style="padding: 16px 30px; font-size: 16.5px;" data-cta="hero-claim">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
+                        <span>{{ $promoOn ? 'Claim '.$promoPct.'% Off on WhatsApp' : 'WhatsApp an Expert' }}</span>
                     </a>
-                    <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-white/5 px-7 py-4 text-[16px] font-semibold text-white hover:bg-white/10 transition">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M11.99 0C5.38 0 0 5.37 0 11.99c0 2.1.55 4.14 1.6 5.94L0 24l6.34-1.65A11.98 11.98 0 0011.99 24C18.6 24 24 18.63 24 12.01 24 5.37 18.6 0 11.99 0zm.01 21.82a9.89 9.89 0 01-5.03-1.37l-.36-.21-3.76.98 1-3.65-.24-.37a9.84 9.84 0 01-1.51-5.2c0-5.45 4.44-9.89 9.9-9.89 5.45 0 9.9 4.44 9.9 9.89 0 5.45-4.45 9.82-9.9 9.82z"/></svg>
-                        WhatsApp an Expert
+                    <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-white/5 px-7 py-4 text-[16px] font-semibold text-white hover:bg-white/10 transition" data-cta="hero-demo">
+                        Book My Free Demo
                     </a>
                 </div>
+                @if($promoOn)
+                <p class="mt-4 text-[13.5px] text-slate-400 flex flex-wrap items-center gap-2 justify-center lg:justify-start">Offer ends in
+                    <span class="promo-cd" data-countdown="{{ \App\Support\Promo::endsAt()->toIso8601String() }}"><span><b data-d>00</b>d</span><span><b data-h>00</b>h</span><span><b data-m>00</b>m</span><span><b data-s>00</b>s</span></span>
+                </p>
+                @endif
 
                 <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14px] text-slate-300">
                     <li class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Setup done for you</li>
@@ -191,7 +205,7 @@
     {{-- Value strip --}}
     <div class="relative border-t border-white/10 bg-white/[.03]">
         <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div><p class="text-3xl sm:text-4xl font-extrabold">$<span data-count-to="999">999</span></p><p class="mt-1 text-[13.5px] text-slate-400">one-time, starting price</p></div>
+            <div><p class="text-3xl sm:text-4xl font-extrabold">$<span data-count-to="{{ \App\Support\Promo::price(999) }}">{{ \App\Support\Promo::price(999) }}</span></p><p class="mt-1 text-[13.5px] text-slate-400">{{ $promoOn ? $promoPct.'% off · one-time starting price' : 'one-time, starting price' }}</p></div>
             <div><p class="text-3xl sm:text-4xl font-extrabold"><span data-count-to="4">4</span> apps</p><p class="mt-1 text-[13.5px] text-slate-400">website, customer, driver, admin</p></div>
             <div><p class="text-3xl sm:text-4xl font-extrabold">~<span data-count-to="30">30</span> min</p><p class="mt-1 text-[13.5px] text-slate-400">to go live</p></div>
             <div><p class="text-3xl sm:text-4xl font-extrabold"><span data-count-to="0">0</span>%</p><p class="mt-1 text-[13.5px] text-slate-400">commission on your rides</p></div>
@@ -297,7 +311,7 @@
         <div class="section-fade">
             <p class="eyebrow">Own it, don&rsquo;t rent it</p>
             <h2 class="section-title mt-3">How much is renting software really costing you?</h2>
-            <p class="section-lead mt-4">Publicly listed prices for competing limo platforms run roughly <strong class="text-slate-900">$99&ndash;$349 per month</strong>. That&rsquo;s $1,188&ndash;$4,188 in the first year alone &mdash; and it never stops. LimoSchedule is one payment, from $999.</p>
+            <p class="section-lead mt-4">Publicly listed prices for competing limo platforms run roughly <strong class="text-slate-900">$99&ndash;$349 per month</strong>. That&rsquo;s $1,188&ndash;$4,188 in the first year alone &mdash; and it never stops. LimoSchedule is one payment, from @include('partials._price', ['amount' => 999]).</p>
             <ul class="mt-6 space-y-3 text-[15.5px] text-slate-700 check-list">
                 <li>No subscription, no per-driver or per-booking fees</li>
                 <li>Same price for a one-car operator and a growing fleet</li>
@@ -323,7 +337,7 @@
                 <p class="mt-1 text-4xl font-extrabold tracking-tight text-green-700">$<span id="save-5">0</span></p>
             </div>
             <a href="#contact" class="btn-cta btn-primary w-full mt-6"><span>Stop renting &mdash; get my demo</span></a>
-            <p class="mt-3 text-center text-[12.5px] text-slate-400">Estimate: monthly fee &times; months, minus $1,999. Hosting and payment-processor fees not included.</p>
+            <p class="mt-3 text-center text-[12.5px] text-slate-400">Estimate: monthly fee &times; months, minus {{ \App\Support\Promo::money(\App\Support\Promo::price(1999)) }} (Professional{{ \App\Support\Promo::active() ? ', offer price' : '' }}). Hosting and payment-processor fees not included.</p>
         </div>
     </div>
 </section>
@@ -512,6 +526,9 @@
             <p class="eyebrow">Simple pricing</p>
             <h2 class="section-title mt-3">Pay once. $0 per ride. Yours forever.</h2>
             <p class="section-lead mt-4">Three one-time packages &mdash; start with your website and admin, or get the complete platform.</p>
+            @if($promoOn)
+            <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3"><span class="offer-pill">{{ $promoPct }}% off every package</span><span class="text-[14px] text-slate-600">ends in</span><span class="promo-cd promo-cd--light" data-countdown="{{ \App\Support\Promo::endsAt()->toIso8601String() }}"><span><b data-d>00</b>d</span><span><b data-h>00</b>h</span><span><b data-m>00</b>m</span><span><b data-s>00</b>s</span></span></div>
+            @endif
         </div>
         <div class="mt-12 pr-cards">
             @foreach([
@@ -522,10 +539,11 @@
             <div class="pr-card {{ $pk[3] ? 'pr-card--pick' : '' }} section-fade" style="transition-delay: {{ $i * .08 }}s">
                 @if($pk[3])<span class="pr-badge">{{ $pk[3] }}</span>@endif
                 <p class="pr-name">{{ $pk[0] }}</p>
-                <p class="pr-price"><b>${{ number_format($pk[1]) }}</b><span>one-time</span></p>
+                <p class="pr-price"><b>@include('partials._price', ['amount' => $pk[1]])</b><span>one-time</span></p>
                 <span class="pr-zero">$0 per ride &middot; $0 per month</span>
                 <p class="mt-5 text-[15px] text-slate-600 flex-1">{{ $pk[2] }}</p>
-                <a href="{{ route('pricing') }}#packages" class="btn-cta {{ $pk[3] ? 'btn-primary' : 'btn-outline' }}" style="padding:14px 22px;"><span>See what&rsquo;s included</span></a>
+                <a href="{{ \App\Support\Promo::wa(($promoOn ? "Hi! I want to claim the {$promoPct}% OFF offer on the " : "Hi! I'm interested in the ").$pk[0]." package of LimoSchedule.") }}" target="_blank" rel="noopener" class="btn-cta {{ $pk[3] ? 'btn-primary' : 'btn-outline' }}" style="padding:14px 22px;" data-cta="pricing-{{ strtolower($pk[0]) }}"><span>{{ $promoOn ? 'Claim '.$promoPct.'% off on WhatsApp' : 'Get '.$pk[0].' on WhatsApp' }}</span></a>
+                <a href="{{ route('pricing') }}#packages" class="mt-3 text-center text-[13.5px] font-semibold text-blue-600 hover:underline">See what&rsquo;s included &rarr;</a>
             </div>
             @endforeach
         </div>
@@ -593,7 +611,7 @@
             <h2 class="mt-3 font-extrabold tracking-tight leading-[1.1]" style="font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);">See your branded booking platform before you pay a cent.</h2>
             <p class="mt-5 text-[17px] text-slate-300 leading-relaxed">Tell us about your business. We&rsquo;ll show you the website, customer, driver and admin panels and answer every question.</p>
             <ul class="mt-8 space-y-3.5 text-[15.5px] text-slate-200">
-                @foreach(['From $999 one-time — $0 per ride, no monthly fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
+                @foreach([($promoOn ? $promoPct.'% off until '.\App\Support\Promo::endsAt()->format('j M').' — from '.$promoS.' one-time' : 'From $999 one-time').' — $0 per ride, no monthly fee', 'We reply within 4 hours — usually faster', 'Setup done for you, live in about 30 minutes'] as $p)
                 <li class="flex gap-3"><svg class="mt-0.5 shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
                 @endforeach
             </ul>
@@ -679,10 +697,12 @@
     </div>
 </section>
 
+@include('partials._conversion-ctas')
+
 {{-- Mobile sticky CTA --}}
 <div class="sticky-cta fixed inset-x-0 bottom-0 z-[8000] lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur px-4 py-3 flex gap-2.5" id="stickyCta">
-    <a href="#contact" class="btn-cta btn-primary flex-1 !py-3 !text-[15px]"><span>Free Demo</span></a>
-    <a href="{{ $waExpert }}" target="_blank" rel="noopener" class="btn-ghost flex-1 justify-center !py-3 !text-[15px]">WhatsApp</a>
+    <a href="{{ $waClaim }}" target="_blank" rel="noopener" class="btn-cta flex-1 justify-center !py-3 !text-[15px] rounded-[10px] bg-green-600 text-white font-bold" data-cta="sticky-claim"><span>{{ $promoOn ? 'Claim '.$promoPct.'% Off' : 'WhatsApp Us' }}</span></a>
+    <a href="#contact" class="btn-ghost flex-1 justify-center !py-3 !text-[15px]" data-cta="sticky-demo">Free Demo</a>
 </div>
 @endsection
 
@@ -733,7 +753,7 @@ if (window.jQuery) {
         document.getElementById('fee-out').textContent = v;
         fee.style.setProperty('--p', ((v - fee.min) / (fee.max - fee.min) * 100) + '%');
         document.querySelectorAll('[data-years]').forEach(function (el) { el.textContent = fmt(v * 12 * +el.dataset.years); });
-        document.getElementById('save-5').textContent = fmt(v * 60 - 1999);
+        document.getElementById('save-5').textContent = fmt(v * 60 - {{ \App\Support\Promo::price(1999) }});
     }
     if (fee) { fee.addEventListener('input', calc); calc(); }
 

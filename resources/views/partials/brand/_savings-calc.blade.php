@@ -16,7 +16,7 @@
         <p class="mt-1 text-4xl font-extrabold tracking-tight text-green-700">$<span data-save5>0</span></p>
     </div>
     <a href="{{ route('contact') }}" class="btn-cta btn-primary w-full mt-6"><span>Stop renting &mdash; get my demo</span></a>
-    <p class="mt-3 text-center text-[12.5px] text-slate-500">Estimate: monthly fee &times; months, minus $1,999. Hosting and payment-processor fees not included.</p>
+    <p class="mt-3 text-center text-[12.5px] text-slate-500">Estimate: monthly fee &times; months, minus {{ \App\Support\Promo::money(\App\Support\Promo::price(1999)) }} (Professional{{ \App\Support\Promo::active() ? ', offer price' : '' }}). Hosting and payment-processor fees not included.</p>
 </div>
 @once
 @push('scripts')
@@ -29,7 +29,7 @@ document.querySelectorAll('[data-savings-calc]').forEach(function (box) {
         box.querySelector('[data-fee-out]').textContent = v;
         fee.style.setProperty('--p', ((v - fee.min) / (fee.max - fee.min) * 100) + '%');
         box.querySelectorAll('[data-years]').forEach(function (el) { el.textContent = fmt(v * 12 * +el.dataset.years); });
-        box.querySelector('[data-save5]').textContent = fmt(v * 60 - 1999);
+        box.querySelector('[data-save5]').textContent = fmt(v * 60 - {{ \App\Support\Promo::price(1999) }});
     }
     fee.addEventListener('input', calc); calc();
 });

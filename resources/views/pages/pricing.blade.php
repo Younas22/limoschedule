@@ -102,7 +102,8 @@
                 {
                     "@@type": "Offer",
                     "name": "{{ $pkg['name'] }}",
-                    "price": "{{ $pkg['price'] }}",
+                    "price": "{{ \App\Support\Promo::price($pkg['price']) }}",@if(\App\Support\Promo::active())
+                    "priceValidUntil": "{{ \App\Support\Promo::endsAt()->toDateString() }}",@endif
                     "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
                     "url": "{{ route('pricing') }}#packages"
@@ -150,7 +151,7 @@
             Pay once. <span class="text-shine">$0 per ride. Forever.</span>
         </h1>
         <p class="mt-6 text-[17.5px] leading-relaxed text-slate-300 max-w-2xl mx-auto">
-            Other limo platforms charge you every month &mdash; and many take a cut of every trip. LimoSchedule is a one-time payment from <strong class="text-white">$999</strong>. Start with your booking website and admin, or get the complete platform with customer and driver apps.
+            Other limo platforms charge you every month &mdash; and many take a cut of every trip. LimoSchedule is a one-time payment from <strong class="text-white">@include('partials._price', ['amount' => 999])</strong>@if(\App\Support\Promo::active()) &mdash; {{ \App\Support\Promo::percent() }}% off every package until {{ \App\Support\Promo::endsAt()->format('j F') }}@endif. Start with your booking website and admin, or get the complete platform with customer and driver apps.
         </p>
         <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center text-[14.5px] text-slate-300">
             @foreach(['No subscription', '$0 per ride or booking', 'No per-driver fees', 'Unlimited bookings'] as $p)
@@ -169,7 +170,7 @@
                 @if(!empty($pkg['pick']))<span class="pr-badge">{{ $pkg['pick'] }}</span>@endif
                 <p class="pr-name">{{ $pkg['name'] }}</p>
                 <p class="pr-for">{{ $pkg['for'] }}</p>
-                <p class="pr-price"><b>{{ $money($pkg['price']) }}</b><span>one-time</span></p>
+                <p class="pr-price"><b>@include('partials._price', ['amount' => $pkg['price']])</b><span>one-time</span></p>
                 <span class="pr-zero">$0 per ride &middot; $0 per month</span>
                 @if($pkg['inherit'])<p class="pr-inherit">{{ $pkg['inherit'] }}</p>@endif
                 <ul class="pr-list check-list">
@@ -177,7 +178,8 @@
                     @foreach($pkg['no'] as $x)<li class="pr-off">{{ $x }}</li>@endforeach
                 </ul>
                 <p class="pr-after">{{ $pkg['after'] }}</p>
-                <a href="{{ route('contact') }}?package={{ $pkg['key'] }}" class="btn-cta {{ !empty($pkg['pick']) ? 'btn-primary' : 'btn-outline' }}" style="padding:15px 24px;"><span>Choose {{ $pkg['name'] }}</span></a>
+                <a href="{{ \App\Support\Promo::wa((\App\Support\Promo::active() ? 'Hi! I want to claim the '.\App\Support\Promo::percent().'% OFF offer on the ' : "Hi! I'm interested in the ").$pkg['name'].' package of LimoSchedule.') }}" target="_blank" rel="noopener" class="btn-cta {{ !empty($pkg['pick']) ? 'btn-primary' : 'btn-outline' }}" style="padding:15px 24px;" data-cta="pricing-page-{{ $pkg['key'] }}"><span>{{ \App\Support\Promo::active() ? 'Claim '.\App\Support\Promo::percent().'% off — '.$pkg['name'] : 'Choose '.$pkg['name'] }}</span></a>
+                <a href="{{ route('contact') }}?package={{ $pkg['key'] }}" class="mt-3 text-center text-[13.5px] font-semibold text-blue-600 hover:underline">or request a quote by email &rarr;</a>
             </div>
             @endforeach
         </div>
@@ -304,7 +306,7 @@
                     <tr>
                         <th class="w-[34%]"></th>
                         @foreach($packages as $pkg)
-                        <th class="c {{ !empty($pkg['pick']) ? 'us !text-blue-700' : '' }}">{{ $pkg['name'] }}<br><span class="text-[17px] normal-case tracking-normal font-extrabold text-slate-900">{{ $money($pkg['price']) }}</span></th>
+                        <th class="c {{ !empty($pkg['pick']) ? 'us !text-blue-700' : '' }}">{{ $pkg['name'] }}<br><span class="text-[17px] normal-case tracking-normal font-extrabold text-slate-900">@include('partials._price', ['amount' => $pkg['price']])</span></th>
                         @endforeach
                     </tr>
                 </thead>
@@ -486,5 +488,6 @@
 </script>
 @endpush
 
-@include('partials.brand._cta-band', ['ctaTitle' => 'Pay once from $999. <span class="text-shine">$0 per ride, forever.</span>'])
+@include('partials.brand._cta-band', ['ctaTitle' => 'Pay once from '.\App\Support\Promo::money(\App\Support\Promo::price(999)).'. <span class="text-shine">$0 per ride, forever.</span>'])
+@include('partials._conversion-ctas')
 @endsection

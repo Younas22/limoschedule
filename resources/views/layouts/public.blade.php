@@ -44,6 +44,7 @@
 
 <!-- ─── Navbar ─── -->
 <header id="navbar" class="fixed top-0 left-0 right-0 z-50" role="banner">
+    @include('partials._promo-bar')
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-[68px]">
 
@@ -263,7 +264,7 @@
         <div class="py-12 lg:py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 border-b border-white/10">
             <div>
                 <p class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight">Launch your branded booking platform.</p>
-                <p class="mt-2 text-slate-400 text-[15px]">From $999 one-time &middot; $0 per ride &middot; No monthly fees</p>
+                <p class="mt-2 text-slate-400 text-[15px]">@if(\App\Support\Promo::active())<span class="text-orange-300 font-semibold">{{ \App\Support\Promo::percent() }}% off until {{ \App\Support\Promo::endsAt()->format('j M') }}</span> &middot; from {{ \App\Support\Promo::money(\App\Support\Promo::price(999)) }} one-time @else From $999 one-time @endif &middot; $0 per ride &middot; No monthly fees</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
                 <a href="{{ route('demo') }}" class="btn-cta btn-primary"><span>Book a Demo</span></a>
@@ -350,6 +351,43 @@
 </footer>
 
 <script src="{{ url('public/assets/js/limoschedule.js') }}?v={{ filemtime(public_path('assets/js/limoschedule.js')) }}"></script>
+<script>
+/* Offer bar, countdowns and CTA click tracking */
+(function () {
+    'use strict';
+    var root = document.documentElement, bar = document.getElementById('promoBar');
+    function setH() { root.style.setProperty('--promo-h', bar && !bar.hidden ? bar.offsetHeight + 'px' : '0px'); }
+    if (bar) {
+        var hiddenUntil = 0;
+        try { hiddenUntil = +localStorage.getItem('promoBarHidden') || 0; } catch (e) {}
+        if (hiddenUntil > Date.now()) bar.hidden = true;
+        bar.querySelector('[data-promo-close]').addEventListener('click', function () {
+            bar.hidden = true; setH();
+            try { localStorage.setItem('promoBarHidden', Date.now() + 864e5); } catch (e) {}
+        });
+        setH(); window.addEventListener('resize', setH);
+    }
+    var cds = [].slice.call(document.querySelectorAll('[data-countdown]'));
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+        var now = Date.now();
+        cds.forEach(function (el) {
+            var left = Math.max(0, new Date(el.getAttribute('data-countdown')).getTime() - now);
+            if (left === 0 && el.closest('#promoBar')) { bar.hidden = true; setH(); }
+            var s = Math.floor(left / 1000);
+            el.querySelector('[data-d]').textContent = pad(Math.floor(s / 86400));
+            el.querySelector('[data-h]').textContent = pad(Math.floor(s % 86400 / 3600));
+            el.querySelector('[data-m]').textContent = pad(Math.floor(s % 3600 / 60));
+            el.querySelector('[data-s]').textContent = pad(s % 60);
+        });
+    }
+    if (cds.length) { tick(); setInterval(tick, 1000); }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-cta], a[href*="wa.me"]');
+        if (a && window.gtag) gtag('event', a.href && a.href.indexOf('wa.me') > -1 ? 'whatsapp_click' : 'cta_click', { cta_name: a.getAttribute('data-cta') || 'whatsapp', page: location.pathname });
+    });
+})();
+</script>
 @stack('scripts')
 </body>
 </html>
