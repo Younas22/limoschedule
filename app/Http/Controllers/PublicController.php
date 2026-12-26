@@ -53,8 +53,8 @@ class PublicController extends Controller
     public function platform()
     {
         $seo = [
-            'title'       => 'LimoSchedule Platform — Website, Customer, Driver & Admin in One',
-            'description' => "See how LimoSchedule's booking website, customer, driver and admin panels work together as one white-label platform — $1,999 one-time, no monthly fees.",
+            'title'       => 'Limo Management Software — Booking, Dispatch & Driver App | LimoSchedule',
+            'description' => "All-in-one limo management software: branded booking website, dispatch and admin dashboard, driver app and customer portal. One-time license, no monthly or per-ride fees.",
             'canonical'   => route('platform'),
             'og_type'     => 'website',
             'og_image'    => url('public/assets/images/hero/hero-luxury-dashboard.jpg'),
@@ -352,8 +352,8 @@ class PublicController extends Controller
     public function aiAgent()
     {
         $seo = [
-            'title'       => 'AI Voice Call Agent — LimoSchedule',
-            'description' => 'Your AI dispatcher answers every call 24/7, collects trip details, quotes pricing, checks availability, and confirms bookings automatically.',
+            'title'       => 'AI Phone Agent for Limo Companies — Books Rides 24/7 | LimoSchedule',
+            'description' => 'An AI phone agent for limo and chauffeur companies: answers every call 24/7, collects trip details, quotes your fares, checks availability and writes the booking into your system.',
             'canonical'   => route('ai-agent'),
             'og_type'     => 'website',
             'og_image'    => url('public/assets/images/hero/hero-luxury-dashboard.jpg'),
