@@ -1,5 +1,5 @@
 {{-- Hero: real OpenStreetMap (Leaflet, self-hosted, lazy-loaded) with limo / taxi / sedan markers driving real NYC routes. --}}
-<div class="live-map relative rounded-[22px] overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
+<div class="live-map relative z-0 isolate rounded-[22px] overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
     <div class="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/10 bg-slate-950">
         <div class="flex items-center gap-2.5 min-w-0">
             <span class="live-dot text-green-400" aria-hidden="true"></span>
@@ -17,7 +17,7 @@
          data-css="{{ asset('public/assets/vendor/leaflet/leaflet.css') }}"
          data-js="{{ asset('public/assets/vendor/leaflet/leaflet.js') }}"></div>
 
-    <div class="absolute left-3 right-3 bottom-7 sm:left-4 sm:right-auto flex items-center gap-3 rounded-xl bg-white text-slate-900 px-3.5 py-2.5 shadow-xl z-[500]" aria-hidden="true">
+    <div class="absolute left-3 right-3 bottom-7 sm:left-4 sm:right-auto flex items-center gap-3 rounded-xl bg-white text-slate-900 px-3.5 py-2.5 shadow-xl z-[1100]" aria-hidden="true">
         <span class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center text-[11px] font-bold">ETA</span>
         <div class="min-w-0">
             <p class="text-[12.5px] font-bold leading-tight">Stretch limo &middot; JFK &rarr; Times Square</p>

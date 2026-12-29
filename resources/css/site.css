@@ -531,7 +531,8 @@ html { scroll-padding-top: calc(84px + var(--promo-h)); }
 .cv-modal[hidden], .cv-card[hidden], .promo-bar[hidden] { display: none !important; }
 .cv-modal:not(.is-open), .cv-card:not(.is-open) { pointer-events: none; }
 /* Live dispatch map (real OSM tiles) */
-.lm-map { height: 400px; background: #E5E3DF linear-gradient(110deg,#e5e3df 30%,#efede9 50%,#e5e3df 70%); background-size: 200% 100%; animation: lmShimmer 1.4s linear infinite; }
+.live-map { isolation: isolate; z-index: 0; }
+.lm-map { position: relative; z-index: 0; isolation: isolate; height: 400px; background: #E5E3DF linear-gradient(110deg,#e5e3df 30%,#efede9 50%,#e5e3df 70%); background-size: 200% 100%; animation: lmShimmer 1.4s linear infinite; }
 .lm-map.is-ready { animation: none; }
 @media (max-width: 640px) { .lm-map { height: 330px; } }
 @keyframes lmShimmer { to { background-position: -200% 0; } }

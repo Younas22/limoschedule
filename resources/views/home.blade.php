@@ -173,7 +173,7 @@
                 <div class="absolute -inset-10 bg-blue-600/25 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
                 <div class="relative">@include('partials.brand._live-map')</div>
 
-                <div class="float-card absolute -left-2 sm:-left-8 -top-14 w-[250px] z-[600] rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
+                <div class="float-card absolute -left-2 sm:-left-8 -top-14 w-[250px] z-10 rounded-2xl bg-white text-slate-900 p-3.5 shadow-2xl hidden sm:block" aria-hidden="true">
                     <div class="flex items-center gap-2.5">
                         <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg></span>
                         <div class="min-w-0">
