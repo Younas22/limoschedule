@@ -10,6 +10,14 @@
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endonce
 @endif
-@error('spam')
-    <p class="text-sm text-red-600 font-medium" role="alert">{{ $message }}</p>
-@enderror
+@if ($errors->any())
+    <div class="form-errors rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[14px] text-red-700" role="alert" tabindex="-1">
+        <p class="font-semibold">Your request was not sent yet. Please fix this and submit again:</p>
+        <ul class="mt-1.5 list-disc pl-5 space-y-0.5">
+            @foreach ($errors->all() as $err)<li>{{ $err }}</li>@endforeach
+        </ul>
+    </div>
+    @once
+    <script>document.addEventListener('DOMContentLoaded',function(){var e=document.querySelector('.form-errors');if(e){e.scrollIntoView({block:'center'});e.focus({preventScroll:true});}});</script>
+    @endonce
+@endif

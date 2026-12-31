@@ -19,4 +19,5 @@ return [
     ],
 
     'whatsapp' => '923460820722',
+    'notify_email' => 'support@limoschedule.com',
 ];

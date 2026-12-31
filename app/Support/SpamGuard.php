@@ -88,7 +88,7 @@ class SpamGuard
         $lower = mb_strtolower($text);
 
         // Our own domain used as a sender ("domains@search-limoschedule.com" etc.)
-        if (str_contains(mb_strtolower($email), 'limoschedule')) {
+        if (str_contains((string) mb_strtolower(substr(strrchr($email, '@') ?: '', 1)), 'limoschedule')) {
             return 'spoofed-email';
         }
 

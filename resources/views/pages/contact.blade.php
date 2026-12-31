@@ -179,21 +179,21 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
                                 <div>
                                     <label class="contact-label" for="cf_name">Full Name <span class="text-blue-500 ml-0.5">*</span></label>
-                                    <input type="text" id="cf_name" name="name" class="contact-input" placeholder="John Smith" autocomplete="name" required>
+                                    <input type="text" id="cf_name" name="name" value="{{ old('name') }}" class="contact-input" placeholder="John Smith" autocomplete="name" required>
                                 </div>
                                 <div>
                                     <label class="contact-label" for="cf_company">Company</label>
-                                    <input type="text" id="cf_company" name="company" class="contact-input" placeholder="Acme Limo Co." autocomplete="organization">
+                                    <input type="text" id="cf_company" name="company" value="{{ old('company') }}" class="contact-input" placeholder="Acme Limo Co." autocomplete="organization">
                                 </div>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                                 <div>
                                     <label class="contact-label" for="cf_email">Email Address <span class="text-blue-500 ml-0.5">*</span></label>
-                                    <input type="email" id="cf_email" name="email" class="contact-input" placeholder="john@example.com" autocomplete="email" required>
+                                    <input type="email" id="cf_email" name="email" value="{{ old('email') }}" class="contact-input" placeholder="john@example.com" autocomplete="email" required>
                                 </div>
                                 <div>
                                     <label class="contact-label" for="cf_whatsapp">WhatsApp</label>
-                                    <input type="tel" id="cf_whatsapp" name="whatsapp" class="contact-input" placeholder="+1 (555) 000-0000" autocomplete="tel">
+                                    <input type="tel" id="cf_whatsapp" name="whatsapp" value="{{ old('whatsapp') }}" class="contact-input" placeholder="+1 (555) 000-0000" autocomplete="tel">
                                 </div>
                             </div>
                         </fieldset>
@@ -207,20 +207,20 @@
                                     <select id="cf_country" name="country" required>
                                         <option value="">Select your country&hellip;</option>
                                         @foreach($countries as $country)
-                                            <option value="{{ $country->name }}">{{ $country->name }}</option>
+                                            <option value="{{ $country->name }}" @selected(old('country') === $country->name)>{{ $country->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div>
                                     <label class="contact-label" for="cf_employees">Total Employees <span class="text-blue-500 ml-0.5">*</span></label>
                                     <select id="cf_employees" name="total_employees" class="contact-input contact-select" required>
-                                        <option value="" disabled selected style="background:#FFFFFF;">Select range&hellip;</option>
-                                        <option value="1-5" style="background:#FFFFFF;">1 &ndash; 5</option>
-                                        <option value="6-10" style="background:#FFFFFF;">6 &ndash; 10</option>
-                                        <option value="11-25" style="background:#FFFFFF;">11 &ndash; 25</option>
-                                        <option value="26-50" style="background:#FFFFFF;">26 &ndash; 50</option>
-                                        <option value="51-100" style="background:#FFFFFF;">51 &ndash; 100</option>
-                                        <option value="100+" style="background:#FFFFFF;">100+</option>
+                                        <option value="" disabled @selected(!old('total_employees')) style="background:#FFFFFF;">Select range&hellip;</option>
+                                        <option value="1-5" @selected(old('total_employees') === '1-5') style="background:#FFFFFF;">1 &ndash; 5</option>
+                                        <option value="6-10" @selected(old('total_employees') === '6-10') style="background:#FFFFFF;">6 &ndash; 10</option>
+                                        <option value="11-25" @selected(old('total_employees') === '11-25') style="background:#FFFFFF;">11 &ndash; 25</option>
+                                        <option value="26-50" @selected(old('total_employees') === '26-50') style="background:#FFFFFF;">26 &ndash; 50</option>
+                                        <option value="51-100" @selected(old('total_employees') === '51-100') style="background:#FFFFFF;">51 &ndash; 100</option>
+                                        <option value="100+" @selected(old('total_employees') === '100+') style="background:#FFFFFF;">100+</option>
                                     </select>
                                 </div>
                             </div>
@@ -229,32 +229,32 @@
                                 <p class="text-slate-500 text-[11.5px] mb-3">Your budget helps us tailor the right solution for your business.</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-label="System setup budget">
                                     <label class="budget-radio-card">
-                                        <input type="radio" name="budget" value="USD — Under 1000" class="sr-only" required>
+                                        <input type="radio" name="budget" value="USD — Under 1000" class="sr-only" required @checked(old('budget') === 'USD — Under 1000')>
                                         <span class="budget-radio-dot"></span>
                                         <span class="budget-radio-label">USD &mdash; Under 1000</span>
                                     </label>
                                     <label class="budget-radio-card">
-                                        <input type="radio" name="budget" value="USD — 1500 – 2000" class="sr-only" required>
+                                        <input type="radio" name="budget" value="USD — 1500 – 2000" class="sr-only" required @checked(old('budget') === 'USD — 1500 – 2000')>
                                         <span class="budget-radio-dot"></span>
                                         <span class="budget-radio-label">USD &mdash; 1500 &ndash; 2000</span>
                                     </label>
                                     <label class="budget-radio-card">
-                                        <input type="radio" name="budget" value="USD — 2000 – 2500" class="sr-only" required>
+                                        <input type="radio" name="budget" value="USD — 2000 – 2500" class="sr-only" required @checked(old('budget') === 'USD — 2000 – 2500')>
                                         <span class="budget-radio-dot"></span>
                                         <span class="budget-radio-label">USD &mdash; 2000 &ndash; 2500</span>
                                     </label>
                                     <label class="budget-radio-card">
-                                        <input type="radio" name="budget" value="USD — 2500 – 3000" class="sr-only" required>
+                                        <input type="radio" name="budget" value="USD — 2500 – 3000" class="sr-only" required @checked(old('budget') === 'USD — 2500 – 3000')>
                                         <span class="budget-radio-dot"></span>
                                         <span class="budget-radio-label">USD &mdash; 2500 &ndash; 3000</span>
                                     </label>
                                     <label class="budget-radio-card">
-                                        <input type="radio" name="budget" value="USD — 3000 – 3500" class="sr-only" required>
+                                        <input type="radio" name="budget" value="USD — 3000 – 3500" class="sr-only" required @checked(old('budget') === 'USD — 3000 – 3500')>
                                         <span class="budget-radio-dot"></span>
                                         <span class="budget-radio-label">USD &mdash; 3000 &ndash; 3500</span>
                                     </label>
                                     <label class="budget-radio-card">
-                                        <input type="radio" name="budget" value="USD — 5000+" class="sr-only" required>
+                                        <input type="radio" name="budget" value="USD — 5000+" class="sr-only" required @checked(old('budget') === 'USD — 5000+')>
                                         <span class="budget-radio-dot"></span>
                                         <span class="budget-radio-label">USD &mdash; 5000+</span>
                                     </label>
@@ -267,7 +267,7 @@
                             <legend class="contact-legend">Message</legend>
                             <div class="mt-3">
                                 <label class="contact-label" for="cf_message">Tell us about your business</label>
-                                <textarea id="cf_message" name="message" class="contact-input" rows="3" placeholder="Tell us about your transportation business and what you're looking to build&hellip;" style="resize: vertical; min-height: 90px;"></textarea>
+                                <textarea id="cf_message" name="message" class="contact-input" rows="3" placeholder="Tell us about your transportation business and what you're looking to build&hellip;" style="resize: vertical; min-height: 90px;">{{ old('message') }}</textarea>
                             </div>
                         </fieldset>
 
