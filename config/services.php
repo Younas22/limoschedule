@@ -35,6 +35,11 @@ return [
         ],
     ],
 
+    // IndexNow key is public by design (it is also served as /{key}.txt)
+    'indexnow' => [
+        'key' => env('INDEXNOW_KEY', '9fa51a7368eb4c74b75367874836fea6'),
+    ],
+
     'turnstile' => [
         'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret_key' => env('TURNSTILE_SECRET_KEY'),

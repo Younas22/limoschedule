@@ -11,7 +11,13 @@
             "name": "LimoSchedule",
             "url": "{{ url('/') }}",
             "logo": "{{ url('public/logo/logo-dark.png') }}",
+            "image": "{{ url('public/assets/images/og/limoschedule-og.jpg') }}",
+            "description": "LimoSchedule makes white-label booking and dispatch software for limo, black car, chauffeur, taxi and airport transfer companies, sold for a one-time price with no monthly fee, plus Google Ads and Local SEO services for transportation businesses.",
             "email": "support@limoschedule.com",
+            "telephone": "+923460820722",
+            "areaServed": ["US", "GB", "CA", "AU", "AE", "IE", "NZ"],
+            "knowsAbout": ["Limo booking software", "Limousine dispatch software", "Chauffeur booking software", "Black car service software", "Airport transfer dispatch", "Taxi dispatch software", "Google Ads for limo companies", "Local SEO for limo companies"],
+            "sameAs": ["https://www.pinterest.com/limoschedule/", "https://www.trustradius.com/products/limoschedule"],
             "contactPoint": {
                 "@@type": "ContactPoint",
                 "contactType": "sales",
@@ -51,12 +57,16 @@
             "description": "White-label transportation booking software with a booking website, customer panel, driver panel and admin dashboard.",
             "featureList": "Online booking website, Customer panel, Driver panel, Admin dashboard, Fare calculator, Live flight tracking, Stripe and PayPal payments, Google Maps integration, 30+ languages, Multi-currency, Browser push notifications",
             "offers": {
-                "@@type": "Offer",
-                "price": "{{ \App\Support\Promo::price(999) }}",
-                "priceCurrency": "USD",@if(\App\Support\Promo::active())
-                "priceValidUntil": "{{ \App\Support\Promo::endsAt()->toDateString() }}",@endif
-                "availability": "https://schema.org/InStock",
-                "url": "{{ route('pricing') }}"
+                "@@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "{{ \App\Support\Promo::price(999) }}",
+                "highPrice": "{{ \App\Support\Promo::price(2297) }}",
+                "offerCount": "3",
+                "offers": [
+                    @foreach([['Starter', 999], ['Professional', 1999], ['Complete', 2297]] as [$tier, $regular])
+                    { "@@type": "Offer", "name": "{{ $tier }} (one-time licence)", "price": "{{ \App\Support\Promo::price($regular) }}", "priceCurrency": "USD",@if(\App\Support\Promo::active()) "priceValidUntil": "{{ \App\Support\Promo::endsAt()->toDateString() }}",@endif "availability": "https://schema.org/InStock", "url": "{{ route('pricing') }}" }@if(!$loop->last),@endif
+                    @endforeach
+                ]
             },
             "publisher": { "@@id": "{{ url('/') }}#organization" }
         },

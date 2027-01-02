@@ -15,7 +15,7 @@ return [
 
     'limo-services' => [
         'name'               => 'Limo Services',
-        'title'              => 'Limo Booking Software | LimoSchedule',
+        'title'              => 'Limo Booking & Dispatch Software — Scheduling, Reservations, Driver App | LimoSchedule',
         'meta_description'   => 'White-label limo booking software with an automated booking website, admin dashboard and fare calculator — replace phone bookings with online reservations.',
         'eyebrow'            => 'Solution for Limo Services',
         'heading'            => 'Turn Phone-Based Limo Bookings Into an Automated Website',
@@ -36,7 +36,7 @@ return [
 
     'black-car-services' => [
         'name'               => 'Black Car Services',
-        'title'              => 'Black Car Booking Software | LimoSchedule',
+        'title'              => 'Black Car Service Software — Booking, Dispatch & Driver App | LimoSchedule',
         'meta_description'   => 'White-label black car booking software with a branded website and customer panel — give premium clients a polished, self-service reservation experience.',
         'eyebrow'            => 'Solution for Black Car Services',
         'heading'            => 'Give Premium Clients a Booking Experience That Matches Your Service',
@@ -57,7 +57,7 @@ return [
 
     'taxi-companies' => [
         'name'               => 'Taxi Companies',
-        'title'              => 'Taxi Dispatch & Booking Software | LimoSchedule',
+        'title'              => 'Taxi Dispatch & Scheduling Software with Booking App | LimoSchedule',
         'meta_description'   => 'Taxi booking software connecting bookings, dispatch and drivers in one system — admin dashboard, driver panel and fare calculator included.',
         'eyebrow'            => 'Solution for Taxi Companies',
         'heading'            => 'Connect Bookings, Dispatch and Drivers in One System',
@@ -78,7 +78,7 @@ return [
 
     'chauffeur-services' => [
         'name'               => 'Chauffeur Services',
-        'title'              => 'Chauffeur Booking Software | LimoSchedule',
+        'title'              => 'Chauffeur Booking & Dispatch Software (US, UK) | LimoSchedule',
         'meta_description'   => 'Chauffeur service booking software with connected customer, driver and admin panels — track every trip from booking to drop-off.',
         'eyebrow'            => 'Solution for Chauffeur Services',
         'heading'            => 'Keep Every Trip Tracked From Booking to Drop-Off',
@@ -99,7 +99,7 @@ return [
 
     'airport-transfers' => [
         'name'               => 'Airport Transfer Services',
-        'title'              => 'Airport Transfer Booking Software | LimoSchedule',
+        'title'              => 'Airport Transfer Dispatch & Booking Software with Flight Tracking | LimoSchedule',
         'meta_description'   => 'Airport transfer booking software with advanced booking and a connected driver panel — keep every pickup on schedule and visible to your team.',
         'eyebrow'            => 'Solution for Airport Transfer Services',
         'heading'            => 'Keep Every Pickup On Schedule, Every Time',
@@ -120,7 +120,7 @@ return [
 
     'corporate-travel' => [
         'name'               => 'Corporate Travel',
-        'title'              => 'Corporate Travel Booking Software | LimoSchedule',
+        'title'              => 'Corporate Ground Transportation Booking Software | LimoSchedule',
         'meta_description'   => 'Corporate travel booking software with multi-currency, multi-language support and white-label branding — professional booking for business accounts.',
         'eyebrow'            => 'Solution for Corporate Travel',
         'heading'            => 'Give Business Accounts a Professional Booking Experience',
@@ -225,7 +225,7 @@ return [
 
     'party-bus-services' => [
         'name'               => 'Party Bus Services',
-        'title'              => 'Party Bus Booking Software | LimoSchedule',
+        'title'              => 'Party Bus & Bus Rental Booking Software | LimoSchedule',
         'meta_description'   => 'Party bus booking software with an automatic fare calculator and admin dashboard — manage group bookings and pricing without the manual work.',
         'eyebrow'            => 'Solution for Party Bus Services',
         'heading'            => 'Automate Group Pricing and Bookings for Every Party Bus Run',

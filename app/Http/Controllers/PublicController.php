@@ -401,6 +401,50 @@ class PublicController extends Controller
         return view('pages.faq', compact('seo'));
     }
 
+    /** Buyer-guide and regional landing pages (content: app/Support/landings.php). */
+    public static function landingPriceTokens(): array
+    {
+        $P = \App\Support\Promo::class;
+        $full = function (int $regular) use ($P) {
+            $txt = $P::money($regular) . ' one-time';
+            if ($P::active()) {
+                $txt .= ', or ' . $P::money($P::price($regular)) . ' until ' . $P::endsAt()->format('j M Y');
+            }
+            return $txt;
+        };
+        return [
+            '{starter_full}' => $full(999),
+            '{pro_full}'     => $full(1999),
+            '{starter}'      => $P::money($P::price(999)),
+            '{pro}'          => $P::money($P::price(1999)),
+            '{complete}'     => $P::money($P::price(2297)),
+        ];
+    }
+
+    public function landing(string $slug)
+    {
+        $pages = require base_path('app/Support/landings.php');
+        abort_unless(isset($pages[$slug]), 404);
+        $tokens = self::landingPriceTokens();
+        $fill = function ($v) use (&$fill, $tokens) {
+            if (is_array($v)) { return array_map($fill, $v); }
+            return is_string($v) ? strtr($v, $tokens) : $v;
+        };
+        $page = $fill($pages[$slug]);
+        $page['slug'] = $slug;
+
+        $titles = collect($pages)->map(fn ($p) => $p['h1']);
+        $seo = [
+            'title'        => $page['title'],
+            'description'  => $page['meta'],
+            'canonical'    => url('/' . $slug),
+            'og_type'      => 'article',
+            'og_image'     => url('public/assets/images/og/limoschedule-og.jpg'),
+            'twitter_card' => 'summary_large_image',
+        ];
+        return view('pages.landing', compact('page', 'seo', 'titles'));
+    }
+
     public function contact()
     {
         $countries = Country::orderBy('name')->get();

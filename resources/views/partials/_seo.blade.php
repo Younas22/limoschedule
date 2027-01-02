@@ -13,7 +13,10 @@
 <meta property="og:url"         content="{{ ($seo['canonical'] ?? null) ?: url()->current() }}">
 <meta property="og:title"       content="{{ $seo['title'] ?? 'LimoSchedule' }}">
 <meta property="og:description" content="{{ $seo['description'] ?? '' }}">
-<meta property="og:image"       content="{{ $seo['og_image'] ?? url('public/logo/favicon.png') }}">
+<meta property="og:image"       content="{{ $seo['og_image'] ?? url('public/assets/images/og/limoschedule-og.jpg') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name"   content="LimoSchedule">
 @if (!empty($seo['og_published_time']))
 <meta property="article:published_time" content="{{ $seo['og_published_time'] }}">
@@ -23,7 +26,8 @@
 @endif
 
 <!-- Twitter Card -->
-<meta name="twitter:card"        content="{{ $seo['twitter_card'] ?? 'summary' }}">
+<meta name="twitter:card"        content="{{ $seo['twitter_card'] ?? 'summary_large_image' }}">
 <meta name="twitter:title"       content="{{ $seo['title'] ?? 'LimoSchedule' }}">
 <meta name="twitter:description" content="{{ $seo['description'] ?? '' }}">
-<meta name="twitter:image"       content="{{ $seo['og_image'] ?? url('public/logo/favicon.png') }}">
+<meta name="twitter:image"       content="{{ $seo['og_image'] ?? url('public/assets/images/og/limoschedule-og.jpg') }}">
+<link rel="alternate" type="text/plain" title="LLM summary" href="{{ url('/llms.txt') }}">

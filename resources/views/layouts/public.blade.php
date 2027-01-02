@@ -340,6 +340,12 @@
                     <li><a href="{{ route('google-ads-management') }}">Google Ads Management</a></li>
                     <li><a href="{{ route('local-seo-services') }}">Local SEO</a></li>
                 </ul>
+                <p class="footer-heading">Guides &amp; Regions</p>
+                <ul class="footer-list mb-8">
+                    <li><a href="{{ url('/best-limo-software') }}">Best Limo Software Guide</a></li>
+                    <li><a href="{{ url('/limo-anywhere-alternative') }}">Limo Anywhere Alternative</a></li>
+                    <li><a href="{{ url('/limo-software-usa') }}">USA</a> &middot; <a href="{{ url('/limo-software-uk') }}">UK</a> &middot; <a href="{{ url('/limo-software-canada') }}">Canada</a> &middot; <a href="{{ url('/limo-software-australia') }}">Australia</a></li>
+                </ul>
                 <p class="footer-heading">Company</p>
                 <ul class="footer-list">
                     <li><a href="{{ route('pricing') }}">Pricing</a></li>

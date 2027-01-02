@@ -3,7 +3,7 @@
     Content: app/Support/solutions.php (+ solutions_extra.php, merged in
     PublicController::solutionPage()).
 --}}
-@php $s = $solution; @endphp
+@php $s = $solution; $fromPrice = 'From ' . \App\Support\Promo::money(\App\Support\Promo::price(999)) . ' one-time'; @endphp
 
 {{-- ═════════ HERO ═════════ --}}
 <section class="hero-night relative overflow-hidden text-white">
@@ -25,7 +25,7 @@
                 <a href="{{ route('demo') }}" class="inline-flex items-center justify-center rounded-[10px] border border-white/20 bg-white/5 px-6 py-[15px] text-[16px] font-semibold text-white hover:bg-white/10 transition">See the live demo</a>
             </div>
             <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14.5px] text-slate-300">
-                @foreach(['$1,999 one-time', 'No monthly fees', 'Setup done for you'] as $p)
+                @foreach([$fromPrice, 'No monthly fees', 'Setup done for you'] as $p)
                 <li class="inline-flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>{{ $p }}</li>
                 @endforeach
             </ul>
@@ -66,7 +66,7 @@
                 <li>Branded booking website with live fare quotes</li>
                 <li>Customer, driver and admin panels in one platform</li>
                 <li>Stripe &amp; PayPal payments built in</li>
-                <li>$1,999 one-time &mdash; no monthly or per-booking fees</li>
+                <li>{{ $fromPrice }} &mdash; no monthly or per-booking fees</li>
             </ul>
         </div>
     </div>
@@ -133,7 +133,7 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
         <div class="rounded-2xl bg-blue-600 px-7 py-9 sm:px-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
             <div>
-                <p class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight">$1,999 one-time. No monthly fees.</p>
+                <p class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight">{{ $fromPrice }}. No monthly fees.</p>
                 <p class="mt-2 text-blue-100 text-[15.5px]">The complete platform for {{ strtolower($s['name']) }} &mdash; website, customer, driver and admin panels.</p>
             </div>
             <div class="flex flex-col sm:flex-row gap-3 shrink-0">

@@ -17,3 +17,6 @@ Schedule::command('blog:publish-scheduled')->everyMinute();
 // Import pre-written blog posts from database/blog-queue as scheduled posts
 // (runs via the existing hPanel cron: php artisan schedule:run every minute)
 Schedule::command('blog:import-queue')->everyFiveMinutes()->withoutOverlapping();
+
+// Tell Bing / IndexNow (used by ChatGPT search, Copilot, DuckDuckGo) about new or changed pages
+Schedule::command('seo:indexnow')->hourly()->withoutOverlapping();

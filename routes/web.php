@@ -57,6 +57,10 @@ Route::get('/admin-panel', [PublicController::class, 'adminPanel'])->name('admin
 Route::get('/how-it-works', [PublicController::class, 'howItWorks'])->name('how-it-works');
 Route::get('/faq', [PublicController::class, 'faq'])->name('faq');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
+// Buyer guides + regional pages (content: app/Support/landings.php)
+foreach (['best-limo-software', 'limo-anywhere-alternative', 'limo-software-usa', 'limo-software-uk', 'limo-software-canada', 'limo-software-australia'] as $landingSlug) {
+    Route::get('/' . $landingSlug, fn () => app(PublicController::class)->landing($landingSlug))->name('landing.' . $landingSlug);
+}
 
 // Public blog routes
 Route::get('/blogs', [PublicController::class, 'blogs'])->name('blogs.index');
@@ -105,9 +109,21 @@ Route::get('/webhook/publish-scheduled', function (Request $request) {
 
 // robots.txt – dynamic so APP_URL is always correct in production
 Route::get('/robots.txt', function () {
-    $content = "User-agent: *\nDisallow: /admin/\nDisallow: /webhook/\n\nSitemap: " . route('sitemap') . "\n";
+    $content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /webhook/\nDisallow: /demo-thankyou\n\n"
+        . "# AI search and assistant crawlers are welcome\n";
+    foreach (['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'meta-externalagent', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User'] as $bot) {
+        $content .= "User-agent: {$bot}\nAllow: /\nDisallow: /admin/\n\n";
+    }
+    $content .= "Sitemap: " . route('sitemap') . "\n# LLM summary: " . url('/llms.txt') . "\n";
     return response($content, 200)->header('Content-Type', 'text/plain');
 });
+
+// IndexNow key file (also a static file in the web root)
+Route::get('/' . config('services.indexnow.key') . '.txt', fn () => response(config('services.indexnow.key'), 200)->header('Content-Type', 'text/plain'));
+
+// llms.txt (short) and llms-full.txt (detailed): plain-text facts for AI assistants
+Route::get('/llms.txt', fn () => response()->view('llms', ['full' => false], 200)->header('Content-Type', 'text/plain; charset=UTF-8'))->name('llms');
+Route::get('/llms-full.txt', fn () => response()->view('llms', ['full' => true], 200)->header('Content-Type', 'text/plain; charset=UTF-8'))->name('llms.full');
 
 // Sitemap
 Route::get('/sitemap.xml', function () {
@@ -157,6 +173,9 @@ Route::get('/sitemap.xml', function () {
     $urls->push(['loc' => route('how-it-works'),       'lastmod' => $lm($view('pages.how-it-works')), 'priority' => '0.8', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('faq'),                'lastmod' => $lm($view('pages.faq')), 'priority' => '0.7', 'changefreq' => 'monthly']);
     $urls->push(['loc' => route('contact'),            'lastmod' => $lm($view('pages.contact')), 'priority' => '0.7', 'changefreq' => 'monthly']);
+    foreach (['best-limo-software' => '0.9', 'limo-anywhere-alternative' => '0.9', 'limo-software-usa' => '0.8', 'limo-software-uk' => '0.8', 'limo-software-canada' => '0.7', 'limo-software-australia' => '0.7'] as $landingSlug => $prio) {
+        $urls->push(['loc' => url('/' . $landingSlug), 'lastmod' => $lm('app/Support/landings.php', $view('pages.landing')), 'priority' => $prio, 'changefreq' => 'monthly']);
+    }
     $urls->push(['loc' => route('blogs.index'),        'lastmod' => $blogs->first()?->updated_at->toDateString() ?? now()->toDateString(), 'priority' => '0.8', 'changefreq' => 'daily']);
 
     foreach ($blogs as $blog) {
@@ -172,8 +191,8 @@ Route::get('/sitemap.xml', function () {
 })->name('sitemap');
 
 // 301s for removed blog posts that Google still reports as 404
-Route::redirect('/top-limo-anywhere-alternatives-for-modern-fleet-owners-moving-past-legacy-saas-traps', '/best-limo-booking-software-for-small-fleets-why-monthly-subscriptions-are-killing-your-margins', 301);
-Route::redirect('/how-to-scale-a-chauffeur-service-in-london-using-advanced-tech', '/chauffeur-services', 301);
+Route::redirect('/top-limo-anywhere-alternatives-for-modern-fleet-owners-moving-past-legacy-saas-traps', '/limo-anywhere-alternative', 301);
+Route::redirect('/how-to-scale-a-chauffeur-service-in-london-using-advanced-tech', '/limo-software-uk', 301);
 Route::redirect('/how-much-does-a-custom-limo-website-cost-in-2026-the-ultimate-roi-guide', '/pricing', 301);
 Route::redirect('/why-your-luxury-transport-business-needs-an-online-booking-widget-converting-high-ticket-clients', '/website-features', 301);
 Route::redirect('/choosing-the-best-luxury-car-rental-booking-engine-for-wordpress-sites', '/website-features', 301);
